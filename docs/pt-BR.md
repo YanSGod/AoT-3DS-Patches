@@ -2,11 +2,11 @@
 
 # Aplicador de patches offline
 
-**Aceita somente as três traduções para chinês abaixo. Uso exclusivo em emuladores. Não instale no console 3DS.**
+**O SHA-256 do arquivo deve corresponder ao indicado. Uso exclusivo em emuladores. Não instale no console 3DS.**
 
-- **Attack on Titan: Last Wings of Humanity** — Edição japonesa · Tradução de fãs para chinês · `00040000000DF800`
-- **Attack on Titan: Last Wings of Humanity CHAIN** — Edição japonesa · Tradução de fãs para chinês · `0004000000134500`
-- **Attack on Titan 2: Future Coordinates** — Edição japonesa · Tradução de fãs para chinês · `00040000001AA200`
+- **Attack on Titan: Last Wings of Humanity** · `00040000000DF800`
+- **Attack on Titan: Last Wings of Humanity CHAIN** · `0004000000134500`
+- **Attack on Titan 2: Future Coordinates** · `00040000001AA200`
 
 1. [Patcher.html](../Patcher.html) → **Escolher ROM**  (.3ds / .cci)
 2. Selecione seu arquivo. O processamento é local. Salve uma cópia separada e mantenha o original.
@@ -19,10 +19,9 @@ Outra opção é conferir o SHA-256, fechar o emulador e colocar o IPS correspon
 
 `load/mods/<Title ID>/code.ips`
 
-- [Attack on Titan: Last Wings of Humanity](../patches/The-Last-Wings-of-Mankind-Chinese.ips) — Edição japonesa · Tradução de fãs para chinês · `00040000000DF800`
-- [Attack on Titan: Last Wings of Humanity CHAIN](../patches/The-Last-Wings-of-Mankind-CHAIN-Chinese.ips) — Edição japonesa · Tradução de fãs para chinês · `0004000000134500`
-- [Attack on Titan 2: Future Coordinates](../patches/Attack-on-Titan-2-Future-Coordinates-Chinese.ips) — Edição japonesa · Tradução de fãs para chinês · `00040000001AA200`
-- [Attack on Titan 2: Future Coordinates](../patches/Attack-on-Titan-2-Future-Coordinates-Japanese.ips) — Edição japonesa · Japonês original · Somente IPS · `00040000001AA200`
+- Attack on Titan: Last Wings of Humanity · SHA-256 [7a570039](../patches/The-Last-Wings-of-Mankind.ips)
+- Attack on Titan: Last Wings of Humanity CHAIN · SHA-256 [7e3bc306](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
+- Attack on Titan 2: Future Coordinates · SHA-256 [45ed50c9](../patches/Attack-on-Titan-2-Future-Coordinates-45ed50c9.ips) / [e875ec67](../patches/Attack-on-Titan-2-Future-Coordinates-e875ec67.ips)
 
 ⚠ Arquivo incompatível, modificado ou já corrigido. Confira a versão. Falha na leitura ou verificação. Tente um navegador atualizado no computador.
 

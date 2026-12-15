@@ -33,6 +33,7 @@ jobs:
           sha256sum AoT-IPS.zip Patcher.html > SHA256SUMS
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             gh release upload "$GITHUB_REF_NAME" Patcher.html AoT-IPS.zip SHA256SUMS --clobber
+            gh release edit "$GITHUB_REF_NAME" --notes-file CHANGELOG.md
             exit 0
           fi
           gh release create "$GITHUB_REF_NAME" Patcher.html AoT-IPS.zip SHA256SUMS --verify-tag --prerelease --title "$GITHUB_REF_NAME" --notes-file CHANGELOG.md

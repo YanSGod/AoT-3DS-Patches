@@ -1,6 +1,6 @@
 # Game names and release regions
 
-All four entries refer to Japanese 3DS releases. The three translated images are fan translations into Chinese. A localized display name is a search aid. It does not establish support for another region. Match the file hash before using IPS.
+Localized names help players find the games. Check the input SHA-256 to confirm compatibility.
 
 | Japanese title | English press name |
 |---|---|

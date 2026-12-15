@@ -12,7 +12,7 @@ At capture group 188 the 264 × 240 RGB region matched the IPS with the automati
 
 In this scene the auxiliary pass has a null depth pointer, but the emulator can retain the previous depth binding. The original preview-only workaround failed in the city. For the matching auxiliary color target the patch substitutes a zero-depth binding for the secondary render-buffer dimension command. On the matching main target it restores physical depth 0x18300000. The primary size command remains. This depends on emulator behavior.
 
-In the 1× Chinese ROM experiment the auxiliary binding was removed on 5,093 draws. All 301 observed transitions to the target main state restored depth. The control retained the black screen. IPS was also tested on the listed Japanese image and Chinese image at internal 1× and 3×. The capture harness outputs 400 × 480 images for these tests.
+In the 1× ROM (input SHA-256 prefix 45ed50c9) experiment the auxiliary binding was removed on 5,093 draws. All 301 observed transitions to the target main state restored depth. The control retained the black screen. IPS was also tested on both listed inputs at internal 1× and 3×. The capture harness outputs 400 × 480 images for these tests.
 
 ## ROM tool and verification
 

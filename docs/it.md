@@ -2,11 +2,11 @@
 
 # Patcher ROM offline
 
-**Sono supportate solo le tre traduzioni cinesi elencate. Solo per emulatori. Non installare sulla console 3DS.**
+**Il valore SHA-256 del file deve corrispondere a quello indicato. Solo per emulatori. Non installare sulla console 3DS.**
 
-- **Shingeki no Kyojin: Jinrui Saigo no Tsubasa** — Edizione giapponese · Traduzione amatoriale in cinese · `00040000000DF800`
-- **Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN** — Edizione giapponese · Traduzione amatoriale in cinese · `0004000000134500`
-- **Shingeki no Kyojin 2: Future Coordinates** — Edizione giapponese · Traduzione amatoriale in cinese · `00040000001AA200`
+- **Shingeki no Kyojin: Jinrui Saigo no Tsubasa** · `00040000000DF800`
+- **Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN** · `0004000000134500`
+- **Shingeki no Kyojin 2: Future Coordinates** · `00040000001AA200`
 
 1. [Patcher.html](../Patcher.html) → **Scegli ROM**  (.3ds / .cci)
 2. Scegli il tuo file. L’elaborazione avviene sul dispositivo. Salva la copia separatamente e conserva l’originale.
@@ -19,10 +19,9 @@ In alternativa, verifica lo SHA-256, chiudi l’emulatore e inserisci il file IP
 
 `load/mods/<Title ID>/code.ips`
 
-- [Shingeki no Kyojin: Jinrui Saigo no Tsubasa](../patches/The-Last-Wings-of-Mankind-Chinese.ips) — Edizione giapponese · Traduzione amatoriale in cinese · `00040000000DF800`
-- [Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN](../patches/The-Last-Wings-of-Mankind-CHAIN-Chinese.ips) — Edizione giapponese · Traduzione amatoriale in cinese · `0004000000134500`
-- [Shingeki no Kyojin 2: Future Coordinates](../patches/Attack-on-Titan-2-Future-Coordinates-Chinese.ips) — Edizione giapponese · Traduzione amatoriale in cinese · `00040000001AA200`
-- [Shingeki no Kyojin 2: Future Coordinates](../patches/Attack-on-Titan-2-Future-Coordinates-Japanese.ips) — Edizione giapponese · Originale in giapponese · Solo IPS · `00040000001AA200`
+- Shingeki no Kyojin: Jinrui Saigo no Tsubasa · SHA-256 [7a570039](../patches/The-Last-Wings-of-Mankind.ips)
+- Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN · SHA-256 [7e3bc306](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
+- Shingeki no Kyojin 2: Future Coordinates · SHA-256 [45ed50c9](../patches/Attack-on-Titan-2-Future-Coordinates-45ed50c9.ips) / [e875ec67](../patches/Attack-on-Titan-2-Future-Coordinates-e875ec67.ips)
 
 ⚠ File incompatibile, modificato o già corretto. Controlla la versione. Lettura o verifica non riuscita. Prova un browser aggiornato su PC.
 

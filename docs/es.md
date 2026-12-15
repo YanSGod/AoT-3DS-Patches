@@ -2,11 +2,11 @@
 
 # Parcheador de ROM sin conexión
 
-**Solo admite estas tres traducciones al chino. Solo para emuladores. No lo instales en una consola 3DS.**
+**El SHA-256 del archivo debe coincidir. Solo para emuladores. No lo instales en una consola 3DS.**
 
-- **Shingeki no Kyojin: Jinrui Saigo no Tsubasa** — Edición japonesa · Traducción al chino de la comunidad · `00040000000DF800`
-- **Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN** — Edición japonesa · Traducción al chino de la comunidad · `0004000000134500`
-- **Attack on Titan 2: Future Coordinates** — Edición japonesa · Traducción al chino de la comunidad · `00040000001AA200`
+- **Shingeki no Kyojin: Jinrui Saigo no Tsubasa** · `00040000000DF800`
+- **Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN** · `0004000000134500`
+- **Attack on Titan 2: Future Coordinates** · `00040000001AA200`
 
 1. [Patcher.html](../Patcher.html) → **Elegir ROM**  (.3ds / .cci)
 2. Elige tu archivo. Se procesa en este dispositivo. Guarda la copia por separado y conserva el original.
@@ -19,10 +19,9 @@ Otra opción es verificar el SHA-256, cerrar el emulador y colocar el IPS corres
 
 `load/mods/<Title ID>/code.ips`
 
-- [Shingeki no Kyojin: Jinrui Saigo no Tsubasa](../patches/The-Last-Wings-of-Mankind-Chinese.ips) — Edición japonesa · Traducción al chino de la comunidad · `00040000000DF800`
-- [Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN](../patches/The-Last-Wings-of-Mankind-CHAIN-Chinese.ips) — Edición japonesa · Traducción al chino de la comunidad · `0004000000134500`
-- [Attack on Titan 2: Future Coordinates](../patches/Attack-on-Titan-2-Future-Coordinates-Chinese.ips) — Edición japonesa · Traducción al chino de la comunidad · `00040000001AA200`
-- [Attack on Titan 2: Future Coordinates](../patches/Attack-on-Titan-2-Future-Coordinates-Japanese.ips) — Edición japonesa · Japonés original · Solo IPS · `00040000001AA200`
+- Shingeki no Kyojin: Jinrui Saigo no Tsubasa · SHA-256 [7a570039](../patches/The-Last-Wings-of-Mankind.ips)
+- Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN · SHA-256 [7e3bc306](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
+- Attack on Titan 2: Future Coordinates · SHA-256 [45ed50c9](../patches/Attack-on-Titan-2-Future-Coordinates-45ed50c9.ips) / [e875ec67](../patches/Attack-on-Titan-2-Future-Coordinates-e875ec67.ips)
 
 ⚠ Archivo incompatible, modificado o ya parcheado. Comprueba la edición. Error de lectura o verificación. Prueba con un navegador de escritorio actualizado.
 

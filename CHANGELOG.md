@@ -1,7 +1,7 @@
 # v0.1.0-beta
 
-- Offline patcher with 11 interface languages and local verification for three exact Chinese builds. Save Patcher.html and open it in a browser.
-- Four standalone IPS options, including Japanese Future Coordinates. Read the input hashes and use only one method.
+- Offline patcher with 11 interface languages and local verification for three games. Save Patcher.html and open it in a browser.
+- Standalone IPS downloads grouped by game and input SHA-256. Read the input hashes and use only one method.
 - Windows Citra Vulkan opening-scene tests, comparison images and renderer experiments. Emulator use only. No ROMs included.
 
 ## Next tests

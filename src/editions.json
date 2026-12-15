@@ -2,25 +2,35 @@
   {
     "key": "wings",
     "tid": "00040000000DF800",
-    "file": "The-Last-Wings-of-Mankind-Chinese.ips",
-    "variant": "cn"
+    "patches": [
+      {
+        "file": "The-Last-Wings-of-Mankind.ips",
+        "hash": "7a570039131979ade128d4a5ce9b014790af216b837cc9971fb3441ec64e7980"
+      }
+    ]
   },
   {
     "key": "chain",
     "tid": "0004000000134500",
-    "file": "The-Last-Wings-of-Mankind-CHAIN-Chinese.ips",
-    "variant": "cn"
+    "patches": [
+      {
+        "file": "The-Last-Wings-of-Mankind-CHAIN.ips",
+        "hash": "7e3bc306ebf9331765c1d1b7dc54f9abade956a543743d067af22976055f69d4"
+      }
+    ]
   },
   {
     "key": "coordinates",
     "tid": "00040000001AA200",
-    "file": "Attack-on-Titan-2-Future-Coordinates-Chinese.ips",
-    "variant": "cn"
-  },
-  {
-    "key": "coordinates",
-    "tid": "00040000001AA200",
-    "file": "Attack-on-Titan-2-Future-Coordinates-Japanese.ips",
-    "variant": "jp"
+    "patches": [
+      {
+        "file": "Attack-on-Titan-2-Future-Coordinates-45ed50c9.ips",
+        "hash": "45ed50c92acaedaf48dc9f4804a5c37e2fbabe2e9fa7f5e159193156eea06b05"
+      },
+      {
+        "file": "Attack-on-Titan-2-Future-Coordinates-e875ec67.ips",
+        "hash": "e875ec676fbb7e159246562e533ba45a7c8ae653e756d147a6548129326400f4"
+      }
+    ]
   }
 ]

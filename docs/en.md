@@ -2,11 +2,11 @@
 
 # Offline ROM patcher
 
-**Only the three Chinese builds below match. Emulator use only. Never install on a 3DS.**
+**Only files with a matching SHA-256 are supported. Emulator use only. Never install on a 3DS.**
 
-- **Attack on Titan: The Last Wings of Mankind** — Japanese release · Chinese fan translation · `00040000000DF800`
-- **Attack on Titan: The Last Wings of Mankind CHAIN** — Japanese release · Chinese fan translation · `0004000000134500`
-- **Attack on Titan 2: Future Coordinates** — Japanese release · Chinese fan translation · `00040000001AA200`
+- **Attack on Titan: The Last Wings of Mankind** · `00040000000DF800`
+- **Attack on Titan: The Last Wings of Mankind CHAIN** · `0004000000134500`
+- **Attack on Titan 2: Future Coordinates** · `00040000001AA200`
 
 1. [Patcher.html](../Patcher.html) → **Choose ROM**  (.3ds / .cci)
 2. Choose your own file. It stays on this device. Save the new copy separately and keep the original.
@@ -19,10 +19,9 @@ Alternatively, close the emulator and place the matching IPS in its user directo
 
 `load/mods/<Title ID>/code.ips`
 
-- [Attack on Titan: The Last Wings of Mankind](../patches/The-Last-Wings-of-Mankind-Chinese.ips) — Japanese release · Chinese fan translation · `00040000000DF800`
-- [Attack on Titan: The Last Wings of Mankind CHAIN](../patches/The-Last-Wings-of-Mankind-CHAIN-Chinese.ips) — Japanese release · Chinese fan translation · `0004000000134500`
-- [Attack on Titan 2: Future Coordinates](../patches/Attack-on-Titan-2-Future-Coordinates-Chinese.ips) — Japanese release · Chinese fan translation · `00040000001AA200`
-- [Attack on Titan 2: Future Coordinates](../patches/Attack-on-Titan-2-Future-Coordinates-Japanese.ips) — Japanese release · Original Japanese · IPS only · `00040000001AA200`
+- Attack on Titan: The Last Wings of Mankind · SHA-256 [7a570039](../patches/The-Last-Wings-of-Mankind.ips)
+- Attack on Titan: The Last Wings of Mankind CHAIN · SHA-256 [7e3bc306](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
+- Attack on Titan 2: Future Coordinates · SHA-256 [45ed50c9](../patches/Attack-on-Titan-2-Future-Coordinates-45ed50c9.ips) / [e875ec67](../patches/Attack-on-Titan-2-Future-Coordinates-e875ec67.ips)
 
 ⚠ Unknown, modified or already patched file. Check the exact edition. Read or verification failed. Try a current desktop browser.
 

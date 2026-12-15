@@ -29,12 +29,12 @@ test('block verification, copy semantics and rejection',async()=>{
  await assert.rejects(patch(source,[{...p,edits:[[1,'abcd']]}]),/patch/)
 })
 
-test('public build labels use game names and language only',()=>{
+test('public build labels use game names only',()=>{
  for(const p of profiles){
   assert.equal(p.title,require('../src/titles.json').en[p.id])
   assert.match(p.id,/^[a-z]+$/)
  }
- for(const name of require('node:fs').readdirSync('patches'))assert.match(name,/^[A-Za-z2-]+-(Japanese|Chinese)\.ips$/)
+ for(const name of require('node:fs').readdirSync('patches'))assert.match(name,/^[A-Za-z2-]+(?:-[a-f0-9]{8})?\.ips$/)
 })
 
 const chooseLanguage=require('../src/locale.cjs')
@@ -53,24 +53,31 @@ test('language priority and fallback',()=>{
   new Function(s.split('<script>')[1].split('</script>')[0])
  }
 })
-test('every locale identifies all editions and links the correct IPS',()=>{
- const fs=require('node:fs'),names=require('../src/titles.json'),editions=require('../src/editions.json')
+test('three games and four hash-matched IPS downloads in every locale',()=>{
+ const fs=require('node:fs'),names=require('../src/titles.json'),games=require('../src/editions.json')
  const read=f=>fs.readFileSync(f,'utf8')
  assert.deepEqual(Object.keys(names).sort(),Object.keys(dict).sort())
- assert.equal(new Set(editions.map(e=>e.file)).size,4)
+ assert.deepEqual(games.map(g=>g.key),['wings','chain','coordinates'])
+ assert.deepEqual(games.map(g=>g.patches.length),[1,1,2])
+ assert(read('docs/index.html').includes('YanSGod/AoT-3DS-Rendering-Fix/releases/download/'))
  for(const [code,t] of Object.entries(names)){
   const md=read('docs/'+code+'.md')
   assert.equal(t.chain,t.wings+' CHAIN')
   assert.match(t.coordinates,/[2２]/)
-  for(const p of editions){
-   const title=t[p.key]
-   assert(title&&title.length>8&&t[p.variant])
-   assert(md.includes('['+title+'](../patches/'+p.file+') — '+t[p.variant]))
-   assert(read('README.md').includes('](patches/'+p.file+')'))
-   assert(read('docs/index.html').includes(title))
-   assert(read('Patcher.html').includes(title))
-   assert.equal(p.tid,profiles.find(x=>x.id===p.key).tid)
-   assert.equal(read('patches/'+p.file).slice(0,5),'PATCH')
+  assert(!t.cn&&!t.jp)
+  for(const g of games){
+   const p=profiles.find(x=>x.id===g.key)
+   assert.equal(p.tid,g.tid)
+   assert.equal(p.input,g.patches[0].hash)
+   assert(read('docs/index.html').includes(t[g.key])&&read('Patcher.html').includes(t[g.key]))
+   for(const {hash,file} of g.patches){
+    const prefix=hash.slice(0,8)
+    assert(read('README.md').includes('Input   '+hash))
+    assert(read('README.md').includes('['+prefix+'](patches/'+file+')'))
+    assert(md.includes('['+prefix+'](../patches/'+file+')'))
+    assert.equal(read('patches/'+file).slice(0,5),'PATCH')
+    if(g.patches.length>1)assert(file.endsWith('-'+prefix+'.ips'))
+   }
   }
  }
 })

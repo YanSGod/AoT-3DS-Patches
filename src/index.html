@@ -34,7 +34,7 @@ lang.onchange=()=>{
   const li=document.createElement('li'),id=document.createElement('code');
   li.textContent=titles[p.id];id.textContent=p.tid;li.append(id);el('games').append(li);
  }
- if(ready)statusBox.textContent='✓ '+titles[ready.id]+' — '+titles.cn;
+ if(ready)statusBox.textContent='✓ '+titles[ready.id];
  if(current)statusBox.textContent=t(current);
 };
 lang.onchange();

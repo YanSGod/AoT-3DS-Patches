@@ -2,11 +2,11 @@
 
 # オフライン ROM パッチャー
 
-**下記の中国語化版 3 種のみ対応。エミュレーター専用です。3DS 実機では使用しないでください。**
+**SHA-256 が一致するファイルのみ対応。エミュレーター専用です。3DS 実機では使用しないでください。**
 
-- **進撃の巨人 ～人類最後の翼～** — 日本版・有志による中国語訳 · `00040000000DF800`
-- **進撃の巨人 ～人類最後の翼～ CHAIN** — 日本版・有志による中国語訳 · `0004000000134500`
-- **進撃の巨人２～未来の座標～** — 日本版・有志による中国語訳 · `00040000001AA200`
+- **進撃の巨人 ～人類最後の翼～** · `00040000000DF800`
+- **進撃の巨人 ～人類最後の翼～ CHAIN** · `0004000000134500`
+- **進撃の巨人２～未来の座標～** · `00040000001AA200`
 
 1. [Patcher.html](../Patcher.html) → **ROM を選択**  (.3ds / .cci)
 2. お手持ちのファイルを選択します。処理は端末内で完結します。元のファイルを残して別名で保存してください。
@@ -19,10 +19,9 @@
 
 `load/mods/<Title ID>/code.ips`
 
-- [進撃の巨人 ～人類最後の翼～](../patches/The-Last-Wings-of-Mankind-Chinese.ips) — 日本版・有志による中国語訳 · `00040000000DF800`
-- [進撃の巨人 ～人類最後の翼～ CHAIN](../patches/The-Last-Wings-of-Mankind-CHAIN-Chinese.ips) — 日本版・有志による中国語訳 · `0004000000134500`
-- [進撃の巨人２～未来の座標～](../patches/Attack-on-Titan-2-Future-Coordinates-Chinese.ips) — 日本版・有志による中国語訳 · `00040000001AA200`
-- [進撃の巨人２～未来の座標～](../patches/Attack-on-Titan-2-Future-Coordinates-Japanese.ips) — 日本版・日本語オリジナル · IPS のみ · `00040000001AA200`
+- 進撃の巨人 ～人類最後の翼～ · SHA-256 [7a570039](../patches/The-Last-Wings-of-Mankind.ips)
+- 進撃の巨人 ～人類最後の翼～ CHAIN · SHA-256 [7e3bc306](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
+- 進撃の巨人２～未来の座標～ · SHA-256 [45ed50c9](../patches/Attack-on-Titan-2-Future-Coordinates-45ed50c9.ips) / [e875ec67](../patches/Attack-on-Titan-2-Future-Coordinates-e875ec67.ips)
 
 ⚠ 未対応の版、変更済み、または適用済みのファイルです。 読み込みまたは照合に失敗しました。最新の PC ブラウザーをお試しください。
 

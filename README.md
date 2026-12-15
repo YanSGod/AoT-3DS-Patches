@@ -14,16 +14,15 @@ Offline tools for the first mission rendering problems in three Attack on Titan 
 2. Choose your own matching .3ds or .cci file. Every 16 MiB block is checked locally with SHA-256. No network requests. A mismatch stops processing. The file name alone does not establish compatibility.
 3. Save the fixed copy under a new name, keeping the original. Allow at least 2 GB free. Start from a cold boot without other patches. To roll back, open the original. Keep a separate backup of your save.
 
-**The interface language does not change the game language.** Only the three listed Chinese translations of Japanese builds are supported by the ROM tool. The original Japanese edition of *Attack on Titan 2: Future Coordinates* has a separate IPS option. Neither US nor European Humanity in Chains has been verified.
+Match the full input [SHA-256](#sha-256) before using IPS. Links show the first eight characters of the input hash. A matching Title ID alone is insufficient.
 
 [Game names and regional references](docs/titles.md)
 
-| Game | Edition | Title ID | External patch |
-|---|---|---|---|
-| Attack on Titan: The Last Wings of Mankind | Japanese release · Chinese fan translation | `00040000000DF800` | [IPS](patches/The-Last-Wings-of-Mankind-Chinese.ips) |
-| Attack on Titan: The Last Wings of Mankind CHAIN | Japanese release · Chinese fan translation | `0004000000134500` | [IPS](patches/The-Last-Wings-of-Mankind-CHAIN-Chinese.ips) |
-| Attack on Titan 2: Future Coordinates | Japanese release · Chinese fan translation | `00040000001AA200` | [IPS](patches/Attack-on-Titan-2-Future-Coordinates-Chinese.ips) |
-| Attack on Titan 2: Future Coordinates | Japanese release · Original Japanese | `00040000001AA200` | [IPS](patches/Attack-on-Titan-2-Future-Coordinates-Japanese.ips) |
+| Game | Title ID | IPS by input SHA-256 |
+|---|---|---|
+| Attack on Titan: The Last Wings of Mankind | `00040000000DF800` | [7a570039](patches/The-Last-Wings-of-Mankind.ips) |
+| Attack on Titan: The Last Wings of Mankind CHAIN | `0004000000134500` | [7e3bc306](patches/The-Last-Wings-of-Mankind-CHAIN.ips) |
+| Attack on Titan 2: Future Coordinates | `00040000001AA200` | [45ed50c9](patches/Attack-on-Titan-2-Future-Coordinates-45ed50c9.ips) / [e875ec67](patches/Attack-on-Titan-2-Future-Coordinates-e875ec67.ips) |
 
 ![Left column shows fallback and right column shows automatic correction. From top to bottom Future Coordinates, The Last Wings of Mankind and CHAIN.](docs/compare.png)
 
@@ -42,19 +41,19 @@ Tested on Windows with local Citra Nightly 2104 diagnostic builds using Vulkan. 
 ## SHA-256
 
 ```text
-Attack on Titan 2: Future Coordinates — Japanese release · Chinese fan translation
+Attack on Titan 2: Future Coordinates
 Input   45ed50c92acaedaf48dc9f4804a5c37e2fbabe2e9fa7f5e159193156eea06b05
 Output  c52fdbec275ead5424d69a68b83ff04f4785de2937b8e22336ff1109021feaf0
 
-Attack on Titan: The Last Wings of Mankind — Japanese release · Chinese fan translation
+Attack on Titan: The Last Wings of Mankind
 Input   7a570039131979ade128d4a5ce9b014790af216b837cc9971fb3441ec64e7980
 Output  be65eba08ed274d4497e666ec8664c059dc0fa6af71feb9ea8fc5908a228169b
 
-Attack on Titan: The Last Wings of Mankind CHAIN — Japanese release · Chinese fan translation
+Attack on Titan: The Last Wings of Mankind CHAIN
 Input   7e3bc306ebf9331765c1d1b7dc54f9abade956a543743d067af22976055f69d4
 Output  b6a588e1505c05caea2ca047131ad767b0981a677dfd1dc5e8c22ea54984ba41
 
-Attack on Titan 2: Future Coordinates — Japanese release · Original Japanese (IPS only)
+Attack on Titan 2: Future Coordinates (IPS only)
 Input   e875ec676fbb7e159246562e533ba45a7c8ae653e756d147a6548129326400f4
 ```
 
