@@ -20,15 +20,4 @@ The manifest stores five edits for each tested input. They cover a branch, the r
 
 The embedded routines in mauto.s and wauto.s query GetSystemInfo type 0x20000, parameter 0. They require a success result and 64-bit ID 1 or 2. Other returns keep the original commands. See [Azahar](https://github.com/azahar-emu/azahar/blob/master/src/core/hle/kernel/svc.cpp), [MMJ](https://github.com/weihuoya/citra/blob/master/src/core/hle/kernel/svc.cpp) and [Luma3DS](https://github.com/LumaTeam/Luma3DS/blob/master/k11_extension/source/svc/GetSystemInfo.c). Unsupported emulators may show the original fault. Simulating an unsupported return does not establish real hardware compatibility.
 
-## Renderer experiments
-
-The independent patches under emulator target Citra commit 0ff3440232d6bc9226e37c41c05c5aead03f37fd. Start with a matching checkout and its submodules. Check a selected patch with git apply --check, apply with git apply, then build the SDL target with the matching upstream dependencies. Example for the sampler experiment on a configured build host.
-
-```sh
-git apply --check /path/to/emulator/vk-base-filter.patch
-git apply /path/to/emulator/vk-base-filter.patch
-cmake -S . -B build -G Ninja
-cmake --build build --target citra
-```
-
-Future-Coordinates-Vulkan is title-specific. The sampler and weighted Max SPIR-V experiments match graphics state across titles and need wider regression tests. The latter scales source RGB by source alpha before Max and leaves alpha intact. Neither renderer modification is required for the ROM tool. No Azahar port is claimed.
+[Citra Vulkan experiments and build instructions](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/tree/main/emulator)
