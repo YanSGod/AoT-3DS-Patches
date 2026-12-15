@@ -1,0 +1,23 @@
+diff --git a/src/video_core/renderer_vulkan/vk_texture_runtime.cpp b/src/video_core/renderer_vulkan/vk_texture_runtime.cpp
+index 2db1a9c..86c16b9 100644
+--- a/src/video_core/renderer_vulkan/vk_texture_runtime.cpp
++++ b/src/video_core/renderer_vulkan/vk_texture_runtime.cpp
+@@ -1526,13 +1526,16 @@ Sampler::Sampler(TextureRuntime& runtime, const VideoCore::SamplerParams& params
+     const vk::SamplerAddressMode wrap_u = PicaToVK::WrapMode(params.wrap_s);
+     const vk::SamplerAddressMode wrap_v = PicaToVK::WrapMode(params.wrap_t);
+     const float lod_min = static_cast<float>(params.lod_min);
+-    const float lod_max = static_cast<float>(params.lod_max);
++    // At maxLod zero Vulkan always selects magFilter, even for minification.
++    // Keep level zero with nearest mip selection while allowing positive LOD.
++    const bool base_only = params.lod_min == 0 && params.lod_max == 0 && mag_filter != min_filter;
++    const float lod_max = base_only ? 0.25f : static_cast<float>(params.lod_max);
+ 
+     const vk::SamplerCreateInfo sampler_info = {
+         .pNext = use_border_color ? &border_color_info : nullptr,
+         .magFilter = mag_filter,
+         .minFilter = min_filter,
+-        .mipmapMode = mipmap_mode,
++        .mipmapMode = base_only ? vk::SamplerMipmapMode::eNearest : mipmap_mode,
+         .addressModeU = wrap_u,
+         .addressModeV = wrap_v,
+         .mipLodBias = 0,

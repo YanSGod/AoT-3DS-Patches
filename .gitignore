@@ -1,0 +1,12 @@
+*.3ds
+*.cci
+*.cia
+*.app
+*.bin
+*.raw
+*.sav
+*.log
+*.zip
+user/
+sdmc/
+node_modules/

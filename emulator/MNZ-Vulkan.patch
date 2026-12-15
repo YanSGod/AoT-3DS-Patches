@@ -1,0 +1,75 @@
+diff --git a/src/video_core/renderer_vulkan/vk_rasterizer.cpp b/src/video_core/renderer_vulkan/vk_rasterizer.cpp
+index 0208c8c..16046ac 100644
+--- a/src/video_core/renderer_vulkan/vk_rasterizer.cpp
++++ b/src/video_core/renderer_vulkan/vk_rasterizer.cpp
+@@ -8,6 +8,8 @@
+ #include "common/math_util.h"
+ #include "common/microprofile.h"
+ #include "common/settings.h"
++#include "core/core.h"
++#include "core/loader/loader.h"
+ #include "core/memory.h"
+ #include "video_core/pica/pica_core.h"
+ #include "video_core/renderer_vulkan/renderer_vulkan.h"
+@@ -137,6 +139,11 @@ void RasterizerVulkan::TickFrame() {
+ 
+ void RasterizerVulkan::LoadDiskResources(const std::atomic_bool& stop_loading,
+                                          const VideoCore::DiskResourceLoadCallback& callback) {
++    u64 title{};
++    mnz_workaround = Core::System::GetInstance().GetAppLoader().ReadProgramId(title) ==
++                         Loader::ResultStatus::Success &&
++                     title == 0x00040000001AA200ULL;
++    mnz_auxiliary = false;
+     pipeline_cache.LoadDiskCache();
+ }
+ 
+@@ -516,6 +523,36 @@ bool RasterizerVulkan::Draw(bool accelerate, bool is_indexed) {
+     const auto draw_rect = fb_helper.DrawRect();
+     renderpass_cache.BeginRendering(framebuffer, draw_rect);
+ 
++    // Future Coordinates (JP): the auxiliary pass shares the physical depth
++    // address but uses a different image layout. Initialize the main attachment
++    // once on return, retaining all subsequent depth tests and stencil data.
++    if (mnz_workaround) {
++        const auto& fb = regs.framebuffer.framebuffer;
++        const auto color = fb.GetColorBufferPhysicalAddress();
++        const bool shared = fb.GetDepthBufferPhysicalAddress() == 0x18300000 &&
++                            regs.rasterizer.depthmap_enable.Value() ==
++                                Pica::RasterizerRegs::WBuffering;
++        const bool main_pass = shared && color == 0x18000000 && using_depth_fb &&
++                               regs.framebuffer.output_merger.depth_color_mask == 0x1F51 &&
++                               fs_uniform_block_data.data.depth_scale < 0.f;
++        if (mnz_auxiliary && main_pass && draw_rect.GetWidth() && draw_rect.GetHeight()) {
++            scheduler.Record([draw_rect](vk::CommandBuffer cmd) {
++                vk::ClearAttachment attachment{};
++                attachment.aspectMask = vk::ImageAspectFlagBits::eDepth;
++                attachment.clearValue.depthStencil.depth = 1.f;
++                vk::ClearRect rect{};
++                rect.rect.offset.x = static_cast<s32>(draw_rect.left);
++                rect.rect.offset.y = static_cast<s32>(draw_rect.bottom);
++                rect.rect.extent.width = draw_rect.GetWidth();
++                rect.rect.extent.height = draw_rect.GetHeight();
++                rect.layerCount = 1;
++                cmd.clearAttachments(1, &attachment, 1, &rect);
++            });
++        }
++        mnz_auxiliary = shared && color == 0x1802EE00 &&
++                        fs_uniform_block_data.data.depth_scale == 1.f;
++    }
++
+     // Configure viewport and scissor
+     const auto viewport = fb_helper.Viewport();
+     pipeline_info.dynamic.viewport = Common::Rectangle<s32>{
+diff --git a/src/video_core/renderer_vulkan/vk_rasterizer.h b/src/video_core/renderer_vulkan/vk_rasterizer.h
+index 5cd795e..37a343f 100644
+--- a/src/video_core/renderer_vulkan/vk_rasterizer.h
++++ b/src/video_core/renderer_vulkan/vk_rasterizer.h
+@@ -143,6 +143,8 @@ private:
+     void MakeSoftwareVertexLayout();
+ 
+ private:
++    bool mnz_workaround{};
++    bool mnz_auxiliary{};
+     const Instance& instance;
+     Scheduler& scheduler;
+     RenderpassCache& renderpass_cache;

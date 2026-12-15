@@ -1,0 +1,19 @@
+diff --git a/src/video_core/shader/generator/spv_fs_shader_gen.cpp b/src/video_core/shader/generator/spv_fs_shader_gen.cpp
+index 5f3158a..5de1af6 100644
+--- a/src/video_core/shader/generator/spv_fs_shader_gen.cpp
++++ b/src/video_core/shader/generator/spv_fs_shader_gen.cpp
+@@ -101,6 +101,14 @@ void FragmentModule::Generate() {
+     }
+ 
+     // Write output color
++    const auto& blend = config.framebuffer.rgb_blend;
++    if (blend.eq == FramebufferRegs::BlendEquation::Max &&
++        blend.src_factor == FramebufferRegs::BlendFactor::SourceAlpha &&
++        blend.dst_factor == FramebufferRegs::BlendFactor::One) {
++        const Id a = OpVectorShuffle(vec_ids.Get(4), color, color, 3, 3, 3, 3);
++        const Id scaled = OpFMul(vec_ids.Get(4), color, a);
++        color = OpVectorShuffle(vec_ids.Get(4), scaled, color, 0, 1, 2, 7);
++    }
+     OpStore(color_id, color);
+     OpReturn();
+     OpFunctionEnd();

@@ -1,0 +1,90 @@
+{
+  "en": [
+    "Rendering fixes",
+    "Download the offline patcher",
+    "Open Patcher.html in your browser. Choose your ROM, wait for verification and save a new copy.",
+    "Alternatively, close the emulator and place the matching IPS in its user directory. Check the SHA-256 first. Never combine the two methods.",
+    "Original behavior → Automatic fix",
+    "Compatibility and downloads"
+  ],
+  "zh-Hans": [
+    "渲染修复指南",
+    "下载离线修补工具",
+    "用浏览器打开 Patcher.html，选择 ROM，等待校验完成，再另存新副本。",
+    "也可使用外挂。先核对 SHA-256，关闭模拟器后把对应的 IPS 放在用户目录下。两种方式请勿叠加。",
+    "原有表现 → 自动修正",
+    "兼容性与下载"
+  ],
+  "zh-Hant": [
+    "渲染修正指南",
+    "下載離線修補工具",
+    "用瀏覽器開啟 Patcher.html，選擇 ROM，等驗證完成後另存新檔。",
+    "也可使用外掛。先核對 SHA-256，關閉模擬器後將相符的 IPS 放入使用者目錄。兩種方式請勿併用。",
+    "原始畫面 → 自動修正",
+    "相容性與下載"
+  ],
+  "ja": [
+    "描画不具合の修正ガイド",
+    "オフラインパッチャーをダウンロード",
+    "ブラウザーで Patcher.html を開き、ROM を選びます。照合が終わったら別名で保存します。",
+    "代わりに IPS も使えます。SHA-256 を照合し、エミュレーターを終了してから、対応する IPS をユーザーフォルダーに配置してください。併用は避けてください。",
+    "適用前 → 自動修正後",
+    "対応状況とダウンロード"
+  ],
+  "ko": [
+    "그래픽 오류 수정 안내",
+    "오프라인 패치 도구 다운로드",
+    "브라우저에서 Patcher.html을 열고 ROM을 선택하세요. 확인이 끝나면 다른 이름으로 저장하세요.",
+    "대신 IPS를 사용할 수도 있습니다. SHA-256을 확인하고 에뮬레이터를 종료한 후 해당 IPS를 사용자 폴더에 넣으세요. 두 방법을 함께 사용하지 마세요.",
+    "수정 전 → 자동 수정 후",
+    "호환성 및 다운로드"
+  ],
+  "es": [
+    "Guía de corrección gráfica",
+    "Descargar el parcheador sin conexión",
+    "Abre Patcher.html en el navegador, elige la ROM y guarda una copia tras la verificación.",
+    "Otra opción es verificar el SHA-256, cerrar el emulador y colocar el IPS correspondiente en su carpeta de usuario. No combines ambos métodos.",
+    "Antes → Corrección automática",
+    "Compatibilidad y descargas"
+  ],
+  "pt-BR": [
+    "Guia de correção gráfica",
+    "Baixar o aplicador offline",
+    "Abra Patcher.html no navegador, escolha a ROM e salve uma cópia após a verificação.",
+    "Outra opção é conferir o SHA-256, fechar o emulador e colocar o IPS correspondente na pasta do usuário. Não combine os métodos.",
+    "Antes → Correção automática",
+    "Compatibilidade e downloads"
+  ],
+  "fr": [
+    "Guide des correctifs graphiques",
+    "Télécharger le correctif hors ligne",
+    "Ouvrez Patcher.html dans votre navigateur, choisissez la ROM et enregistrez une copie après vérification.",
+    "Vous pouvez aussi vérifier le SHA-256, fermer l’émulateur et placer le fichier IPS correspondant dans son dossier utilisateur. Ne cumulez pas les deux méthodes.",
+    "Avant → Correction automatique",
+    "Compatibilité et téléchargements"
+  ],
+  "de": [
+    "Anleitung zur Grafikkorrektur",
+    "Offline-Patcher herunterladen",
+    "Öffne Patcher.html im Browser, wähle die ROM und speichere nach der Prüfung eine Kopie.",
+    "Alternativ kannst du die SHA-256-Prüfsumme vergleichen, den Emulator schließen und die passende IPS-Datei im Benutzerordner ablegen. Kombiniere die Methoden nicht.",
+    "Vorher → Automatische Korrektur",
+    "Kompatibilität und Downloads"
+  ],
+  "it": [
+    "Guida alle correzioni grafiche",
+    "Scarica il patcher offline",
+    "Apri Patcher.html nel browser, scegli la ROM e salva una copia dopo la verifica.",
+    "In alternativa, verifica lo SHA-256, chiudi l’emulatore e inserisci il file IPS corrispondente nella cartella utente. Non combinare i due metodi.",
+    "Prima → Correzione automatica",
+    "Compatibilità e download"
+  ],
+  "id": [
+    "Panduan perbaikan grafis",
+    "Unduh pemasang patch luring",
+    "Buka Patcher.html di peramban, pilih ROM, lalu simpan salinan setelah verifikasi selesai.",
+    "Sebagai alternatif, periksa SHA-256, tutup emulator, lalu taruh IPS yang cocok di folder pengguna emulator. Jangan gunakan kedua metode sekaligus.",
+    "Sebelum → Perbaikan otomatis",
+    "Kompatibilitas dan unduhan"
+  ]
+}
