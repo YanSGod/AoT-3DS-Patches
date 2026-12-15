@@ -1,18 +1,13 @@
 const fs=require('node:fs')
 const {pipeline}=require('node:stream/promises')
-const {createHash}=require('node:crypto')
 const {patch}=require('../src/core.cjs')
 const profiles=require('../src/manifest.json')
 async function run(){
- const [, ,input,output]=process.argv
- if(!input)throw Error('node tools/patch.cjs INPUT [NEW-FILE.3ds]')
- const {profile,blob}=await patch(await fs.openAsBlob(input),profiles)
- console.log('Verified',profile.title,profile.input)
- if(!output)return
+ const [, ,game,input,output]=process.argv
+ const profile=profiles.find(p=>p.id===game)
+ if(!profile||!output)throw Error('node tools/patch.cjs GAME INPUT OUTPUT\n'+profiles.map(p=>p.id+'  '+p.title).join('\n'))
+ const {blob}=await patch(await fs.openAsBlob(input),profile)
  await pipeline(blob.stream(),fs.createWriteStream(output,{flags:'wx'}))
- const hash=createHash('sha256')
- for await(const b of fs.createReadStream(output))hash.update(b)
- if(hash.digest('hex')!==profile.output)throw Error('Output verification failed. Do not use the copy.')
- console.log('Verified output',profile.output)
+ console.log(profile.title,output)
 }
-run().catch(e=>{console.error(e.message==='version'?'Unsupported or modified input':e.message);process.exitCode=1})
+run().catch(e=>{console.error(e.message==='version'?'Cannot apply this patch at the expected location.':e.message);process.exitCode=1})

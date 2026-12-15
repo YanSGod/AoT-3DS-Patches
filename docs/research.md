@@ -12,11 +12,11 @@ At capture group 188 the 264 × 240 RGB region matched the IPS with the automati
 
 In this scene the auxiliary pass has a null depth pointer, but the emulator can retain the previous depth binding. The original preview-only workaround failed in the city. For the matching auxiliary color target the patch substitutes a zero-depth binding for the secondary render-buffer dimension command. On the matching main target it restores physical depth 0x18300000. The primary size command remains. This depends on emulator behavior.
 
-In the 1× ROM (input SHA-256 prefix 45ed50c9) experiment the auxiliary binding was removed on 5,093 draws. All 301 observed transitions to the target main state restored depth. The control retained the black screen. IPS was also tested on both listed inputs at internal 1× and 3×. The capture harness outputs 400 × 480 images for these tests.
+In the 1× ROM experiment the auxiliary binding was removed on 5,093 draws. All 301 observed transitions to the target main state restored depth. The control retained the black screen. IPS was also tested on both listed inputs at internal 1× and 3×. The capture harness outputs 400 × 480 images for these tests.
 
-## ROM tool and verification
+## ROM tool
 
-The manifest stores five edits for each tested input. They cover a branch, the routine in existing text-page padding, the ExeFS code hash, the NCCH ExeFS hash and its card-header mirror. No image is bundled. The browser validates every source block plus the modified first block. The rest is a slice of the original. The CLI additionally checks the final file. The three outputs were hashed against the internally tested copies. No signing is performed.
+The manifest stores five edits for each tested input. They cover a branch, the routine in existing text-page padding, the ExeFS code hash, the NCCH ExeFS hash and its card-header mirror. Select the game manually. The tool reads only the instruction and padding it replaces. It does not verify the whole image or detect the game. Changes elsewhere in the executable can invalidate the precomputed header fields. No signing is performed.
 
 The embedded routines in mauto.s and wauto.s query GetSystemInfo type 0x20000, parameter 0. They require a success result and 64-bit ID 1 or 2. Other returns keep the original commands. See [Azahar](https://github.com/azahar-emu/azahar/blob/master/src/core/hle/kernel/svc.cpp), [MMJ](https://github.com/weihuoya/citra/blob/master/src/core/hle/kernel/svc.cpp) and [Luma3DS](https://github.com/LumaTeam/Luma3DS/blob/master/k11_extension/source/svc/GetSystemInfo.c). Unsupported emulators may show the original fault. Simulating an unsupported return does not establish real hardware compatibility.
 

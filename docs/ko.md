@@ -10,25 +10,23 @@
 - **진격의 거인 ~인류 최후의 날개~ CHAIN** · `0004000000134500`
 - **진격의 거인 2 ~미래의 좌표~** · `00040000001AA200`
 
-브라우저에서 [Patcher.html](../Patcher.html)을 열고 ROM을 선택하세요. 확인이 끝나면 다른 이름으로 저장하세요.
+[Patcher.html](../Patcher.html) · 게임을 선택하고 ROM을 연 뒤 새 파일로 저장하세요.
 
 ## IPS
 
-대신 IPS를 사용할 수도 있습니다. SHA-256을 확인하고 에뮬레이터를 종료한 후 해당 IPS를 사용자 폴더에 넣으세요. 두 방법을 함께 사용하지 마세요.
+에뮬레이터를 종료하고 IPS를 code.ips로 바꿔 사용자 폴더에 넣으세요. 패치된 ROM과 함께 쓰지 마세요.
 
 `load/mods/<Title ID>/code.ips`
 
-- 진격의 거인 ~인류 최후의 날개~ · SHA-256 [7a570039](../patches/The-Last-Wings-of-Mankind.ips)
-- 진격의 거인 ~인류 최후의 날개~ CHAIN · SHA-256 [7e3bc306](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
-- 진격의 거인 2 ~미래의 좌표~ · SHA-256 [45ed50c9](../patches/Attack-on-Titan-2-Future-Coordinates-45ed50c9.ips) / [e875ec67](../patches/Attack-on-Titan-2-Future-Coordinates-e875ec67.ips)
-
-[SHA-256](../README.md#sha-256) · [IPS](../README.md#ips)
+- 진격의 거인 ~인류 최후의 날개~ · [IPS](../patches/The-Last-Wings-of-Mankind.ips)
+- 진격의 거인 ~인류 최후의 날개~ CHAIN · [IPS](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
+- 진격의 거인 2 ~미래의 좌표~ · [원본](../patches/Attack-on-Titan-2-Future-Coordinates-Original.ips) / [수정본](../patches/Attack-on-Titan-2-Future-Coordinates-Modified.ips)
 
 <a name="faq"></a>
 
 ## 자주 묻는 질문과 해결 방법
 
-- 파일이 거부되면 원본 .3ds 또는 .cci의 전체 SHA-256을 확인하세요. 중복 적용하거나 CIA의 확장자만 바꾸지 마세요.
+- 적용할 수 없습니다. 선택한 게임과 패치 전 파일을 확인하세요.
 - 변화가 없으면 한 가지 방법만 사용하세요. IPS는 사용자 폴더의 `load/mods/<Title ID>/code.ips`와 로그의 “patching code.bin”을 확인하고 상태 저장을 불러오지 말고 재시작하세요.
 - Android에서 CIA 설치는 필요 없습니다. 메모리가 부족하면 PC에서 사본을 만드세요. IPS 지원 여부도 확인하세요.
 
@@ -36,18 +34,15 @@
 
 ## 호환성 목록
 
-- 표에는 원본 SHA-256 앞 8자리만 표시됩니다. 전체 64자리를 비교하세요. Title ID가 같아도 목록에 없는 파일은 미검증입니다.
+- 후속작 원본에는 원본 IPS를 사용하세요. 다른 IPS와 도구는 테스트한 수정 실행 파일만 지원합니다.
 
-| 3DS | SHA-256 | ROM / IPS |
+| 3DS | Title ID | ROM / IPS |
 |---|---|---|
-| 진격의 거인 ~인류 최후의 날개~ | 7a570039 | Patcher.html / IPS |
-| 진격의 거인 ~인류 최후의 날개~ CHAIN | 7e3bc306 | Patcher.html / IPS |
-| 진격의 거인 2 ~미래의 좌표~ | 45ed50c9 | Patcher.html / IPS |
-| 진격의 거인 2 ~미래의 좌표~ | e875ec67 | IPS 전용 |
+| 진격의 거인 ~인류 최후의 날개~ | 00040000000DF800 | Patcher.html / IPS |
+| 진격의 거인 ~인류 최후의 날개~ CHAIN | 0004000000134500 | Patcher.html / IPS |
+| 진격의 거인 2 ~미래의 좌표~ | 00040000001AA200 | Patcher.html / IPS |
 
 - Windows Citra Nightly 2104 진단 빌드와 Vulkan으로 도입부만 확인했습니다. Android, MMJ, Azahar, OpenGL은 미검증입니다. 3DS 실기에는 설치하지 마세요.
-
-[SHA-256](https://github.com/YanSGod/AoT-3DS-Rendering-Fix#sha-256)
 
 <a name="recovery"></a>
 

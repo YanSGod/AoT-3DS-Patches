@@ -1,32 +1,32 @@
 const assert=require('node:assert/strict')
 const {test}=require('node:test')
-const {patch,chunkSize,fingerprint}=require('../src/core.cjs')
+const {patch}=require('../src/core.cjs')
 const dict=require('../src/strings.json')
 const profiles=require('../src/manifest.json')
 test('profiles, languages and generated page',()=>{
  assert.equal(Object.keys(dict).length,11)
  for(const v of Object.values(dict))assert(v.length===10&&v.every(Boolean))
- assert.equal(new Set(profiles.map(p=>p.size)).size,3)
+ assert.equal(profiles.length,3)
  for(const p of profiles){
-  assert.equal(p.blocks.length,Math.ceil(p.size/chunkSize))
   assert.equal(p.edits.length,5)
-  for(const hex of [...p.blocks,p.patchedBlock,p.input,p.output])assert.match(hex,/^[0-9a-f]{64}$/)
+  assert(!p.blocks&&!p.input&&!p.output)
  }
  const page=require('node:fs').readFileSync('Patcher.html','utf8')
  new Function(page.split('<script>')[1].split('</script>')[0])
  assert(page.includes("connect-src 'none'"))
 })
-test('block verification, copy semantics and rejection',async()=>{
- const first=new Uint8Array(chunkSize),tail=new Uint8Array([4,5])
- const source=new Blob([first,tail]), altered=first.slice()
- altered.set([254,255],1)
- const p={size:source.size,blocks:[await fingerprint(first),await fingerprint(tail)],edits:[[1,'feff']],patchedBlock:await fingerprint(altered)}
- const {blob}=await patch(source,[p])
- assert.deepEqual(new Uint8Array(await blob.slice(0,3).arrayBuffer()),new Uint8Array([0,254,255]))
- assert.deepEqual(new Uint8Array(await blob.slice(-2).arrayBuffer()),tail)
- assert.equal(await fingerprint(await source.slice(0,chunkSize).arrayBuffer()),p.blocks[0])
- for(const file of [blob,new Blob([]),new Blob([first,new Uint8Array([4,9])])])await assert.rejects(patch(file,[p]),/version/)
- await assert.rejects(patch(source,[{...p,edits:[[1,'abcd']]}]),/patch/)
+test('manual selection only edits specified ranges and preserves the original',async()=>{
+ const original=new Blob([new Uint8Array([9,1,2,3,4,8,0,0,7])])
+ const p={instruction:'01020304',edits:[[1,'feff1011'],[6,'bbbb']]}
+ const {blob}=await patch(original,p)
+ assert.deepEqual([...new Uint8Array(await blob.arrayBuffer())],[9,254,255,16,17,8,187,187,7])
+ assert.deepEqual([...new Uint8Array(await original.arrayBuffer())],[9,1,2,3,4,8,0,0,7])
+ await assert.rejects(patch(original),/version/)
+ await assert.rejects(patch(blob,p),/version/)
+ await assert.rejects(patch(original.slice(0,4),p),/version/)
+ const html=require('fs').readFileSync('Patcher.html','utf8')
+ assert(html.includes('<select id="games"')&&html.includes('p.id===games.value'))
+ assert(!/SHA-256|subtle.digest|fingerprint/.test(html))
 })
 
 test('public build labels use game names only',()=>{
@@ -34,7 +34,7 @@ test('public build labels use game names only',()=>{
   assert.equal(p.title,require('../src/titles.json').en[p.id])
   assert.match(p.id,/^[a-z]+$/)
  }
- for(const name of require('node:fs').readdirSync('patches'))assert.match(name,/^[A-Za-z2-]+(?:-[a-f0-9]{8})?\.ips$/)
+ for(const name of require('node:fs').readdirSync('patches'))assert.match(name,/^[A-Za-z2-]+\.ips$/)
 })
 
 const chooseLanguage=require('../src/locale.cjs')
@@ -53,7 +53,7 @@ test('language priority and fallback',()=>{
   new Function(s.split('<script>')[1].split('</script>')[0])
  }
 })
-test('three games and four hash-matched IPS downloads in every locale',()=>{
+test('three games and four IPS downloads in every locale',()=>{
  const fs=require('node:fs'),names=require('../src/titles.json'),games=require('../src/editions.json')
  const read=f=>fs.readFileSync(f,'utf8')
  assert.deepEqual(Object.keys(names).sort(),Object.keys(dict).sort())
@@ -68,15 +68,12 @@ test('three games and four hash-matched IPS downloads in every locale',()=>{
   for(const g of games){
    const p=profiles.find(x=>x.id===g.key)
    assert.equal(p.tid,g.tid)
-   assert.equal(p.input,g.patches[0].hash)
+
    assert(read('docs/index.html').includes(t[g.key])&&read('Patcher.html').includes(t[g.key]))
-   for(const {hash,file} of g.patches){
-    const prefix=hash.slice(0,8)
-    assert(read('README.md').includes('Input   '+hash))
-    assert(read('README.md').includes('['+prefix+'](patches/'+file+')'))
-    assert(md.includes('['+prefix+'](../patches/'+file+')'))
+   for(const {file,label} of g.patches){
+    assert(read('README.md').includes('](patches/'+file+')'))
+    assert(md.includes('['+(label?t[label]:'IPS')+'](../patches/'+file+')'))
     assert.equal(read('patches/'+file).slice(0,5),'PATCH')
-    if(g.patches.length>1)assert(file.endsWith('-'+prefix+'.ips'))
    }
   }
  }
@@ -95,8 +92,8 @@ test('all localized help links, sections and supported methods',()=>{
    assert(md.includes('## '+headings[i])&&web.includes(headings[i]))
    if(k==='en'||k==='zh-Hans')assert(root.includes('docs/'+k+'.md#'+id))
   }
-  for(const p of profiles)assert(md.includes('| '+p.input.slice(0,8)+' | Patcher.html / IPS |'))
-  assert(md.includes('| e875ec67 | '+require('../src/titles.json')[k].ips+' |'))
+  for(const p of profiles)assert.equal(md.split('| '+p.tid+' | Patcher.html / IPS |').length,2)
+  assert(!/sha-?256/i.test(md+web+root))
  }
 })
 

@@ -9,12 +9,12 @@
     ],
     "sections": [
       [
-        "File rejected? Check the full SHA-256 of the original .3ds or .cci. Do not patch a fixed copy again. Renaming a CIA will not convert it.",
+        "Cannot apply this patch. Check your selection and use an unpatched file.",
         "No visible change? Use one method. For IPS, check load/mods/<Title ID>/code.ips in the emulator user folder and look for “patching code.bin” in the log. Boot without a save state.",
         "Android? No CIA installation is needed. If the browser runs out of memory, make the copy on a computer. IPS requires emulator support."
       ],
       [
-        "Input SHA-256 prefixes are shown below. Compare all 64 digits before choosing. An unlisted file is unverified even if the Title ID matches.",
+        "For Future Coordinates, use Original IPS for the stock executable. Modified IPS and Patcher.html target the tested modified executable only.",
         "Opening scenes tested on Windows with Citra Nightly 2104 diagnostic builds and Vulkan. Android, MMJ, Azahar and OpenGL remain unverified. Do not install on a real 3DS."
       ],
       [
@@ -41,12 +41,12 @@
     ],
     "sections": [
       [
-        "文件不匹配？请检查原文件的 SHA-256。已经打过补丁的文件无法再次使用。改后缀也不能把 CIA 转成 .3ds。",
+        "无法应用补丁。请确认游戏选对了，且文件没打过补丁。",
         "画面没变？先确认启动的是修正版。若用 IPS，请检查补丁路径，在日志中搜索“patching code.bin”，再重启游戏，不要读取即时存档。",
         "安卓需要装 CIA 吗？不用。模拟器支持 IPS 就能按上面的路径安装。浏览器内存不足时，可在电脑上打好补丁再传到手机。"
       ],
       [
-        "表中只列 SHA-256 前八位。下载前请核对完整的 64 位校验值，不能只看 Title ID。",
+        "《未来的坐标》原版用「原版程序」外挂。另一份 IPS 和离线工具只适用于测试过的修改版程序。",
         "已在 Windows 上用 Citra Nightly 2104 诊断版和 Vulkan 测试开场。Android、MMJ、Azahar 和 OpenGL 尚未验证。"
       ],
       [
@@ -73,12 +73,12 @@
     ],
     "sections": [
       [
-        "檔案不符？請核對原始 .3ds 或 .cci 的完整 SHA-256。請勿重複套用修補程式，改副檔名也無法將 CIA 轉成 .3ds。",
+        "無法套用。請確認遊戲選擇正確，且檔案尚未修補。",
         "畫面沒變？只選一種修補方式。使用 IPS 時，檢查模擬器使用者目錄下的 load/mods/<Title ID>/code.ips，在日誌搜尋「patching code.bin」。完全關閉後重開，別讀取即時存檔。",
         "手機需要安裝 CIA 嗎？不用。瀏覽器記憶體不足時，可在電腦產生修正版再傳到手機。使用 IPS 前請確認模擬器支援載入。"
       ],
       [
-        "下表僅列原始檔案 SHA-256 的前八碼，選擇前請比對完整 64 碼。即使 Title ID 相同，未列出的檔案仍未驗證。",
+        "《未來的座標》原版請用「原版程式」IPS。另一份 IPS 和離線工具僅適用於測試過的修改版程式。",
         "已在 Windows 的 Citra Nightly 2104 診斷版使用 Vulkan 測試開場。Android、MMJ、Azahar 和 OpenGL 尚未驗證。請勿安裝到 3DS 主機。"
       ],
       [
@@ -105,12 +105,12 @@
     ],
     "sections": [
       [
-        "ファイルが一致しない場合は元の .3ds または .cci の SHA-256 を確認してください。二重適用や CIA の拡張子変更は避けてください。",
+        "適用できません。選択したゲームと未適用のファイルを確認してください。",
         "変化がない場合は修正方法を一つに絞ります。IPS はユーザーフォルダー内の load/mods/<Title ID>/code.ips とログの「patching code.bin」を確認し、ステートを使わず再起動します。",
         "Android で CIA のインストールは不要です。メモリ不足なら PC で修正版を作成します。IPS には対応エミュレーターが必要です。"
       ],
       [
-        "表は元ファイルの SHA-256 の先頭 8 桁です。全 64 桁を照合してください。Title ID が同じでも表にないファイルは未確認です。",
+        "『未来の座標』の通常版にはオリジナル用 IPS を使います。もう一方の IPS とツールは検証済みの変更済みプログラム専用です。",
         "Windows の Citra Nightly 2104 診断版と Vulkan で冒頭を確認。Android、MMJ、Azahar、OpenGL は未確認です。3DS 実機では使用しないでください。"
       ],
       [
@@ -137,12 +137,12 @@
     ],
     "sections": [
       [
-        "파일이 거부되면 원본 .3ds 또는 .cci의 전체 SHA-256을 확인하세요. 중복 적용하거나 CIA의 확장자만 바꾸지 마세요.",
+        "적용할 수 없습니다. 선택한 게임과 패치 전 파일을 확인하세요.",
         "변화가 없으면 한 가지 방법만 사용하세요. IPS는 사용자 폴더의 load/mods/<Title ID>/code.ips와 로그의 “patching code.bin”을 확인하고 상태 저장을 불러오지 말고 재시작하세요.",
         "Android에서 CIA 설치는 필요 없습니다. 메모리가 부족하면 PC에서 사본을 만드세요. IPS 지원 여부도 확인하세요."
       ],
       [
-        "표에는 원본 SHA-256 앞 8자리만 표시됩니다. 전체 64자리를 비교하세요. Title ID가 같아도 목록에 없는 파일은 미검증입니다.",
+        "후속작 원본에는 원본 IPS를 사용하세요. 다른 IPS와 도구는 테스트한 수정 실행 파일만 지원합니다.",
         "Windows Citra Nightly 2104 진단 빌드와 Vulkan으로 도입부만 확인했습니다. Android, MMJ, Azahar, OpenGL은 미검증입니다. 3DS 실기에는 설치하지 마세요."
       ],
       [
@@ -169,12 +169,12 @@
     ],
     "sections": [
       [
-        "¿Archivo rechazado? Comprueba el SHA-256 completo del .3ds o .cci original. No apliques el parche dos veces ni cambies la extensión de un CIA.",
+        "No se puede aplicar. Revisa el juego elegido y usa un archivo sin parchear.",
         "¿Sin cambios? Usa un solo método. Para IPS, revisa load/mods/<Title ID>/code.ips en la carpeta de usuario y busca «patching code.bin» en el registro. Reinicia sin cargar estados.",
         "Android no requiere instalar un CIA. Si falta memoria, crea la copia en un PC. Comprueba que el emulador admita IPS."
       ],
       [
-        "Se muestran los primeros 8 caracteres del SHA-256 original. Compara los 64. Un Title ID idéntico no garantiza compatibilidad con otros archivos.",
+        "Para Future Coordinates usa el IPS Original con el ejecutable original. El otro IPS y la herramienta solo admiten el ejecutable modificado probado.",
         "Inicio probado en Windows con Citra Nightly 2104 de diagnóstico y Vulkan. Android, MMJ, Azahar y OpenGL sin verificar. No instalar en una 3DS real."
       ],
       [
@@ -201,12 +201,12 @@
     ],
     "sections": [
       [
-        "Arquivo recusado? Confira o SHA-256 completo do .3ds ou .cci original. Não reaplique o patch nem troque a extensão de um CIA.",
+        "Confira o jogo selecionado e use um arquivo sem patch.",
         "Nada mudou? Use só um método. Para IPS, confira load/mods/<Title ID>/code.ips na pasta do usuário e procure “patching code.bin” no log. Reinicie sem carregar estados.",
         "O Android dispensa a instalação de CIA. Se faltar memória, crie a cópia no PC. Verifique se o emulador aceita IPS."
       ],
       [
-        "A tabela mostra os 8 primeiros caracteres do SHA-256 original. Compare os 64. Mesmo Title ID não garante compatibilidade com outros arquivos.",
+        "Para Future Coordinates use o IPS Original com o executável original. O outro IPS e a ferramenta aceitam apenas o executável modificado testado.",
         "Início testado no Windows com Citra Nightly 2104 de diagnóstico e Vulkan. Android, MMJ, Azahar e OpenGL ainda sem validação. Não instale no 3DS físico."
       ],
       [
@@ -233,12 +233,12 @@
     ],
     "sections": [
       [
-        "Fichier refusé ? Vérifiez le SHA-256 complet du .3ds ou .cci original. Évitez une seconde application ou le renommage d’un CIA.",
+        "Vérifiez le jeu choisi et utilisez un fichier sans correctif.",
         "Aucun effet ? Gardez une seule méthode. Pour IPS, vérifiez load/mods/<Title ID>/code.ips dans le dossier utilisateur et cherchez « patching code.bin » dans le journal. Redémarrez sans charger d’état.",
         "Android ne nécessite aucune installation CIA. En cas de mémoire insuffisante, créez la copie sur PC. Vérifiez la prise en charge IPS."
       ],
       [
-        "Seuls les 8 premiers caractères du SHA-256 original figurent ici. Comparez les 64. Un Title ID identique ne garantit rien pour les autres fichiers.",
+        "Pour Future Coordinates, utilisez l’IPS Original avec le programme d’origine. L’autre IPS et l’outil ciblent uniquement le programme modifié testé.",
         "Début testé sous Windows avec Citra Nightly 2104 de diagnostic et Vulkan. Android, MMJ, Azahar et OpenGL restent à vérifier. Ne pas installer sur une vraie 3DS."
       ],
       [
@@ -265,12 +265,12 @@
     ],
     "sections": [
       [
-        "Datei abgelehnt? Den vollständigen SHA-256-Wert der ursprünglichen .3ds oder .cci prüfen. Nicht zweimal patchen oder eine CIA umbenennen.",
+        "Spielauswahl prüfen und eine ungepatchte Datei verwenden.",
         "Keine Änderung? Nur eine Methode verwenden. Für IPS im Benutzerordner load/mods/<Title ID>/code.ips prüfen und im Protokoll nach „patching code.bin“ suchen. Ohne Speicherabbild neu starten.",
         "Android braucht keine CIA-Installation. Bei Speichermangel die Kopie am PC erstellen. IPS-Unterstützung prüfen."
       ],
       [
-        "Die Tabelle zeigt die ersten 8 Zeichen des ursprünglichen SHA-256-Werts. Alle 64 vergleichen. Gleiche Title ID garantiert keine Unterstützung anderer Dateien.",
+        "Für Future Coordinates mit Originalprogramm die Original-IPS verwenden. Die andere IPS und das Tool sind nur für das getestete modifizierte Programm gedacht.",
         "Spielanfang unter Windows mit Citra Nightly 2104 (Diagnoseversion) und Vulkan getestet. Android, MMJ, Azahar und OpenGL ungeprüft. Nicht auf einem echten 3DS installieren."
       ],
       [
@@ -297,12 +297,12 @@
     ],
     "sections": [
       [
-        "File rifiutato? Controlla lo SHA-256 completo del .3ds o .cci originale. Non applicare due volte la patch né rinominare un CIA.",
+        "Controlla il gioco scelto e usa un file senza patch.",
         "Nessun effetto? Usa un solo metodo. Per IPS controlla load/mods/<Title ID>/code.ips nella cartella utente e cerca “patching code.bin” nel registro. Riavvia senza caricare stati.",
         "Android non richiede installazioni CIA. Se manca memoria, crea la copia sul PC. Verifica il supporto IPS."
       ],
       [
-        "Sono mostrati i primi 8 caratteri dello SHA-256 originale. Confronta tutti i 64. Lo stesso Title ID non garantisce la compatibilità di altri file.",
+        "Per Future Coordinates usa l’IPS Originale con il programma originale. L’altro IPS e lo strumento supportano solo il programma modificato testato.",
         "Inizio provato su Windows con Citra Nightly 2104 diagnostico e Vulkan. Android, MMJ, Azahar e OpenGL da verificare. Non installare su 3DS reale."
       ],
       [
@@ -329,12 +329,12 @@
     ],
     "sections": [
       [
-        "Berkas ditolak? Periksa SHA-256 lengkap dari .3ds atau .cci asli. Jangan tambal dua kali atau mengganti ekstensi CIA.",
+        "Periksa pilihan gim dan gunakan berkas yang belum ditambal.",
         "Tidak ada perubahan? Gunakan satu metode. Untuk IPS periksa load/mods/<Title ID>/code.ips di folder pengguna dan cari “patching code.bin” di log. Mulai ulang tanpa memuat save state.",
         "Android tidak perlu instalasi CIA. Jika memori kurang, buat salinan di PC. Pastikan emulator mendukung IPS."
       ],
       [
-        "Tabel menampilkan 8 karakter pertama SHA-256 asli. Cocokkan semua 64 karakter. Title ID yang sama tidak menjamin dukungan berkas lain.",
+        "Untuk Future Coordinates gunakan IPS Asli dengan program asli. IPS lainnya dan alat ini hanya mendukung program modifikasi yang diuji.",
         "Adegan awal diuji di Windows dengan Citra Nightly 2104 diagnostik dan Vulkan. Android, MMJ, Azahar dan OpenGL belum diuji. Jangan pasang di 3DS asli."
       ],
       [

@@ -10,25 +10,23 @@
 - **進擊的巨人 ～人類最後之翼～ CHAIN** · `0004000000134500`
 - **進擊的巨人 2 ～未來的座標～** · `00040000001AA200`
 
-用瀏覽器開啟 [Patcher.html](../Patcher.html)，選擇 ROM，等驗證完成後另存新檔。
+[Patcher.html](../Patcher.html) · 選擇遊戲，開啟 ROM，再另存修正版。
 
 ## IPS
 
-請搭配原始遊戲使用 IPS。核對完整 SHA-256 後下載修補檔，關閉模擬器，將檔案改名為 code.ips，放入使用者目錄中的以下位置。
+關閉模擬器，將 IPS 改名為 code.ips，依下方路徑放入使用者目錄。請勿與修正版 ROM 併用。
 
 `load/mods/<Title ID>/code.ips`
 
-- 進擊的巨人 ～人類最後之翼～ · SHA-256 [7a570039](../patches/The-Last-Wings-of-Mankind.ips)
-- 進擊的巨人 ～人類最後之翼～ CHAIN · SHA-256 [7e3bc306](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
-- 進擊的巨人 2 ～未來的座標～ · SHA-256 [45ed50c9](../patches/Attack-on-Titan-2-Future-Coordinates-45ed50c9.ips) / [e875ec67](../patches/Attack-on-Titan-2-Future-Coordinates-e875ec67.ips)
-
-[SHA-256](../README.md#sha-256) · [IPS](../README.md#ips)
+- 進擊的巨人 ～人類最後之翼～ · [IPS](../patches/The-Last-Wings-of-Mankind.ips)
+- 進擊的巨人 ～人類最後之翼～ CHAIN · [IPS](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
+- 進擊的巨人 2 ～未來的座標～ · [原版程式](../patches/Attack-on-Titan-2-Future-Coordinates-Original.ips) / [修改版程式](../patches/Attack-on-Titan-2-Future-Coordinates-Modified.ips)
 
 <a name="faq"></a>
 
 ## 常見問題與疑難排解
 
-- 檔案不符？請核對原始 .3ds 或 .cci 的完整 SHA-256。請勿重複套用修補程式，改副檔名也無法將 CIA 轉成 .3ds。
+- 無法套用。請確認遊戲選擇正確，且檔案尚未修補。
 - 畫面沒變？只選一種修補方式。使用 IPS 時，檢查模擬器使用者目錄下的 `load/mods/<Title ID>/code.ips`，在日誌搜尋「patching code.bin」。完全關閉後重開，別讀取即時存檔。
 - 手機需要安裝 CIA 嗎？不用。瀏覽器記憶體不足時，可在電腦產生修正版再傳到手機。使用 IPS 前請確認模擬器支援載入。
 
@@ -36,18 +34,15 @@
 
 ## 各版本相容性列表
 
-- 下表僅列原始檔案 SHA-256 的前八碼，選擇前請比對完整 64 碼。即使 Title ID 相同，未列出的檔案仍未驗證。
+- 《未來的座標》原版請用「原版程式」IPS。另一份 IPS 和離線工具僅適用於測試過的修改版程式。
 
-| 3DS | SHA-256 | ROM / IPS |
+| 3DS | Title ID | ROM / IPS |
 |---|---|---|
-| 進擊的巨人 ～人類最後之翼～ | 7a570039 | Patcher.html / IPS |
-| 進擊的巨人 ～人類最後之翼～ CHAIN | 7e3bc306 | Patcher.html / IPS |
-| 進擊的巨人 2 ～未來的座標～ | 45ed50c9 | Patcher.html / IPS |
-| 進擊的巨人 2 ～未來的座標～ | e875ec67 | 僅支援 IPS |
+| 進擊的巨人 ～人類最後之翼～ | 00040000000DF800 | Patcher.html / IPS |
+| 進擊的巨人 ～人類最後之翼～ CHAIN | 0004000000134500 | Patcher.html / IPS |
+| 進擊的巨人 2 ～未來的座標～ | 00040000001AA200 | Patcher.html / IPS |
 
 - 已在 Windows 的 Citra Nightly 2104 診斷版使用 Vulkan 測試開場。Android、MMJ、Azahar 和 OpenGL 尚未驗證。請勿安裝到 3DS 主機。
-
-[SHA-256](https://github.com/YanSGod/AoT-3DS-Rendering-Fix#sha-256)
 
 <a name="recovery"></a>
 

@@ -4,22 +4,22 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>AoT 3DS · ROM Patcher</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0e1b1b;color:#edf6ef;font:16px/1.6 system-ui,sans-serif}main{max-width:740px;margin:auto;padding:5vh 5vw}header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}b,label,a{font-weight:700}header b{letter-spacing:2px;color:#ace4c0;font-size:13px}select{color:inherit;background:#1b302e;border:1px solid #607d73;padding:9px;border-radius:6px}h1{font-size:clamp(28px,5vw,42px);line-height:1.18;letter-spacing:-.03em;margin:36px 0 14px}p{color:#b8cfca}section{padding:22px;background:#172d2a;border:1px solid #34534b;border-radius:14px;margin:24px 0}aside{color:#ffdda0}ul{list-style:none;padding:0;margin:14px 0 22px}li{padding:8px 0;display:flex;justify-content:space-between;border-bottom:1px solid #33524d;gap:4px;flex-wrap:wrap}code{font:13px/1.6 monospace;color:#a8cfc9;overflow-wrap:anywhere}label,a{cursor:pointer;display:inline-block;background:#b5efbf;color:#10251e;text-decoration:none;border-radius:7px;padding:11px 20px}input{width:1px;height:1px;position:absolute;opacity:0}input:focus+label{outline:3px solid white}input:disabled+label{opacity:.5;cursor:wait}progress{width:100%;accent-color:#95e5b4}output{overflow-wrap:anywhere;display:block;overflow-wrap:anywhere;margin:12px 0}a{margin-top:16px}small{color:#9fbab3}[hidden]{display:none}
+*{box-sizing:border-box}body{margin:0;background:#0e1b1b;color:#edf6ef;font:16px/1.6 system-ui,sans-serif}main{max-width:740px;margin:auto;padding:5vh 5vw}header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}b,label,a{font-weight:700}header b{letter-spacing:2px;color:#ace4c0;font-size:13px}select{color:inherit;background:#1b302e;border:1px solid #607d73;padding:9px;border-radius:6px}h1{font-size:clamp(28px,5vw,42px);line-height:1.18;letter-spacing:-.03em;margin:36px 0 14px}p{color:#b8cfca}section{padding:22px;background:#172d2a;border:1px solid #34534b;border-radius:14px;margin:24px 0}aside{color:#ffdda0}select#games{display:block;width:100%;margin:16px 0}input:disabled+label{opacity:.4}ul{list-style:none;padding:0;margin:14px 0 22px}li{padding:8px 0;display:flex;justify-content:space-between;border-bottom:1px solid #33524d;gap:4px;flex-wrap:wrap}code{font:13px/1.6 monospace;color:#a8cfc9;overflow-wrap:anywhere}label,a{cursor:pointer;display:inline-block;background:#b5efbf;color:#10251e;text-decoration:none;border-radius:7px;padding:11px 20px}input{width:1px;height:1px;position:absolute;opacity:0}input:focus+label{outline:3px solid white}input:disabled+label{opacity:.5;cursor:wait}progress{width:100%;accent-color:#95e5b4}output{overflow-wrap:anywhere;display:block;overflow-wrap:anywhere;margin:12px 0}a{margin-top:16px}small{color:#9fbab3}[hidden]{display:none}
 </style>
 <main><header><b>Attack on Titan · 3DS</b><select id="lang" aria-label="Language"></select></header>
 <h1 data-t="1"></h1><p data-t="2"></p>
-<section><aside data-t="3"></aside><ul id="games"></ul>
-<input id="file" type="file" accept=".3ds,.cci"><label for="file" data-t="4"></label>
-<output id="status" aria-live="polite"></output><progress id="bar" value="0" max="1" hidden></progress>
-<code id="sum"></code><br><a id="save" hidden data-t="6"></a></section>
-<p data-t="9"></p><small>.3ds / .cci · SHA-256</small></main>
+<section><aside data-t="3"></aside><select id="games" aria-label="Game"></select>
+<input id="file" disabled type="file" accept=".3ds,.cci"><label for="file" data-t="4"></label>
+<output id="status" aria-live="polite"></output>
+<br><a id="save" hidden data-t="6"></a></section>
+<p data-t="9"></p><small>.3ds / .cci</small></main>
 <script>
 const names=__NAMES__;
 const profiles=__PROFILES__;
 const strings=__STRINGS__;
 __CORE__
 const el=id=>document.getElementById(id);
-const lang=el('lang'),file=el('file'),save=el('save'),bar=el('bar'),statusBox=el('status');
+const lang=el('lang'),file=el('file'),save=el('save'),games=el('games'),statusBox=el('status');
 let current=0, url, ready;
 const t=i=>strings[lang.value][i];
 for(const [key,v] of Object.entries(strings))lang.add(new Option(v[0],key));
@@ -29,27 +29,31 @@ lang.onchange=()=>{
  document.documentElement.lang=lang.value;
  document.querySelectorAll('[data-t]').forEach(x=>x.textContent=t(+x.dataset.t));
  const titles=names[lang.value];
- el('games').replaceChildren();
- for(const p of profiles){
-  const li=document.createElement('li'),id=document.createElement('code');
-  li.textContent=titles[p.id];id.textContent=p.tid;li.append(id);el('games').append(li);
- }
+ const selected=games.value
+ games.replaceChildren(new Option(t(5),''))
+ for(const p of profiles)games.add(new Option(titles[p.id],p.id))
+ games.value=selected
  if(ready)statusBox.textContent='✓ '+titles[ready.id];
  if(current)statusBox.textContent=t(current);
 };
 lang.onchange();
+function resetOutput(){
+ if(url)URL.revokeObjectURL(url)
+ url=null;ready=null;current=0;statusBox.textContent=''
+ save.hidden=true;save.removeAttribute('href')
+}
+games.onchange=()=>{resetOutput();file.disabled=!games.value}
 file.onchange=async()=>{
- const input=file.files[0]; if(!input)return;
- if(url)URL.revokeObjectURL(url);
- ready=null;save.hidden=true;save.removeAttribute('href');el('sum').textContent='';
- file.disabled=true;bar.value=0;bar.hidden=false;current=5;statusBox.textContent=t(5);
+ const input=file.files[0]; if(!input)return
+ resetOutput()
+ games.disabled=lang.disabled=file.disabled=true
  try{
-  const {profile,blob}=await patch(input,profiles,x=>{bar.value=x;statusBox.textContent=t(5)+' '+Math.floor(x*100)+'%'});
-  url=URL.createObjectURL(blob);
-  save.href=url;save.download=profile.slug+'-fixed.'+(/\.cci$/i.test(input.name)?'cci':'3ds');
-  current=0;ready=profile;lang.onchange();
-  el('sum').textContent='SHA-256 · '+profile.output;save.hidden=false;
+  const selected=profiles.find(p=>p.id===games.value)
+  const {profile,blob}=await patch(input,selected)
+  url=URL.createObjectURL(blob)
+  save.href=url;save.download=profile.slug+'-fixed.'+(/\.cci$/i.test(input.name)?'cci':'3ds')
+  ready=profile;statusBox.textContent="✓ "+names[lang.value][profile.id];save.hidden=false
  }catch(e){current=e.message==='version'?7:8;statusBox.textContent=t(current)}
- finally{file.disabled=false;file.value='';bar.hidden=true}
-};
+ finally{games.disabled=lang.disabled=file.disabled=false;file.value=''}
+}
 </script></html>

@@ -10,25 +10,23 @@
 - **进击的巨人 ～人类最后之翼～ CHAIN** · `0004000000134500`
 - **进击的巨人 2 ～未来的坐标～** · `00040000001AA200`
 
-用浏览器打开 [Patcher.html](../Patcher.html)，选择原始 .3ds 或 .cci 文件，校验通过后另存修正版。
+[Patcher.html](../Patcher.html) · 先选游戏，再打开 ROM，另存修正版。
 
 ## IPS
 
-IPS 只适用于未打补丁的 ROM。核对完整 SHA-256，下载对应补丁。关闭模拟器，把补丁改名为 code.ips，按下方路径放进模拟器用户目录。
+关闭模拟器，把对应的 IPS 改名为 code.ips，按下方路径放入用户目录。不要与修正版 ROM 叠加。
 
 `load/mods/<Title ID>/code.ips`
 
-- 进击的巨人 ～人类最后之翼～ · SHA-256 [7a570039](../patches/The-Last-Wings-of-Mankind.ips)
-- 进击的巨人 ～人类最后之翼～ CHAIN · SHA-256 [7e3bc306](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
-- 进击的巨人 2 ～未来的坐标～ · SHA-256 [45ed50c9](../patches/Attack-on-Titan-2-Future-Coordinates-45ed50c9.ips) / [e875ec67](../patches/Attack-on-Titan-2-Future-Coordinates-e875ec67.ips)
-
-[SHA-256](../README.md#sha-256) · [IPS](../README.md#ips)
+- 进击的巨人 ～人类最后之翼～ · [IPS](../patches/The-Last-Wings-of-Mankind.ips)
+- 进击的巨人 ～人类最后之翼～ CHAIN · [IPS](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
+- 进击的巨人 2 ～未来的坐标～ · [原版程序](../patches/Attack-on-Titan-2-Future-Coordinates-Original.ips) / [修改版程序](../patches/Attack-on-Titan-2-Future-Coordinates-Modified.ips)
 
 <a name="faq"></a>
 
 ## 常见问题
 
-- 文件不匹配？请检查原文件的 SHA-256。已经打过补丁的文件无法再次使用。改后缀也不能把 CIA 转成 .3ds。
+- 无法应用补丁。请确认游戏选对了，且文件没打过补丁。
 - 画面没变？先确认启动的是修正版。若用 IPS，请检查补丁路径，在日志中搜索“patching code.bin”，再重启游戏，不要读取即时存档。
 - 安卓需要装 CIA 吗？不用。模拟器支持 IPS 就能按上面的路径安装。浏览器内存不足时，可在电脑上打好补丁再传到手机。
 
@@ -36,18 +34,15 @@ IPS 只适用于未打补丁的 ROM。核对完整 SHA-256，下载对应补丁�
 
 ## 兼容性
 
-- 表中只列 SHA-256 前八位。下载前请核对完整的 64 位校验值，不能只看 Title ID。
+- 《未来的坐标》原版用「原版程序」外挂。另一份 IPS 和离线工具只适用于测试过的修改版程序。
 
-| 3DS | SHA-256 | ROM / IPS |
+| 3DS | Title ID | ROM / IPS |
 |---|---|---|
-| 进击的巨人 ～人类最后之翼～ | 7a570039 | Patcher.html / IPS |
-| 进击的巨人 ～人类最后之翼～ CHAIN | 7e3bc306 | Patcher.html / IPS |
-| 进击的巨人 2 ～未来的坐标～ | 45ed50c9 | Patcher.html / IPS |
-| 进击的巨人 2 ～未来的坐标～ | e875ec67 | 仅限 IPS |
+| 进击的巨人 ～人类最后之翼～ | 00040000000DF800 | Patcher.html / IPS |
+| 进击的巨人 ～人类最后之翼～ CHAIN | 0004000000134500 | Patcher.html / IPS |
+| 进击的巨人 2 ～未来的坐标～ | 00040000001AA200 | Patcher.html / IPS |
 
 - 已在 Windows 上用 Citra Nightly 2104 诊断版和 Vulkan 测试开场。Android、MMJ、Azahar 和 OpenGL 尚未验证。
-
-[SHA-256](https://github.com/YanSGod/AoT-3DS-Rendering-Fix#sha-256)
 
 <a name="recovery"></a>
 

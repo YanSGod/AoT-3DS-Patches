@@ -10,25 +10,23 @@
 - **Attack on Titan: The Last Wings of Mankind CHAIN** · `0004000000134500`
 - **Attack on Titan 2: Future Coordinates** · `00040000001AA200`
 
-Öffne [Patcher.html](../Patcher.html) im Browser, wähle die ROM und speichere nach der Prüfung eine Kopie.
+[Patcher.html](../Patcher.html) · Spiel wählen, ROM öffnen und Kopie speichern.
 
 ## IPS
 
-Alternativ kannst du die SHA-256-Prüfsumme vergleichen, den Emulator schließen und die passende IPS-Datei im Benutzerordner ablegen. Kombiniere die Methoden nicht.
+Emulator schließen und eine IPS-Datei als code.ips im Benutzerordner ablegen. Nicht mit einer gepatchten ROM kombinieren.
 
 `load/mods/<Title ID>/code.ips`
 
-- Attack on Titan: The Last Wings of Mankind · SHA-256 [7a570039](../patches/The-Last-Wings-of-Mankind.ips)
-- Attack on Titan: The Last Wings of Mankind CHAIN · SHA-256 [7e3bc306](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
-- Attack on Titan 2: Future Coordinates · SHA-256 [45ed50c9](../patches/Attack-on-Titan-2-Future-Coordinates-45ed50c9.ips) / [e875ec67](../patches/Attack-on-Titan-2-Future-Coordinates-e875ec67.ips)
-
-[SHA-256](../README.md#sha-256) · [IPS](../README.md#ips)
+- Attack on Titan: The Last Wings of Mankind · [IPS](../patches/The-Last-Wings-of-Mankind.ips)
+- Attack on Titan: The Last Wings of Mankind CHAIN · [IPS](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
+- Attack on Titan 2: Future Coordinates · [Original](../patches/Attack-on-Titan-2-Future-Coordinates-Original.ips) / [Modifiziert](../patches/Attack-on-Titan-2-Future-Coordinates-Modified.ips)
 
 <a name="faq"></a>
 
 ## Häufige Fragen und Fehlerbehebung
 
-- Datei abgelehnt? Den vollständigen SHA-256-Wert der ursprünglichen .3ds oder .cci prüfen. Nicht zweimal patchen oder eine CIA umbenennen.
+- Spielauswahl prüfen und eine ungepatchte Datei verwenden.
 - Keine Änderung? Nur eine Methode verwenden. Für IPS im Benutzerordner `load/mods/<Title ID>/code.ips` prüfen und im Protokoll nach „patching code.bin“ suchen. Ohne Speicherabbild neu starten.
 - Android braucht keine CIA-Installation. Bei Speichermangel die Kopie am PC erstellen. IPS-Unterstützung prüfen.
 
@@ -36,18 +34,15 @@ Alternativ kannst du die SHA-256-Prüfsumme vergleichen, den Emulator schließen
 
 ## Kompatibilität
 
-- Die Tabelle zeigt die ersten 8 Zeichen des ursprünglichen SHA-256-Werts. Alle 64 vergleichen. Gleiche Title ID garantiert keine Unterstützung anderer Dateien.
+- Für Future Coordinates mit Originalprogramm die Original-IPS verwenden. Die andere IPS und das Tool sind nur für das getestete modifizierte Programm gedacht.
 
-| 3DS | SHA-256 | ROM / IPS |
+| 3DS | Title ID | ROM / IPS |
 |---|---|---|
-| Attack on Titan: The Last Wings of Mankind | 7a570039 | Patcher.html / IPS |
-| Attack on Titan: The Last Wings of Mankind CHAIN | 7e3bc306 | Patcher.html / IPS |
-| Attack on Titan 2: Future Coordinates | 45ed50c9 | Patcher.html / IPS |
-| Attack on Titan 2: Future Coordinates | e875ec67 | Nur IPS |
+| Attack on Titan: The Last Wings of Mankind | 00040000000DF800 | Patcher.html / IPS |
+| Attack on Titan: The Last Wings of Mankind CHAIN | 0004000000134500 | Patcher.html / IPS |
+| Attack on Titan 2: Future Coordinates | 00040000001AA200 | Patcher.html / IPS |
 
 - Spielanfang unter Windows mit Citra Nightly 2104 (Diagnoseversion) und Vulkan getestet. Android, MMJ, Azahar und OpenGL ungeprüft. Nicht auf einem echten 3DS installieren.
-
-[SHA-256](https://github.com/YanSGod/AoT-3DS-Rendering-Fix#sha-256)
 
 <a name="recovery"></a>
 

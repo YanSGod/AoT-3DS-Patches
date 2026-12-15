@@ -14,7 +14,7 @@ section{border-top:1px solid #43665d;margin:2em 0;scroll-margin-top:1em}table{wi
 <p data-i="2"></p>
 <a class="cta" data-i="3" href="https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.1.0-beta/Patcher.html"></a>
 </article>
-<nav><b>IPS</b><a data-i="4" href="https://github.com/YanSGod/AoT-3DS-Rendering-Fix#sha-256"></a></nav>
+<nav><b>IPS</b><a data-i="4" href="#compatibility"></a></nav>
 <p data-i="5"></p><code>load/mods/&lt;Title ID&gt;/code.ips</code>
 <ul id="ips"></ul><p data-i="6"></p>
 <img src="compare.png" alt="Future Coordinates · The Last Wings of Mankind · CHAIN">
@@ -45,8 +45,7 @@ function display(){
   for(const patch of p.patches){
    const a=document.createElement('a');
    a.href='https://github.com/YanSGod/AoT-3DS-Rendering-Fix/raw/refs/heads/main/patches/'+patch.file;
-   a.textContent='SHA-256 '+patch.hash.slice(0,8);
-   a.title=patch.hash;
+   a.textContent=patch.label?titles[patch.label]:'IPS';
    li.append(' · ',a);
   }
   links.append(li);

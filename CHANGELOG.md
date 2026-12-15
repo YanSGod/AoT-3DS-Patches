@@ -3,7 +3,7 @@
 - **The Last Wings of Mankind and CHAIN** — Fix bright blocks on Eren’s face while preserving bloom.
 - **Future Coordinates** — Fix the black screen in the mission preview and city scene.
 
-Open **Patcher.html** in a browser to patch a copy of your game. For an external patch, download **AoT-IPS.zip** and match the original file’s SHA-256. Use one method only.
+Open **Patcher.html**, choose your game and save a patched copy. For an external patch, download **AoT-IPS.zip**. Use one method only.
 
 Tested on Windows with Citra and Vulkan. Android is unverified. Do not install on a 3DS.
 

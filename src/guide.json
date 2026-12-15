@@ -2,89 +2,89 @@
   "en": [
     "Attack on Titan · 3DS rendering fixes",
     "Download Patcher.html",
-    "Open Patcher.html in your browser, select the original .3ds or .cci and save the patched copy.",
-    "For IPS, start with the original game. Match its full SHA-256, close the emulator and save the patch as code.ips in the user folder shown below.",
+    "Patcher.html · Select the game, then open the ROM and save a new copy.",
+    "Close the emulator. Put one IPS in the user folder as code.ips. Do not combine it with a patched ROM.",
     "Original → Patched",
-    "SHA-256"
+    "Compatibility"
   ],
   "zh-Hans": [
     "进击的巨人 3DS 渲染修复",
     "下载 Patcher.html",
-    "用浏览器打开 Patcher.html，选择原始 .3ds 或 .cci 文件，校验通过后另存修正版。",
-    "IPS 只适用于未打补丁的 ROM。核对完整 SHA-256，下载对应补丁。关闭模拟器，把补丁改名为 code.ips，按下方路径放进模拟器用户目录。",
+    "Patcher.html · 先选游戏，再打开 ROM，另存修正版。",
+    "关闭模拟器，把对应的 IPS 改名为 code.ips，按下方路径放入用户目录。不要与修正版 ROM 叠加。",
     "左图为原画面，右图为修复后。",
-    "查看完整 SHA-256"
+    "兼容性"
   ],
   "zh-Hant": [
     "進擊的巨人 3DS 畫面修正",
     "下載 Patcher.html",
-    "用瀏覽器開啟 Patcher.html，選擇 ROM，等驗證完成後另存新檔。",
-    "請搭配原始遊戲使用 IPS。核對完整 SHA-256 後下載修補檔，關閉模擬器，將檔案改名為 code.ips，放入使用者目錄中的以下位置。",
+    "Patcher.html · 選擇遊戲，開啟 ROM，再另存修正版。",
+    "關閉模擬器，將 IPS 改名為 code.ips，依下方路徑放入使用者目錄。請勿與修正版 ROM 併用。",
     "左圖為原始畫面，右圖為修正後。",
-    "完整 SHA-256"
+    "各版本相容性列表"
   ],
   "ja": [
     "描画不具合の修正ガイド",
     "オフラインパッチャーをダウンロード",
-    "ブラウザーで Patcher.html を開き、ROM を選びます。照合が終わったら別名で保存します。",
-    "代わりに IPS も使えます。SHA-256 を照合し、エミュレーターを終了してから、対応する IPS をユーザーフォルダーに配置してください。併用は避けてください。",
+    "Patcher.html · ゲームを選び、ROM を開いて別名で保存します。",
+    "エミュレーターを終了し、IPS を code.ips としてユーザーフォルダーに置きます。修正済み ROM との併用は避けてください。",
     "適用前 → 自動修正後",
-    "SHA-256"
+    "対応一覧"
   ],
   "ko": [
     "그래픽 오류 수정 안내",
     "오프라인 패치 도구 다운로드",
-    "브라우저에서 Patcher.html을 열고 ROM을 선택하세요. 확인이 끝나면 다른 이름으로 저장하세요.",
-    "대신 IPS를 사용할 수도 있습니다. SHA-256을 확인하고 에뮬레이터를 종료한 후 해당 IPS를 사용자 폴더에 넣으세요. 두 방법을 함께 사용하지 마세요.",
+    "Patcher.html · 게임을 선택하고 ROM을 연 뒤 새 파일로 저장하세요.",
+    "에뮬레이터를 종료하고 IPS를 code.ips로 바꿔 사용자 폴더에 넣으세요. 패치된 ROM과 함께 쓰지 마세요.",
     "수정 전 → 자동 수정 후",
-    "SHA-256"
+    "호환성 목록"
   ],
   "es": [
     "Guía de corrección gráfica",
     "Descargar el parcheador sin conexión",
-    "Abre Patcher.html en el navegador, elige la ROM y guarda una copia tras la verificación.",
-    "Otra opción es verificar el SHA-256, cerrar el emulador y colocar el IPS correspondiente en su carpeta de usuario. No combines ambos métodos.",
+    "Patcher.html · Elige el juego, abre la ROM y guarda una copia.",
+    "Cierra el emulador y coloca un IPS como code.ips en la carpeta de usuario. No lo combines con una ROM parcheada.",
     "Antes → Corrección automática",
-    "SHA-256"
+    "Compatibilidad"
   ],
   "pt-BR": [
     "Guia de correção gráfica",
     "Baixar o aplicador offline",
-    "Abra Patcher.html no navegador, escolha a ROM e salve uma cópia após a verificação.",
-    "Outra opção é conferir o SHA-256, fechar o emulador e colocar o IPS correspondente na pasta do usuário. Não combine os métodos.",
+    "Patcher.html · Escolha o jogo, abra a ROM e salve uma cópia.",
+    "Feche o emulador e coloque um IPS como code.ips na pasta do usuário. Não combine com uma ROM corrigida.",
     "Antes → Correção automática",
-    "SHA-256"
+    "Compatibilidade"
   ],
   "fr": [
     "Guide des correctifs graphiques",
     "Télécharger le correctif hors ligne",
-    "Ouvrez Patcher.html dans votre navigateur, choisissez la ROM et enregistrez une copie après vérification.",
-    "Vous pouvez aussi vérifier le SHA-256, fermer l’émulateur et placer le fichier IPS correspondant dans son dossier utilisateur. Ne cumulez pas les deux méthodes.",
+    "Patcher.html · Choisissez le jeu, ouvrez la ROM et enregistrez une copie.",
+    "Fermez l’émulateur et placez un IPS nommé code.ips dans le dossier utilisateur. Ne le combinez pas avec une ROM corrigée.",
     "Avant → Correction automatique",
-    "SHA-256"
+    "Compatibilité"
   ],
   "de": [
     "Anleitung zur Grafikkorrektur",
     "Offline-Patcher herunterladen",
-    "Öffne Patcher.html im Browser, wähle die ROM und speichere nach der Prüfung eine Kopie.",
-    "Alternativ kannst du die SHA-256-Prüfsumme vergleichen, den Emulator schließen und die passende IPS-Datei im Benutzerordner ablegen. Kombiniere die Methoden nicht.",
+    "Patcher.html · Spiel wählen, ROM öffnen und Kopie speichern.",
+    "Emulator schließen und eine IPS-Datei als code.ips im Benutzerordner ablegen. Nicht mit einer gepatchten ROM kombinieren.",
     "Vorher → Automatische Korrektur",
-    "SHA-256"
+    "Kompatibilität"
   ],
   "it": [
     "Guida alle correzioni grafiche",
     "Scarica il patcher offline",
-    "Apri Patcher.html nel browser, scegli la ROM e salva una copia dopo la verifica.",
-    "In alternativa, verifica lo SHA-256, chiudi l’emulatore e inserisci il file IPS corrispondente nella cartella utente. Non combinare i due metodi.",
+    "Patcher.html · Scegli il gioco, apri la ROM e salva una copia.",
+    "Chiudi l’emulatore e salva un IPS come code.ips nella cartella utente. Non combinarlo con una ROM corretta.",
     "Prima → Correzione automatica",
-    "SHA-256"
+    "Compatibilità"
   ],
   "id": [
     "Panduan perbaikan grafis",
     "Unduh pemasang patch luring",
-    "Buka Patcher.html di peramban, pilih ROM, lalu simpan salinan setelah verifikasi selesai.",
-    "Sebagai alternatif, periksa SHA-256, tutup emulator, lalu taruh IPS yang cocok di folder pengguna emulator. Jangan gunakan kedua metode sekaligus.",
+    "Patcher.html · Pilih gim, buka ROM, lalu simpan salinan.",
+    "Tutup emulator dan simpan satu IPS sebagai code.ips di folder pengguna. Jangan gabungkan dengan ROM hasil tambalan.",
     "Sebelum → Perbaikan otomatis",
-    "SHA-256"
+    "Kompatibilitas"
   ]
 }

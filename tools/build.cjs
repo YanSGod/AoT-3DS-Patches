@@ -13,9 +13,9 @@ const root='https://github.com/YanSGod/AoT-3DS-Rendering-Fix'
 const pages={}
 function support(k){
  const {headings,sections}=help[k]
- const matrix=editions.flatMap(g=>g.patches.map(({hash})=>[names[k][g.key],hash.slice(0,8),profiles.some(p=>p.input===hash)?'Patcher.html / IPS':names[k].ips]))
- const rows=[['3DS','SHA-256','ROM / IPS'],...matrix]
- const links=[null,['SHA-256',root+'#sha-256'],null,['research.md',root+'/blob/main/docs/research.md'],['GitHub Issues',root+'/issues/new/choose']]
+ const matrix=editions.map(g=>[names[k][g.key],g.tid,'Patcher.html / IPS'])
+ const rows=[['3DS','Title ID','ROM / IPS'],...matrix]
+ const links=[null,null,null,['research.md',root+'/blob/main/docs/research.md'],['GitHub Issues',root+'/issues/new/choose']]
  const esc=x=>x.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
  const table='<table>'+rows.map((row,i)=>{const tag=i?'td':'th';return '<tr>'+row.map(x=>'<'+tag+'>'+esc(x)+'</'+tag+'>').join('')+'</tr>'}).join('')+'</table>'
  const mdTable=rows.map(row=>'| '+row.join(' | ')+' |').toSpliced(1,0,'|---|---|---|').join('\n')
@@ -37,7 +37,7 @@ for(const [k,v] of Object.entries(dict)){
  const info=support(k)
  const body=[nav,'# '+v[1],info.nav,'**'+v[3]+'**',editions.map(p=>'- **'+names[k][p.key]+'** · `'+p.tid+'`').join('\n'),
  require('../src/guide.json')[k][2].replace('Patcher.html','[Patcher.html](../Patcher.html)'),
- '## IPS',require('../src/guide.json')[k][3],'`load/mods/<Title ID>/code.ips`',editions.map(p=>'- '+names[k][p.key]+' · SHA-256 '+p.patches.map(x=>'['+x.hash.slice(0,8)+'](../patches/'+x.file+')').join(' / ')).join('\n'),'[SHA-256](../README.md#sha-256) · [IPS](../README.md#ips)',info.body]
+ '## IPS',require('../src/guide.json')[k][3],'`load/mods/<Title ID>/code.ips`',editions.map(p=>'- '+names[k][p.key]+' · '+p.patches.map(x=>'['+(x.label?names[k][x.label]:'IPS')+'](../patches/'+x.file+')').join(' / ')).join('\n'),info.body]
  fs.writeFileSync('docs/'+k+'.md',body.join('\n\n')+'\n')
 }
 const labels=require('../src/guide.json')

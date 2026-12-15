@@ -10,25 +10,23 @@
 - **Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN** · `0004000000134500`
 - **Attack on Titan 2: Future Coordinates** · `00040000001AA200`
 
-Buka [Patcher.html](../Patcher.html) di peramban, pilih ROM, lalu simpan salinan setelah verifikasi selesai.
+[Patcher.html](../Patcher.html) · Pilih gim, buka ROM, lalu simpan salinan.
 
 ## IPS
 
-Sebagai alternatif, periksa SHA-256, tutup emulator, lalu taruh IPS yang cocok di folder pengguna emulator. Jangan gunakan kedua metode sekaligus.
+Tutup emulator dan simpan satu IPS sebagai code.ips di folder pengguna. Jangan gabungkan dengan ROM hasil tambalan.
 
 `load/mods/<Title ID>/code.ips`
 
-- Shingeki no Kyojin: Jinrui Saigo no Tsubasa · SHA-256 [7a570039](../patches/The-Last-Wings-of-Mankind.ips)
-- Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN · SHA-256 [7e3bc306](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
-- Attack on Titan 2: Future Coordinates · SHA-256 [45ed50c9](../patches/Attack-on-Titan-2-Future-Coordinates-45ed50c9.ips) / [e875ec67](../patches/Attack-on-Titan-2-Future-Coordinates-e875ec67.ips)
-
-[SHA-256](../README.md#sha-256) · [IPS](../README.md#ips)
+- Shingeki no Kyojin: Jinrui Saigo no Tsubasa · [IPS](../patches/The-Last-Wings-of-Mankind.ips)
+- Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN · [IPS](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
+- Attack on Titan 2: Future Coordinates · [Asli](../patches/Attack-on-Titan-2-Future-Coordinates-Original.ips) / [Modifikasi](../patches/Attack-on-Titan-2-Future-Coordinates-Modified.ips)
 
 <a name="faq"></a>
 
 ## Pertanyaan dan solusi
 
-- Berkas ditolak? Periksa SHA-256 lengkap dari .3ds atau .cci asli. Jangan tambal dua kali atau mengganti ekstensi CIA.
+- Periksa pilihan gim dan gunakan berkas yang belum ditambal.
 - Tidak ada perubahan? Gunakan satu metode. Untuk IPS periksa `load/mods/<Title ID>/code.ips` di folder pengguna dan cari “patching code.bin” di log. Mulai ulang tanpa memuat save state.
 - Android tidak perlu instalasi CIA. Jika memori kurang, buat salinan di PC. Pastikan emulator mendukung IPS.
 
@@ -36,18 +34,15 @@ Sebagai alternatif, periksa SHA-256, tutup emulator, lalu taruh IPS yang cocok d
 
 ## Kompatibilitas
 
-- Tabel menampilkan 8 karakter pertama SHA-256 asli. Cocokkan semua 64 karakter. Title ID yang sama tidak menjamin dukungan berkas lain.
+- Untuk Future Coordinates gunakan IPS Asli dengan program asli. IPS lainnya dan alat ini hanya mendukung program modifikasi yang diuji.
 
-| 3DS | SHA-256 | ROM / IPS |
+| 3DS | Title ID | ROM / IPS |
 |---|---|---|
-| Shingeki no Kyojin: Jinrui Saigo no Tsubasa | 7a570039 | Patcher.html / IPS |
-| Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN | 7e3bc306 | Patcher.html / IPS |
-| Attack on Titan 2: Future Coordinates | 45ed50c9 | Patcher.html / IPS |
-| Attack on Titan 2: Future Coordinates | e875ec67 | Hanya IPS |
+| Shingeki no Kyojin: Jinrui Saigo no Tsubasa | 00040000000DF800 | Patcher.html / IPS |
+| Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN | 0004000000134500 | Patcher.html / IPS |
+| Attack on Titan 2: Future Coordinates | 00040000001AA200 | Patcher.html / IPS |
 
 - Adegan awal diuji di Windows dengan Citra Nightly 2104 diagnostik dan Vulkan. Android, MMJ, Azahar dan OpenGL belum diuji. Jangan pasang di 3DS asli.
-
-[SHA-256](https://github.com/YanSGod/AoT-3DS-Rendering-Fix#sha-256)
 
 <a name="recovery"></a>
 
