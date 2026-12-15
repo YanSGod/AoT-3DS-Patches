@@ -1,28 +1,26 @@
-# AoT 3DS Rendering Fix
+# Attack on Titan · 3DS rendering fixes
 
-**[🌐 Open the guide in your language · 自动选择语言](https://yansgod.github.io/AoT-3DS-Rendering-Fix/)**
+This patch fixes the black screen in *Future Coordinates* and the bright blocks on Eren’s face in *The Last Wings of Mankind* and *CHAIN*.
+
+[Download Patcher.html](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.1.0-beta/Patcher.html) · [Download ZIP with IPS patches](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.1.0-beta/AoT-IPS.zip) · [Guide in your language](https://yansgod.github.io/AoT-3DS-Rendering-Fix/)
 
 [English](docs/en.md) · [简体中文](docs/zh-Hans.md) · [繁體中文](docs/zh-Hant.md) · [日本語](docs/ja.md) · [한국어](docs/ko.md) · [Español](docs/es.md) · [Português (Brasil)](docs/pt-BR.md) · [Français](docs/fr.md) · [Deutsch](docs/de.md) · [Italiano](docs/it.md) · [Bahasa Indonesia](docs/id.md)
 
-Offline tools for the first mission rendering problems in three Attack on Titan games. **Emulator preview · v0.1.0-beta**. Bring your own game file. No ROMs, translations, keys or saves are distributed.
+**Emulators only.** Tested in the opening scenes on Windows with Citra Nightly 2104 diagnostic builds and Vulkan. Android, Azahar, MMJ and OpenGL are unverified. Do not install on a 3DS.
 
-## Help
+![Black screen in the top row and bright facial artifacts in the two lower rows](docs/compare.png)
 
-[FAQ and troubleshooting](docs/en.md#faq) · [Compatibility](docs/en.md#compatibility) · [Removal and recovery](docs/en.md#recovery) · [Why rendering fails](docs/en.md#rendering) · [Known issues and roadmap](docs/en.md#roadmap)
+Left to right — original rendering and patched rendering. Top to bottom — *Future Coordinates*, *The Last Wings of Mankind*, *CHAIN*.
 
-[常见问题与故障排查](docs/zh-Hans.md#faq) · [各版本兼容性列表](docs/zh-Hans.md#compatibility) · [卸载及恢复教程](docs/zh-Hans.md#recovery) · [渲染故障原理分析](docs/zh-Hans.md#rendering) · [已知问题与开发路线图](docs/zh-Hans.md#roadmap)
+## Patcher.html
 
-## Start here
+1. Back up your save and leave 2 GB free. Open the downloaded HTML file in a browser.
+2. Select your original `.3ds` or `.cci`. The browser checks it locally and stops if it doesn’t match.
+3. Save the patched copy under a new name. Start it without IPS or a save state. To undo, open the original.
 
-[Download the offline patcher](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.1.0-beta/Patcher.html) · [Source archive](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/archive/refs/heads/main.zip) · [Technical notes](docs/research.md)
+## IPS
 
-1. Download **Patcher.html** or extract it from the archive. Open the saved file in a modern browser. If the download opens as text, save the file with its HTML extension.
-2. Choose your own matching .3ds or .cci file. Every 16 MiB block is checked locally with SHA-256. No network requests. A mismatch stops processing. The file name alone does not establish compatibility.
-3. Save the fixed copy under a new name, keeping the original. Allow at least 2 GB free. Start from a cold boot without other patches. To roll back, open the original. Keep a separate backup of your save.
-
-Match the full input [SHA-256](#sha-256) before using IPS. Links show the first eight characters of the input hash. A matching Title ID alone is insufficient.
-
-[Game names and regional references](docs/titles.md)
+Use IPS with the original game only. **Check the full [SHA-256](#sha-256) before downloading.** The links show the first eight characters. Both *Future Coordinates* files share a Title ID, but only `45ed50c9` works with Patcher.html.
 
 | Game | Title ID | IPS by input SHA-256 |
 |---|---|---|
@@ -30,19 +28,19 @@ Match the full input [SHA-256](#sha-256) before using IPS. Links show the first 
 | Attack on Titan: The Last Wings of Mankind CHAIN | `0004000000134500` | [7e3bc306](patches/The-Last-Wings-of-Mankind-CHAIN.ips) |
 | Attack on Titan 2: Future Coordinates | `00040000001AA200` | [45ed50c9](patches/Attack-on-Titan-2-Future-Coordinates-45ed50c9.ips) / [e875ec67](patches/Attack-on-Titan-2-Future-Coordinates-e875ec67.ips) |
 
-![Left column shows fallback and right column shows automatic correction. From top to bottom Future Coordinates, The Last Wings of Mankind and CHAIN.](docs/compare.png)
+1. Close the emulator. Rename the matching patch to `code.ips`.
+2. Put it in `load/mods/<Title ID>/` under the emulator’s user folder. Don’t overwrite another patch or combine it with an ExeFS override.
+3. Restart the game without loading a save state. To undo, close the emulator and move this file out of the folder.
 
-Left shows the fallback control. Right shows the automatic patch. Images are game captures for comparison. From top to bottom, Future Coordinates, The Last Wings of Mankind and CHAIN.
+On Android, use the folder selected in the emulator. The build must support IPS. No CIA installation is needed.
 
-## IPS
+## Help
 
-Use **one method only**. IPS is a separate emulator modification. It does not check your version or include the automatic environment check. Match the entire input hash below. The two Future Coordinates editions share an ID but require different patches.
+[FAQ](docs/en.md#faq) · [Compatibility](docs/en.md#compatibility) · [Removing the patch](docs/en.md#recovery) · [Rendering issues](docs/en.md#rendering) · [Known issues and plans](docs/en.md#roadmap)
 
-- **PC** — Close the emulator. In the emulator user directory, put the matching IPS at `load/mods/<Title ID>/code.ips`. Rename the downloaded patch to `code.ips`. Do not overwrite existing code patches or combine with an ExeFS override.
-- **Android** — Use the emulator's selected user folder if the build supports IPS. Create the same relative path. Restart normally without a save state. No CIA installation. If the mobile browser cannot handle a large copy, patch on desktop first. Android loading and rendering still need device testing.
-- **Undo** — Close the game and remove only the IPS you added. Restart. Check the emulator log for `patching code.bin` if nothing changes.
+[常见问题](docs/zh-Hans.md#faq) · [兼容性](docs/zh-Hans.md#compatibility) · [卸载与恢复](docs/zh-Hans.md#recovery) · [故障原理](docs/zh-Hans.md#rendering) · [已知问题与后续计划](docs/zh-Hans.md#roadmap)
 
-Tested on Windows with local Citra Nightly 2104 diagnostic builds using Vulkan. The automatic fix requires a supported emulator ID. Azahar and MMJ have not been device-tested. Real hardware, OpenGL, other regions, updates and later missions remain unverified. **Do not install on real 3DS hardware or Luma.** Avoid stacking custom renderer fixes.
+[Report a problem](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/issues/new/choose) · [Technical notes](docs/research.md) · [Game titles](docs/titles.md) · [Release notes](CHANGELOG.md)
 
 ## SHA-256
 
@@ -65,7 +63,7 @@ Input   e875ec676fbb7e159246562e533ba45a7c8ae653e756d147a6548129326400f4
 
 ## Development
 
-Node.js 22.17+ or 24+, no npm packages. Run from the project root.
+Node.js 22.17+ or 24+. Run from the repository root.
 
 ```sh
 node tools/build.cjs
@@ -74,6 +72,6 @@ node tools/patch.cjs input.3ds
 node tools/patch.cjs input.3ds fixed.3ds
 ```
 
-The one-argument command verifies the input. The two-argument command refuses existing destinations and checks the saved output. If writing fails, discard the incomplete output. [Report a problem](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/issues/new/choose) with the version, renderer and scene. Never attach a game, save or key.
+One argument verifies the file. Two write and verify a new copy. Existing files are never overwritten.
 
-[Changes and roadmap](CHANGELOG.md) · [License](LICENSE). Original code is available under GPL-2.0-or-later. Citra patches retain upstream terms. Game imagery and trademarks belong to their respective owners. Unofficial project.
+[GPL-2.0-or-later](LICENSE). Citra patches retain upstream terms. No games, saves or keys are included.
