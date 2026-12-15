@@ -4,14 +4,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>AoT 3DS · ROM Patcher</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0e1b1b;color:#edf6ef;font:16px/1.6 system-ui,sans-serif}main{max-width:740px;margin:auto;padding:5vh 5vw}header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}b,label,a{font-weight:700}header b{letter-spacing:2px;color:#ace4c0;font-size:13px}select{color:inherit;background:#1b302e;border:1px solid #607d73;padding:9px;border-radius:6px}h1{font-size:clamp(28px,5vw,42px);line-height:1.18;letter-spacing:-.03em;margin:36px 0 14px}p{color:#b8cfca}section{padding:22px;background:#172d2a;border:1px solid #34534b;border-radius:14px;margin:24px 0}aside{color:#ffdda0}select#games{display:block;width:100%;margin:16px 0}input:disabled+label{opacity:.4}ul{list-style:none;padding:0;margin:14px 0 22px}li{padding:8px 0;display:flex;justify-content:space-between;border-bottom:1px solid #33524d;gap:4px;flex-wrap:wrap}code{font:13px/1.6 monospace;color:#a8cfc9;overflow-wrap:anywhere}label,a{cursor:pointer;display:inline-block;background:#b5efbf;color:#10251e;text-decoration:none;border-radius:7px;padding:11px 20px}input{width:1px;height:1px;position:absolute;opacity:0}input:focus+label{outline:3px solid white}input:disabled+label{opacity:.5;cursor:wait}progress{width:100%;accent-color:#95e5b4}output{overflow-wrap:anywhere;display:block;overflow-wrap:anywhere;margin:12px 0}a{margin-top:16px}small{color:#9fbab3}[hidden]{display:none}
+*{box-sizing:border-box}body{margin:0;background:#0e1b1b;color:#edf6ef;font:16px/1.6 system-ui,sans-serif}main{max-width:740px;margin:auto;padding:5vh 5vw}header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}b,label,a{font-weight:700}header b{letter-spacing:2px;color:#ace4c0;font-size:13px}select{color:inherit;background:#1b302e;border:1px solid #607d73;padding:9px;border-radius:6px}h1{font-size:clamp(28px,5vw,42px);line-height:1.18;letter-spacing:-.03em;margin:36px 0 14px}p{color:#b8cfca}section{padding:22px;background:#172d2a;border:1px solid #34534b;border-radius:14px;margin:24px 0}aside{color:#ffdda0}select#games{display:block;width:100%;margin:16px 0}input:disabled+label{opacity:.4}ul{list-style:none;padding:0;margin:14px 0 22px}li{padding:8px 0;display:flex;justify-content:space-between;border-bottom:1px solid #33524d;gap:4px;flex-wrap:wrap}code{font:13px/1.6 monospace;color:#a8cfc9;overflow-wrap:anywhere}label,a{cursor:pointer;display:inline-block;background:#b5efbf;color:#10251e;text-decoration:none;border-radius:7px;padding:11px 20px}input{width:1px;height:1px;position:absolute;opacity:0}input:focus+label{outline:3px solid white}input:disabled+label{opacity:.5;cursor:wait}progress{width:100%;accent-color:#95e5b4}output{overflow-wrap:anywhere;display:block;overflow-wrap:anywhere;margin:12px 0}a{margin-top:16px}#ips{background:transparent;color:#b5efbf;border:1px solid #b5efbf}small{color:#9fbab3}[hidden]{display:none}
 </style>
 <main><header><b>Attack on Titan · 3DS</b><select id="lang" aria-label="Language"></select></header>
 <h1 data-t="1"></h1><p data-t="2"></p>
 <section><aside data-t="3"></aside><select id="games" aria-label="Game"></select>
 <input id="file" disabled type="file" accept=".3ds,.cci"><label for="file" data-t="4"></label>
 <output id="status" aria-live="polite"></output>
-<br><a id="save" hidden data-t="6"></a></section>
+<br><a id="save" hidden data-t="6"></a> <a id="ips" download="code.ips" hidden data-t="10"></a></section>
 <p data-t="9"></p><small>.3ds / .cci</small></main>
 <script>
 const names=__NAMES__;
@@ -20,7 +20,8 @@ const strings=__STRINGS__;
 __CORE__
 const el=id=>document.getElementById(id);
 const lang=el('lang'),file=el('file'),save=el('save'),games=el('games'),statusBox=el('status');
-let current=0, url, ready;
+const external=el('ips')
+let current=0, url, ipsUrl, ready;
 const t=i=>strings[lang.value][i];
 for(const [key,v] of Object.entries(strings))lang.add(new Option(v[0],key));
 __LOCALE__
@@ -39,6 +40,8 @@ lang.onchange=()=>{
 lang.onchange();
 function resetOutput(){
  if(url)URL.revokeObjectURL(url)
+ if(ipsUrl)URL.revokeObjectURL(ipsUrl)
+ ipsUrl=null;external.hidden=true;external.removeAttribute('href')
  url=null;ready=null;current=0;statusBox.textContent=''
  save.hidden=true;save.removeAttribute('href')
 }
@@ -49,10 +52,12 @@ file.onchange=async()=>{
  games.disabled=lang.disabled=file.disabled=true
  try{
   const selected=profiles.find(p=>p.id===games.value)
-  const {profile,blob}=await patch(input,selected)
+  const {profile,blob,ips}=await patch(input,selected)
+  ipsUrl=URL.createObjectURL(ips)
+  external.href=ipsUrl
   url=URL.createObjectURL(blob)
   save.href=url;save.download=profile.slug+'-fixed.'+(/\.cci$/i.test(input.name)?'cci':'3ds')
-  ready=profile;statusBox.textContent="✓ "+names[lang.value][profile.id];save.hidden=false
+  ready=profile;statusBox.textContent="✓ "+names[lang.value][profile.id];save.hidden=false;external.hidden=false
  }catch(e){current=e.message==='version'?7:8;statusBox.textContent=t(current)}
  finally{games.disabled=lang.disabled=file.disabled=false;file.value=''}
 }

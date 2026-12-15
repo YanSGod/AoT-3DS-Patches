@@ -10,7 +10,7 @@
 - **Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN** · `0004000000134500`
 - **Shingeki no Kyojin 2: Future Coordinates** · `00040000001AA200`
 
-[Patcher.html](../Patcher.html) · Scegli il gioco, apri la ROM e salva una copia.
+[Patcher.html](../Patcher.html) · Scegli il gioco e apri un file .3ds o .cci decriptato. Salva la copia corretta o code.ips.
 
 ## IPS
 
@@ -18,8 +18,8 @@ Chiudi l’emulatore e salva un IPS come code.ips nella cartella utente. Non com
 
 `load/mods/<Title ID>/code.ips`
 
-- Shingeki no Kyojin: Jinrui Saigo no Tsubasa · [Aggiornamento](../patches/The-Last-Wings-of-Mankind.ips)
-- Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN · [Aggiornamento](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
+- Shingeki no Kyojin: Jinrui Saigo no Tsubasa · [Gioco base](../patches/The-Last-Wings-of-Mankind-Base.ips) / [Aggiornamento](../patches/The-Last-Wings-of-Mankind-Update.ips)
+- Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN · [Gioco base](../patches/The-Last-Wings-of-Mankind-CHAIN-Base.ips) / [Aggiornamento](../patches/The-Last-Wings-of-Mankind-CHAIN-Update.ips)
 - Shingeki no Kyojin 2: Future Coordinates · [Gioco base](../patches/Attack-on-Titan-2-Future-Coordinates-Base.ips) / [Aggiornamento](../patches/Attack-on-Titan-2-Future-Coordinates-Update.ips)
 
 <a name="faq"></a>
@@ -34,12 +34,12 @@ Chiudi l’emulatore e salva un IPS come code.ips nella cartella utente. Non com
 
 ## Compatibilità
 
-- Scegli in base al programma caricato. Le traduzioni di soli testi e immagini possono usare lo stesso IPS. Solo Future Coordinates offre un IPS per il gioco base. Lo strumento richiede la struttura provata con aggiornamento integrato. Un aggiornamento separato può sostituire la correzione.
+- Testati il gioco base giapponese e un aggiornamento per titolo. Le traduzioni con lo stesso eseguibile condividono l’IPS. Un aggiornamento separato può avere priorità. Usa l’IPS del programma caricato.
 
 | 3DS | Title ID | IPS |
 |---|---|---|
-| Shingeki no Kyojin: Jinrui Saigo no Tsubasa | 00040000000DF800 | Aggiornamento |
-| Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN | 0004000000134500 | Aggiornamento |
+| Shingeki no Kyojin: Jinrui Saigo no Tsubasa | 00040000000DF800 | Gioco base / Aggiornamento |
+| Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN | 0004000000134500 | Gioco base / Aggiornamento |
 | Shingeki no Kyojin 2: Future Coordinates | 00040000001AA200 | Gioco base / Aggiornamento |
 
 - Inizio provato su Windows con Citra Nightly 2104 diagnostico e Vulkan. Android, MMJ, Azahar e OpenGL da verificare. Non installare su 3DS reale.

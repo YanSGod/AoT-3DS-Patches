@@ -2,7 +2,7 @@
   "en": [
     "Attack on Titan · 3DS rendering fixes",
     "Download Patcher.html",
-    "Patcher.html · Select the game, then open the ROM and save a new copy.",
+    "Patcher.html · Choose a game and open a decrypted .3ds or .cci file. Save either a patched copy or code.ips.",
     "Close the emulator. Put one IPS in the user folder as code.ips. Do not combine it with a patched ROM.",
     "Original → Patched",
     "Compatibility"
@@ -10,7 +10,7 @@
   "zh-Hans": [
     "进击的巨人 3DS 渲染修复",
     "下载 Patcher.html",
-    "Patcher.html · 先选游戏，再打开 ROM，另存修正版。",
+    "Patcher.html · 选好游戏，打开已解密的 .3ds 或 .cci 文件，另存修正版或导出 code.ips。",
     "关闭模拟器，把对应的 IPS 改名为 code.ips，按下方路径放入用户目录。不要与修正版 ROM 叠加。",
     "左图为原画面，右图为修复后。",
     "兼容性"
@@ -18,7 +18,7 @@
   "zh-Hant": [
     "進擊的巨人 3DS 畫面修正",
     "下載 Patcher.html",
-    "Patcher.html · 選擇遊戲，開啟 ROM，再另存修正版。",
+    "Patcher.html · 選擇遊戲，開啟已解密的 .3ds 或 .cci 檔，另存修正版或匯出 code.ips。",
     "關閉模擬器，將 IPS 改名為 code.ips，依下方路徑放入使用者目錄。請勿與修正版 ROM 併用。",
     "左圖為原始畫面，右圖為修正後。",
     "各版本相容性列表"
@@ -26,7 +26,7 @@
   "ja": [
     "描画不具合の修正ガイド",
     "オフラインパッチャーをダウンロード",
-    "Patcher.html · ゲームを選び、ROM を開いて別名で保存します。",
+    "Patcher.html · ゲームを選び、復号済みの .3ds または .cci を開いて修正版か code.ips を保存します。",
     "エミュレーターを終了し、IPS を code.ips としてユーザーフォルダーに置きます。修正済み ROM との併用は避けてください。",
     "適用前 → 自動修正後",
     "対応一覧"
@@ -34,7 +34,7 @@
   "ko": [
     "그래픽 오류 수정 안내",
     "오프라인 패치 도구 다운로드",
-    "Patcher.html · 게임을 선택하고 ROM을 연 뒤 새 파일로 저장하세요.",
+    "Patcher.html · 게임을 선택하고 복호화된 .3ds 또는 .cci를 연 뒤 수정본이나 code.ips를 저장하세요.",
     "에뮬레이터를 종료하고 IPS를 code.ips로 바꿔 사용자 폴더에 넣으세요. 패치된 ROM과 함께 쓰지 마세요.",
     "수정 전 → 자동 수정 후",
     "호환성 목록"
@@ -42,7 +42,7 @@
   "es": [
     "Guía de corrección gráfica",
     "Descargar el parcheador sin conexión",
-    "Patcher.html · Elige el juego, abre la ROM y guarda una copia.",
+    "Patcher.html · Elige el juego y abre un .3ds o .cci descifrado. Guarda una copia corregida o code.ips.",
     "Cierra el emulador y coloca un IPS como code.ips en la carpeta de usuario. No lo combines con una ROM parcheada.",
     "Antes → Corrección automática",
     "Compatibilidad"
@@ -50,7 +50,7 @@
   "pt-BR": [
     "Guia de correção gráfica",
     "Baixar o aplicador offline",
-    "Patcher.html · Escolha o jogo, abra a ROM e salve uma cópia.",
+    "Patcher.html · Escolha o jogo e abra um .3ds ou .cci descriptografado. Salve a cópia corrigida ou code.ips.",
     "Feche o emulador e coloque um IPS como code.ips na pasta do usuário. Não combine com uma ROM corrigida.",
     "Antes → Correção automática",
     "Compatibilidade"
@@ -58,7 +58,7 @@
   "fr": [
     "Guide des correctifs graphiques",
     "Télécharger le correctif hors ligne",
-    "Patcher.html · Choisissez le jeu, ouvrez la ROM et enregistrez une copie.",
+    "Patcher.html · Choisissez le jeu, ouvrez un fichier .3ds ou .cci déchiffré et enregistrez la copie corrigée ou code.ips.",
     "Fermez l’émulateur et placez un IPS nommé code.ips dans le dossier utilisateur. Ne le combinez pas avec une ROM corrigée.",
     "Avant → Correction automatique",
     "Compatibilité"
@@ -66,7 +66,7 @@
   "de": [
     "Anleitung zur Grafikkorrektur",
     "Offline-Patcher herunterladen",
-    "Patcher.html · Spiel wählen, ROM öffnen und Kopie speichern.",
+    "Patcher.html · Spiel wählen und entschlüsselte .3ds oder .cci öffnen. Korrigierte Kopie oder code.ips speichern.",
     "Emulator schließen und eine IPS-Datei als code.ips im Benutzerordner ablegen. Nicht mit einer gepatchten ROM kombinieren.",
     "Vorher → Automatische Korrektur",
     "Kompatibilität"
@@ -74,7 +74,7 @@
   "it": [
     "Guida alle correzioni grafiche",
     "Scarica il patcher offline",
-    "Patcher.html · Scegli il gioco, apri la ROM e salva una copia.",
+    "Patcher.html · Scegli il gioco e apri un file .3ds o .cci decriptato. Salva la copia corretta o code.ips.",
     "Chiudi l’emulatore e salva un IPS come code.ips nella cartella utente. Non combinarlo con una ROM corretta.",
     "Prima → Correzione automatica",
     "Compatibilità"
@@ -82,7 +82,7 @@
   "id": [
     "Panduan perbaikan grafis",
     "Unduh pemasang patch luring",
-    "Patcher.html · Pilih gim, buka ROM, lalu simpan salinan.",
+    "Patcher.html · Pilih gim dan buka .3ds atau .cci yang telah didekripsi. Simpan salinan hasil tambalan atau code.ips.",
     "Tutup emulator dan simpan satu IPS sebagai code.ips di folder pengguna. Jangan gabungkan dengan ROM hasil tambalan.",
     "Sebelum → Perbaikan otomatis",
     "Kompatibilitas"

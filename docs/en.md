@@ -10,7 +10,7 @@
 - **Attack on Titan: The Last Wings of Mankind CHAIN** · `0004000000134500`
 - **Attack on Titan 2: Future Coordinates** · `00040000001AA200`
 
-[Patcher.html](../Patcher.html) · Select the game, then open the ROM and save a new copy.
+[Patcher.html](../Patcher.html) · Choose a game and open a decrypted .3ds or .cci file. Save either a patched copy or code.ips.
 
 ## IPS
 
@@ -18,8 +18,8 @@ Close the emulator. Put one IPS in the user folder as code.ips. Do not combine i
 
 `load/mods/<Title ID>/code.ips`
 
-- Attack on Titan: The Last Wings of Mankind · [Update](../patches/The-Last-Wings-of-Mankind.ips)
-- Attack on Titan: The Last Wings of Mankind CHAIN · [Update](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
+- Attack on Titan: The Last Wings of Mankind · [Base game](../patches/The-Last-Wings-of-Mankind-Base.ips) / [Update](../patches/The-Last-Wings-of-Mankind-Update.ips)
+- Attack on Titan: The Last Wings of Mankind CHAIN · [Base game](../patches/The-Last-Wings-of-Mankind-CHAIN-Base.ips) / [Update](../patches/The-Last-Wings-of-Mankind-CHAIN-Update.ips)
 - Attack on Titan 2: Future Coordinates · [Base game](../patches/Attack-on-Titan-2-Future-Coordinates-Base.ips) / [Update](../patches/Attack-on-Titan-2-Future-Coordinates-Update.ips)
 
 <a name="faq"></a>
@@ -34,12 +34,12 @@ Close the emulator. Put one IPS in the user folder as code.ips. Do not combine i
 
 ## Compatibility
 
-- Choose by the program the emulator loads. Text and texture translations can share an IPS if the executable is unchanged. Only Future Coordinates has a base-game IPS. The ROM tool needs the tested integrated update layout. A separately installed update can override it.
+- All three games support the tested Japanese base and update programs. Text and texture translations can share the patch if the executable is unchanged. A separate update can override the ROM’s program.
 
 | 3DS | Title ID | IPS |
 |---|---|---|
-| Attack on Titan: The Last Wings of Mankind | 00040000000DF800 | Update |
-| Attack on Titan: The Last Wings of Mankind CHAIN | 0004000000134500 | Update |
+| Attack on Titan: The Last Wings of Mankind | 00040000000DF800 | Base game / Update |
+| Attack on Titan: The Last Wings of Mankind CHAIN | 0004000000134500 | Base game / Update |
 | Attack on Titan 2: Future Coordinates | 00040000001AA200 | Base game / Update |
 
 - Opening scenes tested on Windows with Citra Nightly 2104 diagnostic builds and Vulkan. Android, MMJ, Azahar and OpenGL remain unverified. Do not install on a real 3DS.

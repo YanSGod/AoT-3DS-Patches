@@ -10,7 +10,7 @@
 - **进击的巨人 ～人类最后之翼～ CHAIN** · `0004000000134500`
 - **进击的巨人 2 ～未来的坐标～** · `00040000001AA200`
 
-[Patcher.html](../Patcher.html) · 先选游戏，再打开 ROM，另存修正版。
+[Patcher.html](../Patcher.html) · 选好游戏，打开已解密的 .3ds 或 .cci 文件，另存修正版或导出 code.ips。
 
 ## IPS
 
@@ -18,8 +18,8 @@
 
 `load/mods/<Title ID>/code.ips`
 
-- 进击的巨人 ～人类最后之翼～ · [更新版](../patches/The-Last-Wings-of-Mankind.ips)
-- 进击的巨人 ～人类最后之翼～ CHAIN · [更新版](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
+- 进击的巨人 ～人类最后之翼～ · [未更新本体](../patches/The-Last-Wings-of-Mankind-Base.ips) / [更新版](../patches/The-Last-Wings-of-Mankind-Update.ips)
+- 进击的巨人 ～人类最后之翼～ CHAIN · [未更新本体](../patches/The-Last-Wings-of-Mankind-CHAIN-Base.ips) / [更新版](../patches/The-Last-Wings-of-Mankind-CHAIN-Update.ips)
 - 进击的巨人 2 ～未来的坐标～ · [未更新本体](../patches/Attack-on-Titan-2-Future-Coordinates-Base.ips) / [更新版](../patches/Attack-on-Titan-2-Future-Coordinates-Update.ips)
 
 <a name="faq"></a>
@@ -34,12 +34,12 @@
 
 ## 兼容性
 
-- 按模拟器实际加载的程序选择。只改文字和贴图、程序不变的翻译版可共用同一份 IPS。目前只有《未来的坐标》提供未更新本体的 IPS。离线工具只测过已整合更新的 ROM。模拟器另装的更新可能覆盖内置修复。
+- 三作均已测试日版未更新本体和一套更新程序。只改文本和贴图、程序不变的翻译版可以共用补丁。模拟器另装的更新可能覆盖 ROM 里的程序，使用 IPS 时请以实际加载的程序为准。
 
 | 3DS | Title ID | IPS |
 |---|---|---|
-| 进击的巨人 ～人类最后之翼～ | 00040000000DF800 | 更新版 |
-| 进击的巨人 ～人类最后之翼～ CHAIN | 0004000000134500 | 更新版 |
+| 进击的巨人 ～人类最后之翼～ | 00040000000DF800 | 未更新本体 / 更新版 |
+| 进击的巨人 ～人类最后之翼～ CHAIN | 0004000000134500 | 未更新本体 / 更新版 |
 | 进击的巨人 2 ～未来的坐标～ | 00040000001AA200 | 未更新本体 / 更新版 |
 
 - 已在 Windows 上用 Citra Nightly 2104 诊断版和 Vulkan 测试开场。Android、MMJ、Azahar 和 OpenGL 尚未验证。

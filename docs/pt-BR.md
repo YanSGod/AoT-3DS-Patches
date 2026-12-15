@@ -10,7 +10,7 @@
 - **Attack on Titan: Last Wings of Humanity CHAIN** · `0004000000134500`
 - **Attack on Titan 2: Future Coordinates** · `00040000001AA200`
 
-[Patcher.html](../Patcher.html) · Escolha o jogo, abra a ROM e salve uma cópia.
+[Patcher.html](../Patcher.html) · Escolha o jogo e abra um .3ds ou .cci descriptografado. Salve a cópia corrigida ou code.ips.
 
 ## IPS
 
@@ -18,8 +18,8 @@ Feche o emulador e coloque um IPS como code.ips na pasta do usuário. Não combi
 
 `load/mods/<Title ID>/code.ips`
 
-- Attack on Titan: Last Wings of Humanity · [Atualização](../patches/The-Last-Wings-of-Mankind.ips)
-- Attack on Titan: Last Wings of Humanity CHAIN · [Atualização](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
+- Attack on Titan: Last Wings of Humanity · [Jogo base](../patches/The-Last-Wings-of-Mankind-Base.ips) / [Atualização](../patches/The-Last-Wings-of-Mankind-Update.ips)
+- Attack on Titan: Last Wings of Humanity CHAIN · [Jogo base](../patches/The-Last-Wings-of-Mankind-CHAIN-Base.ips) / [Atualização](../patches/The-Last-Wings-of-Mankind-CHAIN-Update.ips)
 - Attack on Titan 2: Future Coordinates · [Jogo base](../patches/Attack-on-Titan-2-Future-Coordinates-Base.ips) / [Atualização](../patches/Attack-on-Titan-2-Future-Coordinates-Update.ips)
 
 <a name="faq"></a>
@@ -34,12 +34,12 @@ Feche o emulador e coloque um IPS como code.ips na pasta do usuário. Não combi
 
 ## Compatibilidade
 
-- Escolha pelo executável carregado. Traduções só de texto e imagens podem usar o mesmo IPS. Apenas Future Coordinates tem IPS para o jogo base. A ferramenta exige a estrutura testada com atualização integrada. Uma atualização separada pode substituir a correção.
+- Testamos o jogo base japonês e uma atualização de cada título. Traduções com o mesmo executável podem usar o mesmo IPS. Uma atualização separada pode ter prioridade. Use o IPS do programa ativo.
 
 | 3DS | Title ID | IPS |
 |---|---|---|
-| Attack on Titan: Last Wings of Humanity | 00040000000DF800 | Atualização |
-| Attack on Titan: Last Wings of Humanity CHAIN | 0004000000134500 | Atualização |
+| Attack on Titan: Last Wings of Humanity | 00040000000DF800 | Jogo base / Atualização |
+| Attack on Titan: Last Wings of Humanity CHAIN | 0004000000134500 | Jogo base / Atualização |
 | Attack on Titan 2: Future Coordinates | 00040000001AA200 | Jogo base / Atualização |
 
 - Início testado no Windows com Citra Nightly 2104 de diagnóstico e Vulkan. Android, MMJ, Azahar e OpenGL ainda sem validação. Não instale no 3DS físico.

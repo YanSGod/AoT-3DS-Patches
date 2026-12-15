@@ -2,133 +2,144 @@
   "en": [
     "English",
     "Offline ROM patcher",
-    "Select the game, then open the ROM and save a new copy. The ROM tool needs the tested integrated update layout. A separately installed update can override it.",
+    "Choose a game and open a decrypted .3ds or .cci file. Save either a patched copy or code.ips.",
     "For emulators only. Do not install on a 3DS.",
     "Choose ROM",
     "Choose a game",
     "Save patched copy",
     "Cannot apply this patch. Check your selection and use an unpatched file.",
-    "Cannot apply this patch. Check your selection and use an unpatched file.",
-    "Keep the original. Run the patched copy without IPS. Tested on Windows with Citra and Vulkan."
+    "Unable to create the copy. Try a current desktop browser.",
+    "Use one method. Install code.ips with the unpatched game, or launch the new copy without IPS.",
+    "Save IPS"
   ],
   "zh-Hans": [
     "简体中文",
     "离线 ROM 补丁工具",
-    "先选游戏，再打开 ROM，另存修正版。离线工具只测过已整合更新的 ROM。模拟器另装的更新可能覆盖内置修复。",
+    "选好游戏，打开已解密的 .3ds 或 .cci 文件，另存修正版或导出 code.ips。",
     "仅供模拟器使用，请勿安装到 3DS 实机。",
     "选择 ROM",
     "选择游戏",
     "保存修正版",
     "无法应用补丁。请确认游戏选对了，且文件没打过补丁。",
-    "无法应用补丁。请确认游戏选对了，且文件没打过补丁。",
-    "保留原文件。启动修正版前请停用 IPS。已在 Windows 版 Citra 上用 Vulkan 测试。"
+    "无法生成副本，请用新版电脑浏览器打开。",
+    "两种方式选一种。用原文件加载 code.ips，或停用 IPS 后启动修正版。",
+    "导出 IPS"
   ],
   "zh-Hant": [
     "繁體中文",
     "離線 ROM 修補工具",
-    "選擇遊戲，開啟 ROM，再另存修正版。離線工具僅適用於已測試的整合更新檔案配置。另裝的更新可能會覆蓋內建修正。",
+    "選擇遊戲，開啟已解密的 .3ds 或 .cci 檔，另存修正版或匯出 code.ips。",
     "僅供模擬器使用，請勿安裝至 3DS 主機。",
     "選擇 ROM",
     "選擇遊戲",
     "儲存修正版",
     "無法套用。請確認遊戲選擇正確，且檔案尚未修補。",
-    "無法套用。請確認遊戲選擇正確，且檔案尚未修補。",
-    "直接執行新檔，請勿再套用 IPS。要還原請開啟原檔。已測試 Windows Citra Vulkan，Android 尚未驗證。"
+    "無法產生副本，請改用新版電腦瀏覽器。",
+    "兩種方式擇一。用原檔載入 code.ips，或停用 IPS 後啟動修正版。",
+    "匯出 IPS"
   ],
   "ja": [
     "日本語",
     "オフライン ROM パッチャー",
-    "ゲームを選び、ROM を開いて別名で保存します。ROM ツールは検証済みの更新統合済み構成専用です。別途導入した更新が優先される場合があります。",
+    "ゲームを選び、復号済みの .3ds または .cci を開いて修正版か code.ips を保存します。",
     "エミュレーター専用です。3DS 実機では使用しないでください。",
     "ROM を選択",
     "ゲームを選択",
     "修正版を保存",
     "適用できません。選択したゲームと未適用のファイルを確認してください。",
-    "適用できません。選択したゲームと未適用のファイルを確認してください。",
-    "IPS を併用せずに修正版を起動します。元に戻すには元のファイルを起動します。Windows 版 Citra の Vulkan で確認済み。Android は未検証です。"
+    "作成できません。最新版の PC ブラウザーでお試しください。",
+    "元の ROM に IPS を適用するか、IPS を外して修正版を起動してください。",
+    "IPS を保存"
   ],
   "ko": [
     "한국어",
     "오프라인 ROM 패치 도구",
-    "게임을 선택하고 ROM을 연 뒤 새 파일로 저장하세요. ROM 도구는 테스트한 업데이트 통합 구조 전용입니다. 별도 업데이트가 우선될 수 있습니다.",
+    "게임을 선택하고 복호화된 .3ds 또는 .cci를 연 뒤 수정본이나 code.ips를 저장하세요.",
     "에뮬레이터 전용이며 3DS 실기에서는 사용하지 마세요.",
     "ROM 선택",
     "게임 선택",
     "패치된 사본 저장",
     "적용할 수 없습니다. 선택한 게임과 패치 전 파일을 확인하세요.",
-    "적용할 수 없습니다. 선택한 게임과 패치 전 파일을 확인하세요.",
-    "IPS 없이 새 사본을 실행하세요. 복원하려면 원본을 여세요. Windows Citra Vulkan에서 테스트했으며 Android는 미검증입니다."
+    "최신 PC 브라우저로 다시 시도하세요.",
+    "원본에 IPS를 사용하거나 IPS 없이 수정본을 실행하세요.",
+    "IPS 저장"
   ],
   "es": [
     "Español",
     "Parcheador de ROM sin conexión",
-    "Elige el juego, abre la ROM y guarda una copia. La herramienta requiere la estructura probada con actualización integrada. Una actualización aparte puede anular el cambio.",
+    "Elige el juego y abre un .3ds o .cci descifrado. Guarda una copia corregida o code.ips.",
     "Solo para emuladores. No lo instales en una consola 3DS.",
     "Elegir ROM",
     "Elige un juego",
     "Guardar copia parcheada",
     "No se puede aplicar. Revisa el juego elegido y usa un archivo sin parchear.",
-    "No se puede aplicar. Revisa el juego elegido y usa un archivo sin parchear.",
-    "Abre la copia sin IPS. Para deshacer los cambios, vuelve al original. Probado en Citra para Windows con Vulkan. Android sin verificar."
+    "Prueba con un navegador de escritorio actualizado.",
+    "Usa IPS con el original o ejecuta la copia sin IPS.",
+    "Guardar IPS"
   ],
   "pt-BR": [
     "Português (Brasil)",
     "Aplicador de patches offline",
-    "Escolha o jogo, abra a ROM e salve uma cópia. A ferramenta exige a estrutura testada com atualização integrada. Uma atualização separada pode substituir a correção.",
+    "Escolha o jogo e abra um .3ds ou .cci descriptografado. Salve a cópia corrigida ou code.ips.",
     "Uso exclusivo em emuladores. Não instale no console 3DS.",
     "Escolher ROM",
     "Escolha o jogo",
     "Salvar cópia corrigida",
     "Confira o jogo selecionado e use um arquivo sem patch.",
-    "Confira o jogo selecionado e use um arquivo sem patch.",
-    "Abra a cópia sem IPS. Para desfazer, abra o original. Testado no Citra para Windows com Vulkan. Android ainda não testado."
+    "Tente usar um navegador atualizado no PC.",
+    "Use IPS com o original ou execute a cópia sem IPS.",
+    "Salvar IPS"
   ],
   "fr": [
     "Français",
     "Correctif de ROM hors ligne",
-    "Choisissez le jeu, ouvrez la ROM et enregistrez une copie. L’outil exige la structure testée avec mise à jour intégrée. Une mise à jour séparée peut remplacer le correctif.",
+    "Choisissez le jeu, ouvrez un fichier .3ds ou .cci déchiffré et enregistrez la copie corrigée ou code.ips.",
     "Réservé aux émulateurs. Ne pas installer sur une console 3DS.",
     "Choisir la ROM",
     "Choisir un jeu",
     "Enregistrer la copie corrigée",
     "Vérifiez le jeu choisi et utilisez un fichier sans correctif.",
-    "Vérifiez le jeu choisi et utilisez un fichier sans correctif.",
-    "Lancez la copie sans IPS. Pour annuler, ouvrez l’original. Testé avec Vulkan sur Citra pour Windows. Android non testé."
+    "Essayez un navigateur récent sur ordinateur.",
+    "Utilisez l’IPS avec l’original ou lancez la copie sans IPS.",
+    "Enregistrer l’IPS"
   ],
   "de": [
     "Deutsch",
     "ROM offline patchen",
-    "Spiel wählen, ROM öffnen und Kopie speichern. Das ROM-Tool erfordert das getestete Layout mit integriertem Update. Ein separates Update kann die Korrektur verdrängen.",
+    "Spiel wählen und entschlüsselte .3ds oder .cci öffnen. Korrigierte Kopie oder code.ips speichern.",
     "Nur für Emulatoren. Nicht auf einem 3DS installieren.",
     "ROM wählen",
     "Spiel wählen",
     "Gepatchte Kopie speichern",
     "Spielauswahl prüfen und eine ungepatchte Datei verwenden.",
-    "Spielauswahl prüfen und eine ungepatchte Datei verwenden.",
-    "Starte die Kopie ohne IPS. Öffne zum Zurücksetzen das Original. Unter Windows mit Citra und Vulkan getestet. Android ungeprüft."
+    "Bitte einen aktuellen Desktopbrowser verwenden.",
+    "Original mit IPS oder Kopie ohne IPS starten.",
+    "IPS speichern"
   ],
   "it": [
     "Italiano",
     "Patcher ROM offline",
-    "Scegli il gioco, apri la ROM e salva una copia. Lo strumento richiede la struttura provata con aggiornamento integrato. Un aggiornamento separato può sostituire la correzione.",
+    "Scegli il gioco e apri un file .3ds o .cci decriptato. Salva la copia corretta o code.ips.",
     "Solo per emulatori. Non installare sulla console 3DS.",
     "Scegli ROM",
     "Scegli il gioco",
     "Salva copia corretta",
     "Controlla il gioco scelto e usa un file senza patch.",
-    "Controlla il gioco scelto e usa un file senza patch.",
-    "Avvia la copia senza IPS. Per annullare, apri l’originale. Testato su Citra per Windows con Vulkan. Android non verificato."
+    "Riprova con un browser aggiornato su PC.",
+    "Usa IPS con l’originale o avvia la copia senza IPS.",
+    "Salva IPS"
   ],
   "id": [
     "Bahasa Indonesia",
     "Pemasang patch ROM luring",
-    "Pilih gim, buka ROM, lalu simpan salinan. Alat ROM memerlukan tata letak pembaruan terintegrasi yang diuji. Pembaruan terpisah bisa menimpa perbaikan.",
+    "Pilih gim dan buka .3ds atau .cci yang telah didekripsi. Simpan salinan hasil tambalan atau code.ips.",
     "Khusus emulator. Jangan pasang di konsol 3DS.",
     "Pilih ROM",
     "Pilih gim",
     "Simpan salinan hasil patch",
     "Periksa pilihan gim dan gunakan berkas yang belum ditambal.",
-    "Periksa pilihan gim dan gunakan berkas yang belum ditambal.",
-    "Jalankan salinan tanpa IPS. Untuk membatalkan, buka berkas asli. Diuji di Citra Windows dengan Vulkan. Android belum diuji."
+    "Coba peramban desktop terbaru.",
+    "Pakai IPS dengan berkas asli atau jalankan salinan tanpa IPS.",
+    "Simpan IPS"
   ]
 }

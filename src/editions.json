@@ -4,7 +4,11 @@
     "tid": "00040000000DF800",
     "patches": [
       {
-        "file": "The-Last-Wings-of-Mankind.ips",
+        "file": "The-Last-Wings-of-Mankind-Base.ips",
+        "label": "base"
+      },
+      {
+        "file": "The-Last-Wings-of-Mankind-Update.ips",
         "label": "update"
       }
     ]
@@ -14,7 +18,11 @@
     "tid": "0004000000134500",
     "patches": [
       {
-        "file": "The-Last-Wings-of-Mankind-CHAIN.ips",
+        "file": "The-Last-Wings-of-Mankind-CHAIN-Base.ips",
+        "label": "base"
+      },
+      {
+        "file": "The-Last-Wings-of-Mankind-CHAIN-Update.ips",
         "label": "update"
       }
     ]

@@ -24,14 +24,24 @@ For all three titles the executable in the tested translation was byte-for-byte 
 | CHAIN | 0x4C618 | 0x4C690 | 0x37CC2C | 0x37D6D4 |
 | Future Coordinates | 0x22C38 | 0x22E88 | 0x4AA264 | 0x4AA58C |
 
-Offsets are relative to the uncompressed program. Each hook was located by a unique 64-byte sequence shared by the corresponding pair. In the first game the update patch places its routine beyond the base executable. In CHAIN that space is already occupied. Neither base game was play-tested with an update patch.
+Offsets are relative to the uncompressed program. Each hook was located by a unique 64-byte sequence shared by the corresponding pair. In the first game the update patch places its routine beyond the base executable. In CHAIN that space is already occupied. The base-game patches use their own offsets.
 
 The tested Citra loader selects the update program when available, then applies IPS. Check which program runs, including updates bundled with a translation. A shared Title ID alone is insufficient. The embedded ROM tool also depends on the container layout.
 
 ## ROM tool
 
-The manifest stores five edits for each tested input. They cover a branch, the routine in existing text-page padding, the ExeFS code hash, the NCCH ExeFS hash and its card-header mirror. Select the game manually. The tool reads only the instruction and padding it replaces. It does not verify the whole image or detect the game. Changes elsewhere in the executable can invalidate the precomputed header fields. No signing is performed.
+After manual game selection, the tool reads the text length from the extended header to locate the command and available padding. It checks the instruction and space before writing. It rebuilds the ExeFS code digest, the NCCH header digest for ExeFS and its card mirror in the output. It does not hash the entire input. The original file stays untouched. A modified executable with a similar layout can still be incompatible. No signing is performed. Compressed code and encrypted containers are unsupported.
 
 The embedded routines in mauto.s and wauto.s query GetSystemInfo type 0x20000, parameter 0. They require a success result and 64-bit ID 1 or 2. Other returns keep the original commands. See [Azahar](https://github.com/azahar-emu/azahar/blob/master/src/core/hle/kernel/svc.cpp), [MMJ](https://github.com/weihuoya/citra/blob/master/src/core/hle/kernel/svc.cpp) and [Luma3DS](https://github.com/LumaTeam/Luma3DS/blob/master/k11_extension/source/svc/GetSystemInfo.c). Unsupported emulators may show the original fault. Simulating an unsupported return does not establish real hardware compatibility.
+
+## Base-game tests
+
+The first two base games were rebuilt locally from extracted Japanese assets and unchanged executables. The three columns show the opening wall scene with no patch, the embedded fix and IPS at 4× in a Windows Citra Vulkan diagnostic build. Top row is The Last Wings of Mankind, bottom row is CHAIN. Capture group 188 is not frame-synchronized across all runs.
+
+![Facial glow before and after both patches](base-comparison.png)
+
+![The unupdated game shows a city street and a playable character](base-city.png)
+
+The unupdated Future Coordinates image ran for 90 seconds at 3× with the embedded fix and no IPS. The city and character appeared. The log showed 364 observed auxiliary-to-main transitions with no missing depth restoration. Updated ROM outputs matched the previously tested copies byte for byte. A separately installed update was not tested.
 
 [Citra Vulkan experiments and build instructions](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/tree/main/emulator)

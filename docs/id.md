@@ -10,7 +10,7 @@
 - **Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN** · `0004000000134500`
 - **Attack on Titan 2: Future Coordinates** · `00040000001AA200`
 
-[Patcher.html](../Patcher.html) · Pilih gim, buka ROM, lalu simpan salinan.
+[Patcher.html](../Patcher.html) · Pilih gim dan buka .3ds atau .cci yang telah didekripsi. Simpan salinan hasil tambalan atau code.ips.
 
 ## IPS
 
@@ -18,8 +18,8 @@ Tutup emulator dan simpan satu IPS sebagai code.ips di folder pengguna. Jangan g
 
 `load/mods/<Title ID>/code.ips`
 
-- Shingeki no Kyojin: Jinrui Saigo no Tsubasa · [Pembaruan](../patches/The-Last-Wings-of-Mankind.ips)
-- Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN · [Pembaruan](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
+- Shingeki no Kyojin: Jinrui Saigo no Tsubasa · [Gim dasar](../patches/The-Last-Wings-of-Mankind-Base.ips) / [Pembaruan](../patches/The-Last-Wings-of-Mankind-Update.ips)
+- Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN · [Gim dasar](../patches/The-Last-Wings-of-Mankind-CHAIN-Base.ips) / [Pembaruan](../patches/The-Last-Wings-of-Mankind-CHAIN-Update.ips)
 - Attack on Titan 2: Future Coordinates · [Gim dasar](../patches/Attack-on-Titan-2-Future-Coordinates-Base.ips) / [Pembaruan](../patches/Attack-on-Titan-2-Future-Coordinates-Update.ips)
 
 <a name="faq"></a>
@@ -34,12 +34,12 @@ Tutup emulator dan simpan satu IPS sebagai code.ips di folder pengguna. Jangan g
 
 ## Kompatibilitas
 
-- Pilih sesuai program yang dimuat. Terjemahan teks dan gambar saja dapat memakai IPS yang sama. Hanya Future Coordinates yang menyediakan IPS untuk gim dasar. Alat ROM memerlukan tata letak pembaruan terintegrasi yang diuji. Pembaruan terpisah bisa menimpa perbaikan.
+- Gim dasar Jepang dan satu pembaruan tiap judul sudah diuji. Terjemahan dengan program yang sama bisa memakai IPS yang sama. Pembaruan terpisah bisa diutamakan. Pakai IPS sesuai program yang dimuat.
 
 | 3DS | Title ID | IPS |
 |---|---|---|
-| Shingeki no Kyojin: Jinrui Saigo no Tsubasa | 00040000000DF800 | Pembaruan |
-| Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN | 0004000000134500 | Pembaruan |
+| Shingeki no Kyojin: Jinrui Saigo no Tsubasa | 00040000000DF800 | Gim dasar / Pembaruan |
+| Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN | 0004000000134500 | Gim dasar / Pembaruan |
 | Attack on Titan 2: Future Coordinates | 00040000001AA200 | Gim dasar / Pembaruan |
 
 - Adegan awal diuji di Windows dengan Citra Nightly 2104 diagnostik dan Vulkan. Android, MMJ, Azahar dan OpenGL belum diuji. Jangan pasang di 3DS asli.

@@ -1,9 +1,9 @@
-# v0.1.0-beta
+# v0.2.0-beta
 
 - **The Last Wings of Mankind and CHAIN** — Fix bright blocks on Eren’s face while preserving bloom.
 - **Future Coordinates** — Fix the black screen in the mission preview and city scene.
 
-Open **Patcher.html**, choose your game and save a patched copy. For an external patch, download **AoT-IPS.zip**. Use one method only.
+All three games now support the Japanese base game and one update. Open **Patcher.html** and select the game to save a patched copy or export **code.ips**. If the emulator loads an update separately, use the corresponding Update IPS from **AoT-IPS.zip**.
 
 Tested on Windows with Citra and Vulkan. Android is unverified. Do not install on a 3DS.
 

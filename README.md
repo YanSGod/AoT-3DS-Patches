@@ -2,7 +2,7 @@
 
 This patch fixes the black screen in *Future Coordinates* and the bright blocks on Eren’s face in *The Last Wings of Mankind* and *CHAIN*.
 
-[Download Patcher.html](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.1.0-beta/Patcher.html) · [Download ZIP with IPS patches](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.1.0-beta/AoT-IPS.zip) · [Guide in your language](https://yansgod.github.io/AoT-3DS-Rendering-Fix/)
+[Download Patcher.html](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.2.0-beta/Patcher.html) · [Download ZIP with IPS patches](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.2.0-beta/AoT-IPS.zip) · [Guide in your language](https://yansgod.github.io/AoT-3DS-Rendering-Fix/)
 
 [English](docs/en.md) · [简体中文](docs/zh-Hans.md) · [繁體中文](docs/zh-Hant.md) · [日本語](docs/ja.md) · [한국어](docs/ko.md) · [Español](docs/es.md) · [Português (Brasil)](docs/pt-BR.md) · [Français](docs/fr.md) · [Deutsch](docs/de.md) · [Italiano](docs/it.md) · [Bahasa Indonesia](docs/id.md)
 
@@ -15,20 +15,20 @@ Left to right — original rendering and patched rendering. Top to bottom — *F
 ## Patcher.html
 
 1. Back up your save and leave 2 GB free. Open the downloaded HTML file in a browser.
-2. Choose the game by name, then open your .3ds or .cci file. The tool requires the tested layout with the update built in. A separate emulator update can override the patched program.
-3. Save the patched copy under a new name. Start it without IPS or a save state. To undo, open the original.
+2. Select your game and open a decrypted, uncompressed `.3ds` or `.cci` file in a current desktop browser.
+3. Save **either** a patched copy **or** `code.ips`. Start the copy without IPS or a save state. To undo, open the original. For IPS, follow the steps below.
 
 ## IPS
 
-Choose the IPS for the executable your emulator loads. A translation that changes only text or textures can use the same IPS. If it also changes the executable, compatibility is unverified. Use one patch at a time.
+If a separate update is installed, it can override the program inside the ROM. Use the **Update** IPS for that program instead of exporting from the base game. A translation that changes only text or textures can use the same IPS. If it also changes the executable, compatibility is unverified. Use one patch at a time.
 
 | Game | Title ID | IPS |
 |---|---|---|
-| Attack on Titan: The Last Wings of Mankind | `00040000000DF800` | [Update](patches/The-Last-Wings-of-Mankind.ips) |
-| Attack on Titan: The Last Wings of Mankind CHAIN | `0004000000134500` | [Update](patches/The-Last-Wings-of-Mankind-CHAIN.ips) |
+| Attack on Titan: The Last Wings of Mankind | `00040000000DF800` | [Base game](patches/The-Last-Wings-of-Mankind-Base.ips) / [Update](patches/The-Last-Wings-of-Mankind-Update.ips) |
+| Attack on Titan: The Last Wings of Mankind CHAIN | `0004000000134500` | [Base game](patches/The-Last-Wings-of-Mankind-CHAIN-Base.ips) / [Update](patches/The-Last-Wings-of-Mankind-CHAIN-Update.ips) |
 | Attack on Titan 2: Future Coordinates | `00040000001AA200` | [Base game](patches/Attack-on-Titan-2-Future-Coordinates-Base.ips) / [Update](patches/Attack-on-Titan-2-Future-Coordinates-Update.ips) |
 
-Only *Future Coordinates* has a base-game patch. The other two patches require the tested Japanese updates. [How the layouts differ](docs/research.md#program-layouts)
+All three games have patches for the Japanese base game and one tested update. [How the layouts differ](docs/research.md#program-layouts)
 
 1. Close the emulator. Rename the matching patch to `code.ips`.
 2. Put it in `load/mods/<Title ID>/` under the emulator’s user folder. Don’t overwrite another patch or combine it with an ExeFS override.
@@ -52,8 +52,9 @@ Node.js 22.17+ or 24+. Run from the repository root.
 node tools/build.cjs
 node --test tests/test.cjs
 node tools/patch.cjs wings input.3ds fixed.3ds
+node tools/patch.cjs wings input.3ds code.ips
 ```
 
-Choose `wings`, `chain` or `coordinates`. The tool writes a new file and refuses to overwrite existing files.
+Choose `wings`, `chain` or `coordinates`. The output extension selects ROM or IPS. Existing files are never overwritten.
 
 [GPL-2.0-or-later](LICENSE). Citra patches retain upstream terms. No games, saves or keys are included.

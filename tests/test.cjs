@@ -5,28 +5,61 @@ const dict=require('../src/strings.json')
 const profiles=require('../src/manifest.json')
 test('profiles, languages and generated page',()=>{
  assert.equal(Object.keys(dict).length,11)
- for(const v of Object.values(dict))assert(v.length===10&&v.every(Boolean))
+ for(const v of Object.values(dict))assert(v.length===11&&v.every(Boolean))
  assert.equal(profiles.length,3)
  for(const p of profiles){
-  assert.equal(p.edits.length,5)
+  assert.equal(Object.keys(p.sites).length,2)
   assert(!p.blocks&&!p.input&&!p.output)
  }
  const page=require('node:fs').readFileSync('Patcher.html','utf8')
  new Function(page.split('<script>')[1].split('</script>')[0])
  assert(page.includes("connect-src 'none'"))
 })
-test('manual selection only edits specified ranges and preserves the original',async()=>{
- const original=new Blob([new Uint8Array([9,1,2,3,4,8,0,0,7])])
- const p={instruction:'01020304',edits:[[1,'feff1011'],[6,'bbbb']]}
- const {blob}=await patch(original,p)
- assert.deepEqual([...new Uint8Array(await blob.arrayBuffer())],[9,254,255,16,17,8,187,187,7])
- assert.deepEqual([...new Uint8Array(await original.arrayBuffer())],[9,1,2,3,4,8,0,0,7])
- await assert.rejects(patch(original),/version/)
- await assert.rejects(patch(blob,p),/version/)
- await assert.rejects(patch(original.slice(0,4),p),/version/)
- const html=require('fs').readFileSync('Patcher.html','utf8')
+test('manual selection writes only a new ROM and the intended IPS for all six layouts',async()=>{
+ const fs=require('node:fs'),crypto=require('node:crypto')
+ const sum=b=>crypto.createHash('sha256').update(b).digest()
+ const games=require('../src/editions.json')
+ for(const [i,p] of profiles.entries())for(const [j,entry] of games[i].patches.entries()){
+  const [end,hook]=Object.entries(p.sites)[j].map(Number)
+  const n=0x4000,e=0x7000,start=e+512,length=Math.ceil(end/4096)*4096
+  const image=Buffer.alloc(start+length+32)
+  image.write('NCSD',256)
+  image.writeUInt32LE(n/512,288)
+  image.write('NCCH',n+256)
+  image.write('NCCH',0x1100)
+  image[n+0x18f]=4
+  image.writeUInt32LE(0x40000,n+0x574)
+  image.writeUInt32LE(end,n+536)
+  image.writeUInt32LE((e-n)/512,n+416)
+  image.writeUInt32LE(1+length/512,n+420)
+  image.writeUInt32LE(1,n+424)
+  image.write('.code',e)
+  image.writeUInt32LE(length,e+12)
+  image.writeUInt32LE(p.instruction,start+hook)
+  image.fill(123,start+length)
+  const original=new Blob([image])
+  const {blob,ips}=await patch(original,p)
+  const actual=Buffer.from(await blob.arrayBuffer())
+  assert.equal(actual.length,image.length)
+  assert(actual.subarray(-32).equals(image.subarray(-32)))
+  assert(Buffer.from(await original.arrayBuffer()).equals(image))
+  assert(Buffer.from(await ips.arrayBuffer()).equals(fs.readFileSync('patches/'+entry.file)))
+  const target=i=>i+8+((actual.readUInt32LE(i)<<8)>>6)
+  assert.equal(target(start+hook),start+end)
+  assert.equal(target(start+end+p.romReturn),start+hook+4)
+  assert(actual.subarray(e+480,e+512).equals(sum(actual.subarray(start,start+length))))
+  for(const off of [n+448,4544])assert(actual.subarray(off,off+32).equals(sum(actual.subarray(e,e+512))))
+  await assert.rejects(patch(blob,p),/version/)
+  await assert.rejects(patch(original,profiles[(i+1)%3]),/version/)
+  image[start+end]=42
+  await assert.rejects(patch(new Blob([image]),p),/version/)
+  image[start+end]=0;image[n+0x20d]=1
+  await assert.rejects(patch(new Blob([image]),p),/version/)
+ }
+ const html=fs.readFileSync('Patcher.html','utf8')
  assert(html.includes('<select id="games"')&&html.includes('p.id===games.value'))
- assert(!/SHA-256|subtle.digest|fingerprint/.test(html))
+ assert(html.includes('download="code.ips"'))
+ assert(!html.includes('file.arrayBuffer()'))
 })
 
 test('public build labels use game names only',()=>{
@@ -53,12 +86,12 @@ test('language priority and fallback',()=>{
   new Function(s.split('<script>')[1].split('</script>')[0])
  }
 })
-test('three games and four IPS downloads in every locale',()=>{
+test('three games and six IPS downloads in every locale',()=>{
  const fs=require('node:fs'),names=require('../src/titles.json'),games=require('../src/editions.json')
  const read=f=>fs.readFileSync(f,'utf8')
  assert.deepEqual(Object.keys(names).sort(),Object.keys(dict).sort())
  assert.deepEqual(games.map(g=>g.key),['wings','chain','coordinates'])
- assert.deepEqual(games.map(g=>g.patches.map(p=>p.label)),[['update'],['update'],['base','update']])
+ assert.deepEqual(games.map(g=>g.patches.map(p=>p.label)),games.map(()=>['base','update']))
  assert(read('docs/index.html').includes('YanSGod/AoT-3DS-Rendering-Fix/releases/download/'))
  for(const [code,t] of Object.entries(names)){
   const md=read('docs/'+code+'.md')

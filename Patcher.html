@@ -4,47 +4,98 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>AoT 3DS · ROM Patcher</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0e1b1b;color:#edf6ef;font:16px/1.6 system-ui,sans-serif}main{max-width:740px;margin:auto;padding:5vh 5vw}header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}b,label,a{font-weight:700}header b{letter-spacing:2px;color:#ace4c0;font-size:13px}select{color:inherit;background:#1b302e;border:1px solid #607d73;padding:9px;border-radius:6px}h1{font-size:clamp(28px,5vw,42px);line-height:1.18;letter-spacing:-.03em;margin:36px 0 14px}p{color:#b8cfca}section{padding:22px;background:#172d2a;border:1px solid #34534b;border-radius:14px;margin:24px 0}aside{color:#ffdda0}select#games{display:block;width:100%;margin:16px 0}input:disabled+label{opacity:.4}ul{list-style:none;padding:0;margin:14px 0 22px}li{padding:8px 0;display:flex;justify-content:space-between;border-bottom:1px solid #33524d;gap:4px;flex-wrap:wrap}code{font:13px/1.6 monospace;color:#a8cfc9;overflow-wrap:anywhere}label,a{cursor:pointer;display:inline-block;background:#b5efbf;color:#10251e;text-decoration:none;border-radius:7px;padding:11px 20px}input{width:1px;height:1px;position:absolute;opacity:0}input:focus+label{outline:3px solid white}input:disabled+label{opacity:.5;cursor:wait}progress{width:100%;accent-color:#95e5b4}output{overflow-wrap:anywhere;display:block;overflow-wrap:anywhere;margin:12px 0}a{margin-top:16px}small{color:#9fbab3}[hidden]{display:none}
+*{box-sizing:border-box}body{margin:0;background:#0e1b1b;color:#edf6ef;font:16px/1.6 system-ui,sans-serif}main{max-width:740px;margin:auto;padding:5vh 5vw}header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}b,label,a{font-weight:700}header b{letter-spacing:2px;color:#ace4c0;font-size:13px}select{color:inherit;background:#1b302e;border:1px solid #607d73;padding:9px;border-radius:6px}h1{font-size:clamp(28px,5vw,42px);line-height:1.18;letter-spacing:-.03em;margin:36px 0 14px}p{color:#b8cfca}section{padding:22px;background:#172d2a;border:1px solid #34534b;border-radius:14px;margin:24px 0}aside{color:#ffdda0}select#games{display:block;width:100%;margin:16px 0}input:disabled+label{opacity:.4}ul{list-style:none;padding:0;margin:14px 0 22px}li{padding:8px 0;display:flex;justify-content:space-between;border-bottom:1px solid #33524d;gap:4px;flex-wrap:wrap}code{font:13px/1.6 monospace;color:#a8cfc9;overflow-wrap:anywhere}label,a{cursor:pointer;display:inline-block;background:#b5efbf;color:#10251e;text-decoration:none;border-radius:7px;padding:11px 20px}input{width:1px;height:1px;position:absolute;opacity:0}input:focus+label{outline:3px solid white}input:disabled+label{opacity:.5;cursor:wait}progress{width:100%;accent-color:#95e5b4}output{overflow-wrap:anywhere;display:block;overflow-wrap:anywhere;margin:12px 0}a{margin-top:16px}#ips{background:transparent;color:#b5efbf;border:1px solid #b5efbf}small{color:#9fbab3}[hidden]{display:none}
 </style>
 <main><header><b>Attack on Titan · 3DS</b><select id="lang" aria-label="Language"></select></header>
 <h1 data-t="1"></h1><p data-t="2"></p>
 <section><aside data-t="3"></aside><select id="games" aria-label="Game"></select>
 <input id="file" disabled type="file" accept=".3ds,.cci"><label for="file" data-t="4"></label>
 <output id="status" aria-live="polite"></output>
-<br><a id="save" hidden data-t="6"></a></section>
+<br><a id="save" hidden data-t="6"></a> <a id="ips" download="code.ips" hidden data-t="10"></a></section>
 <p data-t="9"></p><small>.3ds / .cci</small></main>
 <script>
 const names={"en":{"wings":"Attack on Titan: The Last Wings of Mankind","chain":"Attack on Titan: The Last Wings of Mankind CHAIN","coordinates":"Attack on Titan 2: Future Coordinates","base":"Base game","update":"Update"},"zh-Hans":{"wings":"进击的巨人 ～人类最后之翼～","chain":"进击的巨人 ～人类最后之翼～ CHAIN","coordinates":"进击的巨人 2 ～未来的坐标～","base":"未更新本体","update":"更新版"},"zh-Hant":{"wings":"進擊的巨人 ～人類最後之翼～","chain":"進擊的巨人 ～人類最後之翼～ CHAIN","coordinates":"進擊的巨人 2 ～未來的座標～","base":"未更新本體","update":"更新版"},"ja":{"wings":"進撃の巨人 ～人類最後の翼～","chain":"進撃の巨人 ～人類最後の翼～ CHAIN","coordinates":"進撃の巨人２～未来の座標～","base":"更新前","update":"更新後"},"ko":{"wings":"진격의 거인 ~인류 최후의 날개~","chain":"진격의 거인 ~인류 최후의 날개~ CHAIN","coordinates":"진격의 거인 2 ~미래의 좌표~","base":"업데이트 전","update":"업데이트 후"},"es":{"wings":"Shingeki no Kyojin: Jinrui Saigo no Tsubasa","chain":"Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN","coordinates":"Attack on Titan 2: Future Coordinates","base":"Juego base","update":"Actualización"},"pt-BR":{"wings":"Attack on Titan: Last Wings of Humanity","chain":"Attack on Titan: Last Wings of Humanity CHAIN","coordinates":"Attack on Titan 2: Future Coordinates","base":"Jogo base","update":"Atualização"},"fr":{"wings":"Attack on Titan : The Last Wings of Mankind","chain":"Attack on Titan : The Last Wings of Mankind CHAIN","coordinates":"Attack on Titan 2 : Future Coordinates","base":"Jeu de base","update":"Mise à jour"},"de":{"wings":"Attack on Titan: The Last Wings of Mankind","chain":"Attack on Titan: The Last Wings of Mankind CHAIN","coordinates":"Attack on Titan 2: Future Coordinates","base":"Grundspiel","update":"Update"},"it":{"wings":"Shingeki no Kyojin: Jinrui Saigo no Tsubasa","chain":"Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN","coordinates":"Shingeki no Kyojin 2: Future Coordinates","base":"Gioco base","update":"Aggiornamento"},"id":{"wings":"Shingeki no Kyojin: Jinrui Saigo no Tsubasa","chain":"Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN","coordinates":"Attack on Titan 2: Future Coordinates","base":"Gim dasar","update":"Pembaruan"}};
-const profiles=[{"id":"wings","title":"Attack on Titan: The Last Wings of Mankind","tid":"00040000000DF800","edits":[[4544,"ad8ab1c8b74be1950a55a9a2efb28959478db4653ee5d8d9c9f273ca1d3bab69"],[16832,"ad8ab1c8b74be1950a55a9a2efb28959478db4653ee5d8d9c9f273ca1d3bab69"],[28128,"324fbf27bbabedd998f9bf906f18f604ac522386fd37cb5c85407b86ca218f5b"],[344108,"c6d10cea"],[3704652,"003094e50137c3e354c09fe50c0053e1043094054cc09f050c00530106300202040053030c00001a0f502de90000a0e30218a0e30020a0e32a0000ef000050e3000052030100001a010051e3020051130f50bde80000001a022082e3042080e41f2ef3ea00ee021800010002"]],"slug":"The-Last-Wings-of-Mankind","instruction":"042080e4"},{"id":"chain","title":"Attack on Titan: The Last Wings of Mankind CHAIN","tid":"0004000000134500","edits":[[4544,"4a3e43367c5c020d4f0eb0567e25c7228ff84001229a00b17abd29dc8a0a9cb8"],[16832,"4a3e43367c5c020d4f0eb0567e25c7228ff84001229a00b17abd29dc8a0a9cb8"],[28128,"6594811566727d2de27a694873e5eaed916bcc58d969efe4add08b18321036d5"],[341136,"0fc40cea"],[3687636,"003094e50137c3e354c09fe50c0053e1043094054cc09f050c00530106300202040053030c00001a0f502de90000a0e30218a0e30020a0e32a0000ef000050e3000052030100001a010051e3020051130f50bde80000001a022082e3042080e4d63bf3ea00ee021800010002"]],"slug":"The-Last-Wings-of-Mankind-CHAIN","instruction":"042080e4"},{"id":"coordinates","title":"Attack on Titan 2: Future Coordinates","tid":"00040000001AA200","edits":[[4544,"7f93086cb3f1e0cc8cc7495dfd752299302a8d7c35c7369a275d9561ba74bcc5"],[16832,"7f93086cb3f1e0cc8cc7495dfd752299302a8d7c35c7369a275d9561ba74bcc5"],[28640,"20dd155525f8c38b5eef6bc724c4c048b4da29cd7f614631a36cf69acc262fd1"],[171656,"bf1d12ea"],[4920716,"403014e51f0453e370509f15050053111800001a0f502de90000a0e30218a0e30020a0e32a0000ef000050e3000052030100001a010051e3020051130f50bde80c00001a34509fe5050053e11c501405000055030010a00324209f050500000a1f0453e31c3014051c509f050500530110109f0508209f05c600a0e81fe2edea00ee021f1c010f00000006030000301f"]],"slug":"Attack-on-Titan-2-Future-Coordinates","instruction":"c600a0e8"}];
-const strings={"en":["English","Offline ROM patcher","Select the game, then open the ROM and save a new copy. The ROM tool needs the tested integrated update layout. A separately installed update can override it.","For emulators only. Do not install on a 3DS.","Choose ROM","Choose a game","Save patched copy","Cannot apply this patch. Check your selection and use an unpatched file.","Cannot apply this patch. Check your selection and use an unpatched file.","Keep the original. Run the patched copy without IPS. Tested on Windows with Citra and Vulkan."],"zh-Hans":["简体中文","离线 ROM 补丁工具","先选游戏，再打开 ROM，另存修正版。离线工具只测过已整合更新的 ROM。模拟器另装的更新可能覆盖内置修复。","仅供模拟器使用，请勿安装到 3DS 实机。","选择 ROM","选择游戏","保存修正版","无法应用补丁。请确认游戏选对了，且文件没打过补丁。","无法应用补丁。请确认游戏选对了，且文件没打过补丁。","保留原文件。启动修正版前请停用 IPS。已在 Windows 版 Citra 上用 Vulkan 测试。"],"zh-Hant":["繁體中文","離線 ROM 修補工具","選擇遊戲，開啟 ROM，再另存修正版。離線工具僅適用於已測試的整合更新檔案配置。另裝的更新可能會覆蓋內建修正。","僅供模擬器使用，請勿安裝至 3DS 主機。","選擇 ROM","選擇遊戲","儲存修正版","無法套用。請確認遊戲選擇正確，且檔案尚未修補。","無法套用。請確認遊戲選擇正確，且檔案尚未修補。","直接執行新檔，請勿再套用 IPS。要還原請開啟原檔。已測試 Windows Citra Vulkan，Android 尚未驗證。"],"ja":["日本語","オフライン ROM パッチャー","ゲームを選び、ROM を開いて別名で保存します。ROM ツールは検証済みの更新統合済み構成専用です。別途導入した更新が優先される場合があります。","エミュレーター専用です。3DS 実機では使用しないでください。","ROM を選択","ゲームを選択","修正版を保存","適用できません。選択したゲームと未適用のファイルを確認してください。","適用できません。選択したゲームと未適用のファイルを確認してください。","IPS を併用せずに修正版を起動します。元に戻すには元のファイルを起動します。Windows 版 Citra の Vulkan で確認済み。Android は未検証です。"],"ko":["한국어","오프라인 ROM 패치 도구","게임을 선택하고 ROM을 연 뒤 새 파일로 저장하세요. ROM 도구는 테스트한 업데이트 통합 구조 전용입니다. 별도 업데이트가 우선될 수 있습니다.","에뮬레이터 전용이며 3DS 실기에서는 사용하지 마세요.","ROM 선택","게임 선택","패치된 사본 저장","적용할 수 없습니다. 선택한 게임과 패치 전 파일을 확인하세요.","적용할 수 없습니다. 선택한 게임과 패치 전 파일을 확인하세요.","IPS 없이 새 사본을 실행하세요. 복원하려면 원본을 여세요. Windows Citra Vulkan에서 테스트했으며 Android는 미검증입니다."],"es":["Español","Parcheador de ROM sin conexión","Elige el juego, abre la ROM y guarda una copia. La herramienta requiere la estructura probada con actualización integrada. Una actualización aparte puede anular el cambio.","Solo para emuladores. No lo instales en una consola 3DS.","Elegir ROM","Elige un juego","Guardar copia parcheada","No se puede aplicar. Revisa el juego elegido y usa un archivo sin parchear.","No se puede aplicar. Revisa el juego elegido y usa un archivo sin parchear.","Abre la copia sin IPS. Para deshacer los cambios, vuelve al original. Probado en Citra para Windows con Vulkan. Android sin verificar."],"pt-BR":["Português (Brasil)","Aplicador de patches offline","Escolha o jogo, abra a ROM e salve uma cópia. A ferramenta exige a estrutura testada com atualização integrada. Uma atualização separada pode substituir a correção.","Uso exclusivo em emuladores. Não instale no console 3DS.","Escolher ROM","Escolha o jogo","Salvar cópia corrigida","Confira o jogo selecionado e use um arquivo sem patch.","Confira o jogo selecionado e use um arquivo sem patch.","Abra a cópia sem IPS. Para desfazer, abra o original. Testado no Citra para Windows com Vulkan. Android ainda não testado."],"fr":["Français","Correctif de ROM hors ligne","Choisissez le jeu, ouvrez la ROM et enregistrez une copie. L’outil exige la structure testée avec mise à jour intégrée. Une mise à jour séparée peut remplacer le correctif.","Réservé aux émulateurs. Ne pas installer sur une console 3DS.","Choisir la ROM","Choisir un jeu","Enregistrer la copie corrigée","Vérifiez le jeu choisi et utilisez un fichier sans correctif.","Vérifiez le jeu choisi et utilisez un fichier sans correctif.","Lancez la copie sans IPS. Pour annuler, ouvrez l’original. Testé avec Vulkan sur Citra pour Windows. Android non testé."],"de":["Deutsch","ROM offline patchen","Spiel wählen, ROM öffnen und Kopie speichern. Das ROM-Tool erfordert das getestete Layout mit integriertem Update. Ein separates Update kann die Korrektur verdrängen.","Nur für Emulatoren. Nicht auf einem 3DS installieren.","ROM wählen","Spiel wählen","Gepatchte Kopie speichern","Spielauswahl prüfen und eine ungepatchte Datei verwenden.","Spielauswahl prüfen und eine ungepatchte Datei verwenden.","Starte die Kopie ohne IPS. Öffne zum Zurücksetzen das Original. Unter Windows mit Citra und Vulkan getestet. Android ungeprüft."],"it":["Italiano","Patcher ROM offline","Scegli il gioco, apri la ROM e salva una copia. Lo strumento richiede la struttura provata con aggiornamento integrato. Un aggiornamento separato può sostituire la correzione.","Solo per emulatori. Non installare sulla console 3DS.","Scegli ROM","Scegli il gioco","Salva copia corretta","Controlla il gioco scelto e usa un file senza patch.","Controlla il gioco scelto e usa un file senza patch.","Avvia la copia senza IPS. Per annullare, apri l’originale. Testato su Citra per Windows con Vulkan. Android non verificato."],"id":["Bahasa Indonesia","Pemasang patch ROM luring","Pilih gim, buka ROM, lalu simpan salinan. Alat ROM memerlukan tata letak pembaruan terintegrasi yang diuji. Pembaruan terpisah bisa menimpa perbaikan.","Khusus emulator. Jangan pasang di konsol 3DS.","Pilih ROM","Pilih gim","Simpan salinan hasil patch","Periksa pilihan gim dan gunakan berkas yang belum ditambal.","Periksa pilihan gim dan gunakan berkas yang belum ditambal.","Jalankan salinan tanpa IPS. Untuk membatalkan, buka berkas asli. Diuji di Citra Windows dengan Vulkan. Android belum diuji."]};
+const profiles=[{"id":"wings","title":"Attack on Titan: The Last Wings of Mankind","tid":"00040000000DF800","slug":"The-Last-Wings-of-Mankind","instruction":3833602052,"sites":{"2274844":283704,"3676492":315948},"rom":"003094e50137c3e354c09fe50c0053e1043094054cc09f050c00530106300202040053030c00001a0f502de90000a0e30218a0e30020a0e32a0000ef000050e3000052030100001a010051e3020051130f50bde80000001a022082e3042080e4eeeeeeee00ee021800010002","ips":"003094e50137c3e320c09fe50c0053e10430940518c09f050c005301063002020400530302208203042080e4eeeeeeee00ee021800010002","ipsReturn":44,"romReturn":96},{"id":"chain","title":"Attack on Titan: The Last Wings of Mankind CHAIN","tid":"0004000000134500","slug":"The-Last-Wings-of-Mankind-CHAIN","instruction":3833602052,"sites":{"3656748":312856,"3659476":312976},"rom":"003094e50137c3e354c09fe50c0053e1043094054cc09f050c00530106300202040053030c00001a0f502de90000a0e30218a0e30020a0e32a0000ef000050e3000052030100001a010051e3020051130f50bde80000001a022082e3042080e4eeeeeeee00ee021800010002","ips":"003094e50137c3e320c09fe50c0053e10430940518c09f050c005301063002020400530302208203042080e4eeeeeeee00ee021800010002","ipsReturn":44,"romReturn":96},{"id":"coordinates","title":"Attack on Titan 2: Future Coordinates","tid":"00040000001AA200","slug":"Attack-on-Titan-2-Future-Coordinates","instruction":3902800070,"sites":{"4891236":142392,"4892044":142984},"rom":"403014e51f0453e370509f15050053111800001a0f502de90000a0e30218a0e30020a0e32a0000ef000050e3000052030100001a010051e3020051130f50bde80c00001a34509fe5050053e11c501405000055030010a00324209f050500000a1f0453e31c3014051c509f050500530110109f0508209f05c600a0e8eeeeeeee00ee021f1c010f00000006030000301f","ips":"403014e534509fe5050053e11c501405000055030010a00324209f050500000a1f0453e31c3014051c509f050500530110109f0508209f05c600a0e8eeeeeeee00ee021f1c010f00000006030000301f","ipsReturn":60,"romReturn":124}];
+const strings={"en":["English","Offline ROM patcher","Choose a game and open a decrypted .3ds or .cci file. Save either a patched copy or code.ips.","For emulators only. Do not install on a 3DS.","Choose ROM","Choose a game","Save patched copy","Cannot apply this patch. Check your selection and use an unpatched file.","Unable to create the copy. Try a current desktop browser.","Use one method. Install code.ips with the unpatched game, or launch the new copy without IPS.","Save IPS"],"zh-Hans":["简体中文","离线 ROM 补丁工具","选好游戏，打开已解密的 .3ds 或 .cci 文件，另存修正版或导出 code.ips。","仅供模拟器使用，请勿安装到 3DS 实机。","选择 ROM","选择游戏","保存修正版","无法应用补丁。请确认游戏选对了，且文件没打过补丁。","无法生成副本，请用新版电脑浏览器打开。","两种方式选一种。用原文件加载 code.ips，或停用 IPS 后启动修正版。","导出 IPS"],"zh-Hant":["繁體中文","離線 ROM 修補工具","選擇遊戲，開啟已解密的 .3ds 或 .cci 檔，另存修正版或匯出 code.ips。","僅供模擬器使用，請勿安裝至 3DS 主機。","選擇 ROM","選擇遊戲","儲存修正版","無法套用。請確認遊戲選擇正確，且檔案尚未修補。","無法產生副本，請改用新版電腦瀏覽器。","兩種方式擇一。用原檔載入 code.ips，或停用 IPS 後啟動修正版。","匯出 IPS"],"ja":["日本語","オフライン ROM パッチャー","ゲームを選び、復号済みの .3ds または .cci を開いて修正版か code.ips を保存します。","エミュレーター専用です。3DS 実機では使用しないでください。","ROM を選択","ゲームを選択","修正版を保存","適用できません。選択したゲームと未適用のファイルを確認してください。","作成できません。最新版の PC ブラウザーでお試しください。","元の ROM に IPS を適用するか、IPS を外して修正版を起動してください。","IPS を保存"],"ko":["한국어","오프라인 ROM 패치 도구","게임을 선택하고 복호화된 .3ds 또는 .cci를 연 뒤 수정본이나 code.ips를 저장하세요.","에뮬레이터 전용이며 3DS 실기에서는 사용하지 마세요.","ROM 선택","게임 선택","패치된 사본 저장","적용할 수 없습니다. 선택한 게임과 패치 전 파일을 확인하세요.","최신 PC 브라우저로 다시 시도하세요.","원본에 IPS를 사용하거나 IPS 없이 수정본을 실행하세요.","IPS 저장"],"es":["Español","Parcheador de ROM sin conexión","Elige el juego y abre un .3ds o .cci descifrado. Guarda una copia corregida o code.ips.","Solo para emuladores. No lo instales en una consola 3DS.","Elegir ROM","Elige un juego","Guardar copia parcheada","No se puede aplicar. Revisa el juego elegido y usa un archivo sin parchear.","Prueba con un navegador de escritorio actualizado.","Usa IPS con el original o ejecuta la copia sin IPS.","Guardar IPS"],"pt-BR":["Português (Brasil)","Aplicador de patches offline","Escolha o jogo e abra um .3ds ou .cci descriptografado. Salve a cópia corrigida ou code.ips.","Uso exclusivo em emuladores. Não instale no console 3DS.","Escolher ROM","Escolha o jogo","Salvar cópia corrigida","Confira o jogo selecionado e use um arquivo sem patch.","Tente usar um navegador atualizado no PC.","Use IPS com o original ou execute a cópia sem IPS.","Salvar IPS"],"fr":["Français","Correctif de ROM hors ligne","Choisissez le jeu, ouvrez un fichier .3ds ou .cci déchiffré et enregistrez la copie corrigée ou code.ips.","Réservé aux émulateurs. Ne pas installer sur une console 3DS.","Choisir la ROM","Choisir un jeu","Enregistrer la copie corrigée","Vérifiez le jeu choisi et utilisez un fichier sans correctif.","Essayez un navigateur récent sur ordinateur.","Utilisez l’IPS avec l’original ou lancez la copie sans IPS.","Enregistrer l’IPS"],"de":["Deutsch","ROM offline patchen","Spiel wählen und entschlüsselte .3ds oder .cci öffnen. Korrigierte Kopie oder code.ips speichern.","Nur für Emulatoren. Nicht auf einem 3DS installieren.","ROM wählen","Spiel wählen","Gepatchte Kopie speichern","Spielauswahl prüfen und eine ungepatchte Datei verwenden.","Bitte einen aktuellen Desktopbrowser verwenden.","Original mit IPS oder Kopie ohne IPS starten.","IPS speichern"],"it":["Italiano","Patcher ROM offline","Scegli il gioco e apri un file .3ds o .cci decriptato. Salva la copia corretta o code.ips.","Solo per emulatori. Non installare sulla console 3DS.","Scegli ROM","Scegli il gioco","Salva copia corretta","Controlla il gioco scelto e usa un file senza patch.","Riprova con un browser aggiornato su PC.","Usa IPS con l’originale o avvia la copia senza IPS.","Salva IPS"],"id":["Bahasa Indonesia","Pemasang patch ROM luring","Pilih gim dan buka .3ds atau .cci yang telah didekripsi. Simpan salinan hasil tambalan atau code.ips.","Khusus emulator. Jangan pasang di konsol 3DS.","Pilih ROM","Pilih gim","Simpan salinan hasil patch","Periksa pilihan gim dan gunakan berkas yang belum ditambal.","Coba peramban desktop terbaru.","Pakai IPS dengan berkas asli atau jalankan salinan tanpa IPS.","Simpan IPS"]};
 'use strict'
-// The caller selects the game. Only read the instruction and the padding we replace.
-async function patch(file, profile) {
-  if (!profile) throw Error('version')
-  const edits=profile.edits
-  const [hook,space]=edits.slice(-2)
-  const end=space[0]+space[1].length/2
-  if (end>file.size) throw Error('version')
-  const old=new Uint8Array(await file.slice(hook[0],hook[0]+4).arrayBuffer())
-  const padding=new Uint8Array(await file.slice(space[0],end).arrayBuffer())
-  if (Array.from(old,x=>x.toString(16).padStart(2,'0')).join('')!==profile.instruction ||
-      padding.some(x=>x!==0)) throw Error('version')
-  const parts=[]
-  let offset=0
-  for (const [start,hex] of edits) {
-    if (!Number.isSafeInteger(start)||start<offset||!/^(?:[a-f0-9]{2})+$/.test(hex)) throw Error('patch')
-    const bytes=Uint8Array.from(hex.match(/../g),x=>parseInt(x,16))
-    parts.push(file.slice(offset,start),bytes)
-    offset=start+bytes.length
-  }
-  parts.push(file.slice(offset))
-  return {profile,blob:new Blob(parts,{type:'application/octet-stream'})}
+const bytesOf = hex => Uint8Array.from(hex.match(/../g), h=>parseInt(h,16))
+const u32 = (b,i) => new DataView(b.buffer,b.byteOffset,b.length).getUint32(i,true)
+const fail = () => { throw Error('version') }
+const ascii = (b,i,n) => String.fromCharCode(...b.subarray(i,i+n))
+const digest = async b => new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',b))
+
+function jump(from,to){
+ const n=(to-from-8)/4
+ if(!Number.isInteger(n)||n< -8388608||n>=8388608)fail()
+ const b=new Uint8Array(4)
+ new DataView(b.buffer).setUint32(0,0xea000000|(n&0xffffff),true)
+ return b
 }
-if (typeof module!=='undefined') module.exports={patch}
+function editsFor(profile,end,code,external){
+ const hook=profile.sites[end]
+ if(!Number.isInteger(hook)||hook<0||hook+4>end||u32(code,hook)!==profile.instruction)fail()
+ const data=bytesOf(external?profile.ips:profile.rom)
+ const ret=external?profile.ipsReturn:profile.romReturn
+ if((end&4095)+data.length>4096||end+data.length>code.length||
+    code.subarray(end,end+data.length).some(x=>x!==0))fail()
+ data.set(jump(end+ret,hook+4),ret)
+ return [[hook,jump(hook,end)],[end,data]]
+}
+function makeIPS(edits){
+ const parts=['PATCH']
+ for(const [pos,data] of edits){
+  if(pos>=0x1000000||pos===0x454f46||data.length>65535)fail()
+  parts.push(Uint8Array.of(pos>>>16,pos>>>8,pos,data.length>>>8,data.length),data)
+ }
+ return new Blob([...parts,'EOF'],{type:'application/octet-stream'})
+}
+async function patch(file,profile){
+ if(!profile)fail()
+ const read=async(start,len)=>{
+  if(start<0||len<=0||start+len>file.size)fail()
+  return new Uint8Array(await file.slice(start,start+len).arrayBuffer())
+ }
+ const card=await read(0,0x1200)
+ if(ascii(card,256,4)!=='NCSD')fail()
+ const part=u32(card,0x120)*512
+ if(part<card.length)fail()
+ const hdr=await read(part,0x600)
+ if(ascii(hdr,256,4)!=='NCCH'||!(hdr[0x18f]&4)||(hdr[0x20d]&1)||
+    hdr[0x18e]!==0||u32(hdr,0x1a8)!==1||!(u32(hdr,0x574)&0x40000))fail()
+ const end=u32(hdr,0x218)
+ if(!profile.sites[end])fail()
+ const ex=part+u32(hdr,0x1a0)*512,exSize=u32(hdr,0x1a4)*512
+ if(ex<part+0xa00||ex+exSize>file.size)fail()
+ const table=await read(ex,512)
+ let slot=-1
+ for(let i=0;i<10;i++)if(ascii(table,i*16,8)==='.code\0\0\0'){
+  if(slot!==-1)fail()
+  slot=i
+ }
+ if(slot<0)fail()
+ const start=ex+512+u32(table,slot*16+8),len=u32(table,slot*16+12)
+ if(len<end||len>32*1024*1024||start+len>ex+exSize)fail()
+ const code=await read(start,len)
+ const ips=makeIPS(editsFor(profile,end,code,true))
+ for(const [at,data] of editsFor(profile,end,code,false))code.set(data,at)
+ // Rebuild ExeFS metadata for the new copy. No whole-file hash or game detection.
+ table.set(await digest(code),480-slot*32)
+ const sum=await digest(table)
+ const pieces=[]
+ if(ascii(card,0x1100,4)==='NCCH'){
+  pieces.push(file.slice(0,0x11c0),sum,file.slice(0x11e0,part+448))
+ }else pieces.push(file.slice(0,part+448))
+ pieces.push(sum,file.slice(part+480,ex),table,file.slice(ex+512,start),code,file.slice(start+len))
+ const blob=new Blob(pieces,{type:'application/octet-stream'})
+ if(blob.size!==file.size)fail()
+ return {profile,blob,ips}
+}
+if(typeof module!=='undefined')module.exports={patch,editsFor,makeIPS}
 
 const el=id=>document.getElementById(id);
 const lang=el('lang'),file=el('file'),save=el('save'),games=el('games'),statusBox=el('status');
-let current=0, url, ready;
+const external=el('ips')
+let current=0, url, ipsUrl, ready;
 const t=i=>strings[lang.value][i];
 for(const [key,v] of Object.entries(strings))lang.add(new Option(v[0],key));
 function chooseLanguage(preferences, available) {
@@ -83,6 +134,8 @@ lang.onchange=()=>{
 lang.onchange();
 function resetOutput(){
  if(url)URL.revokeObjectURL(url)
+ if(ipsUrl)URL.revokeObjectURL(ipsUrl)
+ ipsUrl=null;external.hidden=true;external.removeAttribute('href')
  url=null;ready=null;current=0;statusBox.textContent=''
  save.hidden=true;save.removeAttribute('href')
 }
@@ -93,10 +146,12 @@ file.onchange=async()=>{
  games.disabled=lang.disabled=file.disabled=true
  try{
   const selected=profiles.find(p=>p.id===games.value)
-  const {profile,blob}=await patch(input,selected)
+  const {profile,blob,ips}=await patch(input,selected)
+  ipsUrl=URL.createObjectURL(ips)
+  external.href=ipsUrl
   url=URL.createObjectURL(blob)
   save.href=url;save.download=profile.slug+'-fixed.'+(/\.cci$/i.test(input.name)?'cci':'3ds')
-  ready=profile;statusBox.textContent="✓ "+names[lang.value][profile.id];save.hidden=false
+  ready=profile;statusBox.textContent="✓ "+names[lang.value][profile.id];save.hidden=false;external.hidden=false
  }catch(e){current=e.message==='version'?7:8;statusBox.textContent=t(current)}
  finally{games.disabled=lang.disabled=file.disabled=false;file.value=''}
 }

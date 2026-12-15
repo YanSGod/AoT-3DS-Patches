@@ -14,7 +14,7 @@
         "Android? No CIA installation is needed. If the browser runs out of memory, make the copy on a computer. IPS requires emulator support."
       ],
       [
-        "Choose by the program the emulator loads. Text and texture translations can share an IPS if the executable is unchanged. Only Future Coordinates has a base-game IPS. The ROM tool needs the tested integrated update layout. A separately installed update can override it.",
+        "All three games support the tested Japanese base and update programs. Text and texture translations can share the patch if the executable is unchanged. A separate update can override the ROM’s program.",
         "Opening scenes tested on Windows with Citra Nightly 2104 diagnostic builds and Vulkan. Android, MMJ, Azahar and OpenGL remain unverified. Do not install on a real 3DS."
       ],
       [
@@ -46,7 +46,7 @@
         "安卓需要装 CIA 吗？不用。模拟器支持 IPS 就能按上面的路径安装。浏览器内存不足时，可在电脑上打好补丁再传到手机。"
       ],
       [
-        "按模拟器实际加载的程序选择。只改文字和贴图、程序不变的翻译版可共用同一份 IPS。目前只有《未来的坐标》提供未更新本体的 IPS。离线工具只测过已整合更新的 ROM。模拟器另装的更新可能覆盖内置修复。",
+        "三作均已测试日版未更新本体和一套更新程序。只改文本和贴图、程序不变的翻译版可以共用补丁。模拟器另装的更新可能覆盖 ROM 里的程序，使用 IPS 时请以实际加载的程序为准。",
         "已在 Windows 上用 Citra Nightly 2104 诊断版和 Vulkan 测试开场。Android、MMJ、Azahar 和 OpenGL 尚未验证。"
       ],
       [
@@ -78,7 +78,7 @@
         "手機需要安裝 CIA 嗎？不用。瀏覽器記憶體不足時，可在電腦產生修正版再傳到手機。使用 IPS 前請確認模擬器支援載入。"
       ],
       [
-        "依模擬器實際載入的程式選擇。只改文字與貼圖且程式不變的翻譯版可共用 IPS。目前只有《未來的座標》提供未更新本體的 IPS。離線工具僅適用於已測試的整合更新檔案配置。另裝的更新可能會覆蓋內建修正。",
+        "三款遊戲均已測試日版初版和一組更新程式。只改文字與貼圖而程式不變的翻譯版可共用補丁。另裝的更新可能優先於 ROM 內的程式，請依實際載入的程式使用 IPS。",
         "已在 Windows 的 Citra Nightly 2104 診斷版使用 Vulkan 測試開場。Android、MMJ、Azahar 和 OpenGL 尚未驗證。請勿安裝到 3DS 主機。"
       ],
       [
@@ -110,7 +110,7 @@
         "Android で CIA のインストールは不要です。メモリ不足なら PC で修正版を作成します。IPS には対応エミュレーターが必要です。"
       ],
       [
-        "読み込まれるプログラムに合わせて選んでください。翻訳が文章や画像だけなら同じ IPS が使えます。更新前の IPS は『未来の座標』のみです。ROM ツールは検証済みの更新統合済み構成専用です。別途導入した更新が優先される場合があります。",
+        "3 作品とも日本版の初期版と更新版各 1 種で確認。プログラムが同じなら文章や画像の翻訳版でも共用できます。別途導入した更新が優先される場合はそのプログラム用の IPS を使います。",
         "Windows の Citra Nightly 2104 診断版と Vulkan で冒頭を確認。Android、MMJ、Azahar、OpenGL は未確認です。3DS 実機では使用しないでください。"
       ],
       [
@@ -142,7 +142,7 @@
         "Android에서 CIA 설치는 필요 없습니다. 메모리가 부족하면 PC에서 사본을 만드세요. IPS 지원 여부도 확인하세요."
       ],
       [
-        "실행 파일이 같으면 텍스트와 이미지만 번역한 버전은 같은 IPS를 쓸 수 있습니다. 업데이트 전 IPS는 후속작만 제공합니다. ROM 도구는 테스트한 업데이트 통합 구조 전용입니다. 별도 업데이트가 우선될 수 있습니다.",
+        "세 작품 모두 일본판 기본 프로그램과 업데이트 한 종류를 테스트했습니다. 실행 파일이 같은 번역판은 패치를 공유합니다. 별도 업데이트가 우선되면 해당 IPS를 사용하세요.",
         "Windows Citra Nightly 2104 진단 빌드와 Vulkan으로 도입부만 확인했습니다. Android, MMJ, Azahar, OpenGL은 미검증입니다. 3DS 실기에는 설치하지 마세요."
       ],
       [
@@ -174,7 +174,7 @@
         "Android no requiere instalar un CIA. Si falta memoria, crea la copia en un PC. Comprueba que el emulador admita IPS."
       ],
       [
-        "Elige según el ejecutable cargado. Si solo cambian textos o imágenes, sirve el mismo IPS. Solo Future Coordinates tiene IPS para el juego base. La herramienta requiere la estructura probada con actualización integrada. Una actualización aparte puede anular el cambio.",
+        "Probamos el juego base japonés y una actualización de cada título. Las traducciones con el mismo ejecutable comparten IPS. Una actualización aparte puede tener prioridad. Usa el IPS del programa activo.",
         "Inicio probado en Windows con Citra Nightly 2104 de diagnóstico y Vulkan. Android, MMJ, Azahar y OpenGL sin verificar. No instalar en una 3DS real."
       ],
       [
@@ -206,7 +206,7 @@
         "O Android dispensa a instalação de CIA. Se faltar memória, crie a cópia no PC. Verifique se o emulador aceita IPS."
       ],
       [
-        "Escolha pelo executável carregado. Traduções só de texto e imagens podem usar o mesmo IPS. Apenas Future Coordinates tem IPS para o jogo base. A ferramenta exige a estrutura testada com atualização integrada. Uma atualização separada pode substituir a correção.",
+        "Testamos o jogo base japonês e uma atualização de cada título. Traduções com o mesmo executável podem usar o mesmo IPS. Uma atualização separada pode ter prioridade. Use o IPS do programa ativo.",
         "Início testado no Windows com Citra Nightly 2104 de diagnóstico e Vulkan. Android, MMJ, Azahar e OpenGL ainda sem validação. Não instale no 3DS físico."
       ],
       [
@@ -238,7 +238,7 @@
         "Android ne nécessite aucune installation CIA. En cas de mémoire insuffisante, créez la copie sur PC. Vérifiez la prise en charge IPS."
       ],
       [
-        "Choisissez selon le programme chargé. Les traductions limitées aux textes et images peuvent utiliser le même IPS. Seul Future Coordinates propose un IPS sans mise à jour. L’outil exige la structure testée avec mise à jour intégrée. Une mise à jour séparée peut remplacer le correctif.",
+        "Essais sur le jeu de base japonais et une mise à jour par titre. Les traductions gardant le même programme partagent l’IPS. Une mise à jour séparée peut avoir priorité. Choisissez l’IPS du programme chargé.",
         "Début testé sous Windows avec Citra Nightly 2104 de diagnostic et Vulkan. Android, MMJ, Azahar et OpenGL restent à vérifier. Ne pas installer sur une vraie 3DS."
       ],
       [
@@ -270,7 +270,7 @@
         "Android braucht keine CIA-Installation. Bei Speichermangel die Kopie am PC erstellen. IPS-Unterstützung prüfen."
       ],
       [
-        "Das geladene Programm entscheidet. Reine Text- und Bildübersetzungen können dieselbe IPS nutzen. Nur für Future Coordinates gibt es eine IPS ohne Update. Das ROM-Tool erfordert das getestete Layout mit integriertem Update. Ein separates Update kann die Korrektur verdrängen.",
+        "Getestet wurden das japanische Grundspiel und je ein Update pro Titel. Übersetzungen mit identischem Programm nutzen dieselbe IPS. Separate Updates können Vorrang haben. Die IPS muss zum geladenen Programm passen.",
         "Spielanfang unter Windows mit Citra Nightly 2104 (Diagnoseversion) und Vulkan getestet. Android, MMJ, Azahar und OpenGL ungeprüft. Nicht auf einem echten 3DS installieren."
       ],
       [
@@ -302,7 +302,7 @@
         "Android non richiede installazioni CIA. Se manca memoria, crea la copia sul PC. Verifica il supporto IPS."
       ],
       [
-        "Scegli in base al programma caricato. Le traduzioni di soli testi e immagini possono usare lo stesso IPS. Solo Future Coordinates offre un IPS per il gioco base. Lo strumento richiede la struttura provata con aggiornamento integrato. Un aggiornamento separato può sostituire la correzione.",
+        "Testati il gioco base giapponese e un aggiornamento per titolo. Le traduzioni con lo stesso eseguibile condividono l’IPS. Un aggiornamento separato può avere priorità. Usa l’IPS del programma caricato.",
         "Inizio provato su Windows con Citra Nightly 2104 diagnostico e Vulkan. Android, MMJ, Azahar e OpenGL da verificare. Non installare su 3DS reale."
       ],
       [
@@ -334,7 +334,7 @@
         "Android tidak perlu instalasi CIA. Jika memori kurang, buat salinan di PC. Pastikan emulator mendukung IPS."
       ],
       [
-        "Pilih sesuai program yang dimuat. Terjemahan teks dan gambar saja dapat memakai IPS yang sama. Hanya Future Coordinates yang menyediakan IPS untuk gim dasar. Alat ROM memerlukan tata letak pembaruan terintegrasi yang diuji. Pembaruan terpisah bisa menimpa perbaikan.",
+        "Gim dasar Jepang dan satu pembaruan tiap judul sudah diuji. Terjemahan dengan program yang sama bisa memakai IPS yang sama. Pembaruan terpisah bisa diutamakan. Pakai IPS sesuai program yang dimuat.",
         "Adegan awal diuji di Windows dengan Citra Nightly 2104 diagnostik dan Vulkan. Android, MMJ, Azahar dan OpenGL belum diuji. Jangan pasang di 3DS asli."
       ],
       [

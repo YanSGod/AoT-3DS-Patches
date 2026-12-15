@@ -1,24 +1,74 @@
 'use strict'
-// The caller selects the game. Only read the instruction and the padding we replace.
-async function patch(file, profile) {
-  if (!profile) throw Error('version')
-  const edits=profile.edits
-  const [hook,space]=edits.slice(-2)
-  const end=space[0]+space[1].length/2
-  if (end>file.size) throw Error('version')
-  const old=new Uint8Array(await file.slice(hook[0],hook[0]+4).arrayBuffer())
-  const padding=new Uint8Array(await file.slice(space[0],end).arrayBuffer())
-  if (Array.from(old,x=>x.toString(16).padStart(2,'0')).join('')!==profile.instruction ||
-      padding.some(x=>x!==0)) throw Error('version')
-  const parts=[]
-  let offset=0
-  for (const [start,hex] of edits) {
-    if (!Number.isSafeInteger(start)||start<offset||!/^(?:[a-f0-9]{2})+$/.test(hex)) throw Error('patch')
-    const bytes=Uint8Array.from(hex.match(/../g),x=>parseInt(x,16))
-    parts.push(file.slice(offset,start),bytes)
-    offset=start+bytes.length
-  }
-  parts.push(file.slice(offset))
-  return {profile,blob:new Blob(parts,{type:'application/octet-stream'})}
+const bytesOf = hex => Uint8Array.from(hex.match(/../g), h=>parseInt(h,16))
+const u32 = (b,i) => new DataView(b.buffer,b.byteOffset,b.length).getUint32(i,true)
+const fail = () => { throw Error('version') }
+const ascii = (b,i,n) => String.fromCharCode(...b.subarray(i,i+n))
+const digest = async b => new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',b))
+
+function jump(from,to){
+ const n=(to-from-8)/4
+ if(!Number.isInteger(n)||n< -8388608||n>=8388608)fail()
+ const b=new Uint8Array(4)
+ new DataView(b.buffer).setUint32(0,0xea000000|(n&0xffffff),true)
+ return b
 }
-if (typeof module!=='undefined') module.exports={patch}
+function editsFor(profile,end,code,external){
+ const hook=profile.sites[end]
+ if(!Number.isInteger(hook)||hook<0||hook+4>end||u32(code,hook)!==profile.instruction)fail()
+ const data=bytesOf(external?profile.ips:profile.rom)
+ const ret=external?profile.ipsReturn:profile.romReturn
+ if((end&4095)+data.length>4096||end+data.length>code.length||
+    code.subarray(end,end+data.length).some(x=>x!==0))fail()
+ data.set(jump(end+ret,hook+4),ret)
+ return [[hook,jump(hook,end)],[end,data]]
+}
+function makeIPS(edits){
+ const parts=['PATCH']
+ for(const [pos,data] of edits){
+  if(pos>=0x1000000||pos===0x454f46||data.length>65535)fail()
+  parts.push(Uint8Array.of(pos>>>16,pos>>>8,pos,data.length>>>8,data.length),data)
+ }
+ return new Blob([...parts,'EOF'],{type:'application/octet-stream'})
+}
+async function patch(file,profile){
+ if(!profile)fail()
+ const read=async(start,len)=>{
+  if(start<0||len<=0||start+len>file.size)fail()
+  return new Uint8Array(await file.slice(start,start+len).arrayBuffer())
+ }
+ const card=await read(0,0x1200)
+ if(ascii(card,256,4)!=='NCSD')fail()
+ const part=u32(card,0x120)*512
+ if(part<card.length)fail()
+ const hdr=await read(part,0x600)
+ if(ascii(hdr,256,4)!=='NCCH'||!(hdr[0x18f]&4)||(hdr[0x20d]&1)||
+    hdr[0x18e]!==0||u32(hdr,0x1a8)!==1||!(u32(hdr,0x574)&0x40000))fail()
+ const end=u32(hdr,0x218)
+ if(!profile.sites[end])fail()
+ const ex=part+u32(hdr,0x1a0)*512,exSize=u32(hdr,0x1a4)*512
+ if(ex<part+0xa00||ex+exSize>file.size)fail()
+ const table=await read(ex,512)
+ let slot=-1
+ for(let i=0;i<10;i++)if(ascii(table,i*16,8)==='.code\0\0\0'){
+  if(slot!==-1)fail()
+  slot=i
+ }
+ if(slot<0)fail()
+ const start=ex+512+u32(table,slot*16+8),len=u32(table,slot*16+12)
+ if(len<end||len>32*1024*1024||start+len>ex+exSize)fail()
+ const code=await read(start,len)
+ const ips=makeIPS(editsFor(profile,end,code,true))
+ for(const [at,data] of editsFor(profile,end,code,false))code.set(data,at)
+ // Rebuild ExeFS metadata for the new copy. No whole-file hash or game detection.
+ table.set(await digest(code),480-slot*32)
+ const sum=await digest(table)
+ const pieces=[]
+ if(ascii(card,0x1100,4)==='NCCH'){
+  pieces.push(file.slice(0,0x11c0),sum,file.slice(0x11e0,part+448))
+ }else pieces.push(file.slice(0,part+448))
+ pieces.push(sum,file.slice(part+480,ex),table,file.slice(ex+512,start),code,file.slice(start+len))
+ const blob=new Blob(pieces,{type:'application/octet-stream'})
+ if(blob.size!==file.size)fail()
+ return {profile,blob,ips}
+}
+if(typeof module!=='undefined')module.exports={patch,editsFor,makeIPS}
