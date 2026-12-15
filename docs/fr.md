@@ -4,16 +4,13 @@
 
 [Questions et dépannage](#faq) · [Compatibilité](#compatibility) · [Désinstallation et restauration](#recovery) · [Origine des défauts graphiques](#rendering) · [Problèmes connus et feuille de route](#roadmap)
 
-**Le SHA-256 du fichier doit correspondre à celui indiqué. Réservé aux émulateurs. Ne pas installer sur une console 3DS.**
+**Réservé aux émulateurs. Ne pas installer sur une console 3DS.**
 
 - **Attack on Titan : The Last Wings of Mankind** · `00040000000DF800`
 - **Attack on Titan : The Last Wings of Mankind CHAIN** · `0004000000134500`
 - **Attack on Titan 2 : Future Coordinates** · `00040000001AA200`
 
-1. [Patcher.html](../Patcher.html) → **Choisir la ROM**  (.3ds / .cci)
-2. Choisissez votre fichier. Le traitement reste local. Enregistrez une copie séparée et gardez l’original.
-3. Vérification → **Enregistrer la copie corrigée**
-4. Lancez la copie sans IPS. Pour annuler, ouvrez l’original. Testé avec Vulkan sur Citra pour Windows. Android non testé.
+Ouvrez [Patcher.html](../Patcher.html) dans votre navigateur, choisissez la ROM et enregistrez une copie après vérification.
 
 ## IPS
 
@@ -24,8 +21,6 @@ Vous pouvez aussi vérifier le SHA-256, fermer l’émulateur et placer le fichi
 - Attack on Titan : The Last Wings of Mankind · SHA-256 [7a570039](../patches/The-Last-Wings-of-Mankind.ips)
 - Attack on Titan : The Last Wings of Mankind CHAIN · SHA-256 [7e3bc306](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
 - Attack on Titan 2 : Future Coordinates · SHA-256 [45ed50c9](../patches/Attack-on-Titan-2-Future-Coordinates-45ed50c9.ips) / [e875ec67](../patches/Attack-on-Titan-2-Future-Coordinates-e875ec67.ips)
-
-⚠ Fichier incompatible, modifié ou déjà corrigé. Vérifiez l’édition. Échec de lecture ou de vérification. Essayez un navigateur récent sur ordinateur.
 
 [SHA-256](../README.md#sha-256) · [IPS](../README.md#ips)
 
@@ -43,7 +38,7 @@ Vous pouvez aussi vérifier le SHA-256, fermer l’émulateur et placer le fichi
 
 - Seuls les 8 premiers caractères du SHA-256 original figurent ici. Comparez les 64. Un Title ID identique ne garantit rien pour les autres fichiers.
 
-| 3DS | SHA-256 | Patcher.html / IPS |
+| 3DS | SHA-256 | ROM / IPS |
 |---|---|---|
 | Attack on Titan : The Last Wings of Mankind | 7a570039 | Patcher.html / IPS |
 | Attack on Titan : The Last Wings of Mankind CHAIN | 7e3bc306 | Patcher.html / IPS |

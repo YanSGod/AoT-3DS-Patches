@@ -4,16 +4,13 @@
 
 [자주 묻는 질문과 해결 방법](#faq) · [호환성 목록](#compatibility) · [제거 및 복구](#recovery) · [렌더링 오류 원인](#rendering) · [알려진 문제와 개발 계획](#roadmap)
 
-**SHA-256이 일치하는 파일만 지원합니다. 에뮬레이터 전용이며 3DS 실기에서는 사용하지 마세요.**
+**에뮬레이터 전용이며 3DS 실기에서는 사용하지 마세요.**
 
 - **진격의 거인 ~인류 최후의 날개~** · `00040000000DF800`
 - **진격의 거인 ~인류 최후의 날개~ CHAIN** · `0004000000134500`
 - **진격의 거인 2 ~미래의 좌표~** · `00040000001AA200`
 
-1. [Patcher.html](../Patcher.html) → **ROM 선택**  (.3ds / .cci)
-2. 보유한 파일을 선택하세요. 이 기기에서만 처리됩니다. 원본을 보관하고 다른 이름으로 저장하세요.
-3. 파일 확인 중 → **패치된 사본 저장**
-4. IPS 없이 새 사본을 실행하세요. 복원하려면 원본을 여세요. Windows Citra Vulkan에서 테스트했으며 Android는 미검증입니다.
+브라우저에서 [Patcher.html](../Patcher.html)을 열고 ROM을 선택하세요. 확인이 끝나면 다른 이름으로 저장하세요.
 
 ## IPS
 
@@ -24,8 +21,6 @@
 - 진격의 거인 ~인류 최후의 날개~ · SHA-256 [7a570039](../patches/The-Last-Wings-of-Mankind.ips)
 - 진격의 거인 ~인류 최후의 날개~ CHAIN · SHA-256 [7e3bc306](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
 - 진격의 거인 2 ~미래의 좌표~ · SHA-256 [45ed50c9](../patches/Attack-on-Titan-2-Future-Coordinates-45ed50c9.ips) / [e875ec67](../patches/Attack-on-Titan-2-Future-Coordinates-e875ec67.ips)
-
-⚠ 지원하지 않거나 이미 수정된 파일입니다. 버전을 확인하세요. 읽기 또는 검증에 실패했습니다. 최신 PC 브라우저를 사용하세요.
 
 [SHA-256](../README.md#sha-256) · [IPS](../README.md#ips)
 
@@ -43,7 +38,7 @@
 
 - 표에는 원본 SHA-256 앞 8자리만 표시됩니다. 전체 64자리를 비교하세요. Title ID가 같아도 목록에 없는 파일은 미검증입니다.
 
-| 3DS | SHA-256 | Patcher.html / IPS |
+| 3DS | SHA-256 | ROM / IPS |
 |---|---|---|
 | 진격의 거인 ~인류 최후의 날개~ | 7a570039 | Patcher.html / IPS |
 | 진격의 거인 ~인류 최후의 날개~ CHAIN | 7e3bc306 | Patcher.html / IPS |

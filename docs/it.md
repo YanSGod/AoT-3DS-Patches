@@ -4,16 +4,13 @@
 
 [Domande e soluzioni](#faq) · [Compatibilità](#compatibility) · [Rimozione e ripristino](#recovery) · [Cause dei difetti grafici](#rendering) · [Problemi noti e prossimi passi](#roadmap)
 
-**Il valore SHA-256 del file deve corrispondere a quello indicato. Solo per emulatori. Non installare sulla console 3DS.**
+**Solo per emulatori. Non installare sulla console 3DS.**
 
 - **Shingeki no Kyojin: Jinrui Saigo no Tsubasa** · `00040000000DF800`
 - **Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN** · `0004000000134500`
 - **Shingeki no Kyojin 2: Future Coordinates** · `00040000001AA200`
 
-1. [Patcher.html](../Patcher.html) → **Scegli ROM**  (.3ds / .cci)
-2. Scegli il tuo file. L’elaborazione avviene sul dispositivo. Salva la copia separatamente e conserva l’originale.
-3. Verifica in corso → **Salva copia corretta**
-4. Avvia la copia senza IPS. Per annullare, apri l’originale. Testato su Citra per Windows con Vulkan. Android non verificato.
+Apri [Patcher.html](../Patcher.html) nel browser, scegli la ROM e salva una copia dopo la verifica.
 
 ## IPS
 
@@ -24,8 +21,6 @@ In alternativa, verifica lo SHA-256, chiudi l’emulatore e inserisci il file IP
 - Shingeki no Kyojin: Jinrui Saigo no Tsubasa · SHA-256 [7a570039](../patches/The-Last-Wings-of-Mankind.ips)
 - Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN · SHA-256 [7e3bc306](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
 - Shingeki no Kyojin 2: Future Coordinates · SHA-256 [45ed50c9](../patches/Attack-on-Titan-2-Future-Coordinates-45ed50c9.ips) / [e875ec67](../patches/Attack-on-Titan-2-Future-Coordinates-e875ec67.ips)
-
-⚠ File incompatibile, modificato o già corretto. Controlla la versione. Lettura o verifica non riuscita. Prova un browser aggiornato su PC.
 
 [SHA-256](../README.md#sha-256) · [IPS](../README.md#ips)
 
@@ -43,7 +38,7 @@ In alternativa, verifica lo SHA-256, chiudi l’emulatore e inserisci il file IP
 
 - Sono mostrati i primi 8 caratteri dello SHA-256 originale. Confronta tutti i 64. Lo stesso Title ID non garantisce la compatibilità di altri file.
 
-| 3DS | SHA-256 | Patcher.html / IPS |
+| 3DS | SHA-256 | ROM / IPS |
 |---|---|---|
 | Shingeki no Kyojin: Jinrui Saigo no Tsubasa | 7a570039 | Patcher.html / IPS |
 | Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN | 7e3bc306 | Patcher.html / IPS |

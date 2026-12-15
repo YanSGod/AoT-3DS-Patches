@@ -99,3 +99,16 @@ test('all localized help links, sections and supported methods',()=>{
   assert(md.includes('| e875ec67 | '+require('../src/titles.json')[k].ips+' |'))
  }
 })
+
+test('guide labels and download links in every language',()=>{
+ const fs=require('node:fs')
+ const page=fs.readFileSync('docs/index.html','utf8')
+ const slots=[...page.matchAll(/data-i="(\d+)"/g)].map(m=>Number(m[1]))
+ const data=JSON.parse(page.match(/const translations=(.*);/)[1])
+ for(const k of Object.keys(dict)){
+  assert.deepEqual(slots,data[k].slice(1).map((_,i)=>i))
+  assert(data[k].every(Boolean))
+  const md=fs.readFileSync('docs/'+k+'.md','utf8')
+  assert.equal(md.split('[Patcher.html](../Patcher.html)').length,2)
+ }
+})

@@ -1,14 +1,12 @@
 # Game names and release regions
 
-Localized names help players find the games. Check the input SHA-256 to confirm compatibility.
-
 | Japanese title | English press name |
 |---|---|
 | [進撃の巨人 ～人類最後の翼～](https://www.4gamer.net/games/228/G022858/20131101067/) | Attack on Titan: The Last Wings of Mankind |
 | [進撃の巨人 ～人類最後の翼～ CHAIN](https://www.spike-chunsoft.co.jp/pages/shingeki/) | [Attack on Titan: The Last Wings of Mankind CHAIN](https://www.gematsu.com/2014/09/attack-titan-last-wings-mankind-chain-teaser-trailer) |
 | [進撃の巨人２～未来の座標～](https://www.spike-chunsoft.co.jp/pages/shingeki2/sp/spec/) | [Attack on Titan 2: Future Coordinates](https://www.gematsu.com/2017/06/first-look-attack-titan-2-future-coordinates) |
 
-CHAIN belongs to the Japanese title. [Humanity in Chains](https://www.gematsu.com/2015/04/attack-titan-humanity-chains-coming-3ds-eshop-may) is an overseas release name. This project has no verified patch for that edition. The numeral 2 in Future Coordinates belongs to the title.
+The overseas release [Humanity in Chains](https://www.gematsu.com/2015/04/attack-titan-humanity-chains-coming-3ds-eshop-may) remains untested.
 
 ## Regional references
 

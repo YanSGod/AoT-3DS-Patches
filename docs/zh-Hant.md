@@ -4,28 +4,23 @@
 
 [常見問題與疑難排解](#faq) · [各版本相容性列表](#compatibility) · [移除與還原教學](#recovery) · [畫面異常的成因](#rendering) · [已知問題與開發計畫](#roadmap)
 
-**僅支援 SHA-256 校驗值相符的檔案。僅供模擬器使用，請勿安裝至 3DS 主機。**
+**僅供模擬器使用，請勿安裝至 3DS 主機。**
 
 - **進擊的巨人 ～人類最後之翼～** · `00040000000DF800`
 - **進擊的巨人 ～人類最後之翼～ CHAIN** · `0004000000134500`
 - **進擊的巨人 2 ～未來的座標～** · `00040000001AA200`
 
-1. [Patcher.html](../Patcher.html) → **選擇 ROM**  (.3ds / .cci)
-2. 選擇自己的遊戲檔案。全程在本機處理，請另存新檔並保留原檔。
-3. 正在驗證 → **儲存修正版**
-4. 直接執行新檔，請勿再套用 IPS。要還原請開啟原檔。已測試 Windows Citra Vulkan，Android 尚未驗證。
+用瀏覽器開啟 [Patcher.html](../Patcher.html)，選擇 ROM，等驗證完成後另存新檔。
 
 ## IPS
 
-也可使用外掛。先核對 SHA-256，關閉模擬器後將相符的 IPS 放入使用者目錄。兩種方式請勿併用。
+請搭配原始遊戲使用 IPS。核對完整 SHA-256 後下載修補檔，關閉模擬器，將檔案改名為 code.ips，放入使用者目錄中的以下位置。
 
 `load/mods/<Title ID>/code.ips`
 
 - 進擊的巨人 ～人類最後之翼～ · SHA-256 [7a570039](../patches/The-Last-Wings-of-Mankind.ips)
 - 進擊的巨人 ～人類最後之翼～ CHAIN · SHA-256 [7e3bc306](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
 - 進擊的巨人 2 ～未來的座標～ · SHA-256 [45ed50c9](../patches/Attack-on-Titan-2-Future-Coordinates-45ed50c9.ips) / [e875ec67](../patches/Attack-on-Titan-2-Future-Coordinates-e875ec67.ips)
-
-⚠ 檔案不符、已修改或已套用補丁，請核對版本。 讀取或驗證失敗，請改用新版電腦瀏覽器。
 
 [SHA-256](../README.md#sha-256) · [IPS](../README.md#ips)
 
@@ -43,7 +38,7 @@
 
 - 下表僅列原始檔案 SHA-256 的前八碼，選擇前請比對完整 64 碼。即使 Title ID 相同，未列出的檔案仍未驗證。
 
-| 3DS | SHA-256 | Patcher.html / IPS |
+| 3DS | SHA-256 | ROM / IPS |
 |---|---|---|
 | 進擊的巨人 ～人類最後之翼～ | 7a570039 | Patcher.html / IPS |
 | 進擊的巨人 ～人類最後之翼～ CHAIN | 7e3bc306 | Patcher.html / IPS |

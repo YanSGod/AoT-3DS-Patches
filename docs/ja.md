@@ -4,16 +4,13 @@
 
 [よくある質問と対処法](#faq) · [対応一覧](#compatibility) · [削除と復元](#recovery) · [描画不具合の原因](#rendering) · [既知の問題と今後の予定](#roadmap)
 
-**SHA-256 が一致するファイルのみ対応。エミュレーター専用です。3DS 実機では使用しないでください。**
+**エミュレーター専用です。3DS 実機では使用しないでください。**
 
 - **進撃の巨人 ～人類最後の翼～** · `00040000000DF800`
 - **進撃の巨人 ～人類最後の翼～ CHAIN** · `0004000000134500`
 - **進撃の巨人２～未来の座標～** · `00040000001AA200`
 
-1. [Patcher.html](../Patcher.html) → **ROM を選択**  (.3ds / .cci)
-2. お手持ちのファイルを選択します。処理は端末内で完結します。元のファイルを残して別名で保存してください。
-3. 照合中 → **修正版を保存**
-4. IPS を併用せずに修正版を起動します。元に戻すには元のファイルを起動します。Windows 版 Citra の Vulkan で確認済み。Android は未検証です。
+ブラウザーで [Patcher.html](../Patcher.html) を開き、ROM を選びます。照合が終わったら別名で保存します。
 
 ## IPS
 
@@ -24,8 +21,6 @@
 - 進撃の巨人 ～人類最後の翼～ · SHA-256 [7a570039](../patches/The-Last-Wings-of-Mankind.ips)
 - 進撃の巨人 ～人類最後の翼～ CHAIN · SHA-256 [7e3bc306](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
 - 進撃の巨人２～未来の座標～ · SHA-256 [45ed50c9](../patches/Attack-on-Titan-2-Future-Coordinates-45ed50c9.ips) / [e875ec67](../patches/Attack-on-Titan-2-Future-Coordinates-e875ec67.ips)
-
-⚠ 未対応の版、変更済み、または適用済みのファイルです。 読み込みまたは照合に失敗しました。最新の PC ブラウザーをお試しください。
 
 [SHA-256](../README.md#sha-256) · [IPS](../README.md#ips)
 
@@ -43,7 +38,7 @@
 
 - 表は元ファイルの SHA-256 の先頭 8 桁です。全 64 桁を照合してください。Title ID が同じでも表にないファイルは未確認です。
 
-| 3DS | SHA-256 | Patcher.html / IPS |
+| 3DS | SHA-256 | ROM / IPS |
 |---|---|---|
 | 進撃の巨人 ～人類最後の翼～ | 7a570039 | Patcher.html / IPS |
 | 進撃の巨人 ～人類最後の翼～ CHAIN | 7e3bc306 | Patcher.html / IPS |
