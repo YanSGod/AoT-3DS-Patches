@@ -18,9 +18,9 @@
 
 `load/mods/<Title ID>/code.ips`
 
-- 進擊的巨人 ～人類最後之翼～ · [IPS](../patches/The-Last-Wings-of-Mankind.ips)
-- 進擊的巨人 ～人類最後之翼～ CHAIN · [IPS](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
-- 進擊的巨人 2 ～未來的座標～ · [原版程式](../patches/Attack-on-Titan-2-Future-Coordinates-Original.ips) / [修改版程式](../patches/Attack-on-Titan-2-Future-Coordinates-Modified.ips)
+- 進擊的巨人 ～人類最後之翼～ · [更新版](../patches/The-Last-Wings-of-Mankind.ips)
+- 進擊的巨人 ～人類最後之翼～ CHAIN · [更新版](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
+- 進擊的巨人 2 ～未來的座標～ · [未更新本體](../patches/Attack-on-Titan-2-Future-Coordinates-Base.ips) / [更新版](../patches/Attack-on-Titan-2-Future-Coordinates-Update.ips)
 
 <a name="faq"></a>
 
@@ -34,13 +34,13 @@
 
 ## 各版本相容性列表
 
-- 《未來的座標》原版請用「原版程式」IPS。另一份 IPS 和離線工具僅適用於測試過的修改版程式。
+- 依模擬器實際載入的程式選擇。只改文字與貼圖且程式不變的翻譯版可共用 IPS。目前只有《未來的座標》提供未更新本體的 IPS。離線工具僅適用於已測試的整合更新檔案配置。另裝的更新可能會覆蓋內建修正。
 
-| 3DS | Title ID | ROM / IPS |
+| 3DS | Title ID | IPS |
 |---|---|---|
-| 進擊的巨人 ～人類最後之翼～ | 00040000000DF800 | Patcher.html / IPS |
-| 進擊的巨人 ～人類最後之翼～ CHAIN | 0004000000134500 | Patcher.html / IPS |
-| 進擊的巨人 2 ～未來的座標～ | 00040000001AA200 | Patcher.html / IPS |
+| 進擊的巨人 ～人類最後之翼～ | 00040000000DF800 | 更新版 |
+| 進擊的巨人 ～人類最後之翼～ CHAIN | 0004000000134500 | 更新版 |
+| 進擊的巨人 2 ～未來的座標～ | 00040000001AA200 | 未更新本體 / 更新版 |
 
 - 已在 Windows 的 Citra Nightly 2104 診斷版使用 Vulkan 測試開場。Android、MMJ、Azahar 和 OpenGL 尚未驗證。請勿安裝到 3DS 主機。
 

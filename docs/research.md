@@ -14,6 +14,20 @@ In this scene the auxiliary pass has a null depth pointer, but the emulator can 
 
 In the 1× ROM experiment the auxiliary binding was removed on 5,093 draws. All 301 observed transitions to the target main state restored depth. The control retained the black screen. IPS was also tested on both listed inputs at internal 1× and 3×. The capture harness outputs 400 × 480 images for these tests.
 
+## Program layouts
+
+For all three titles the executable in the tested translation was byte-for-byte identical to the extracted Japanese update. The original cartridge program differed in all three cases. These are local samples, not a list of every released update.
+
+| Game | Base hook | Update hook | Base text end | Update text end |
+|---|---|---|---|---|
+| The Last Wings of Mankind | 0x45438 | 0x4D22C | 0x22B61C | 0x38194C |
+| CHAIN | 0x4C618 | 0x4C690 | 0x37CC2C | 0x37D6D4 |
+| Future Coordinates | 0x22C38 | 0x22E88 | 0x4AA264 | 0x4AA58C |
+
+Offsets are relative to the uncompressed program. Each hook was located by a unique 64-byte sequence shared by the corresponding pair. In the first game the update patch places its routine beyond the base executable. In CHAIN that space is already occupied. Neither base game was play-tested with an update patch.
+
+The tested Citra loader selects the update program when available, then applies IPS. Check which program runs, including updates bundled with a translation. A shared Title ID alone is insufficient. The embedded ROM tool also depends on the container layout.
+
 ## ROM tool
 
 The manifest stores five edits for each tested input. They cover a branch, the routine in existing text-page padding, the ExeFS code hash, the NCCH ExeFS hash and its card-header mirror. Select the game manually. The tool reads only the instruction and padding it replaces. It does not verify the whole image or detect the game. Changes elsewhere in the executable can invalidate the precomputed header fields. No signing is performed.

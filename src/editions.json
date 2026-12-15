@@ -4,7 +4,8 @@
     "tid": "00040000000DF800",
     "patches": [
       {
-        "file": "The-Last-Wings-of-Mankind.ips"
+        "file": "The-Last-Wings-of-Mankind.ips",
+        "label": "update"
       }
     ]
   },
@@ -13,7 +14,8 @@
     "tid": "0004000000134500",
     "patches": [
       {
-        "file": "The-Last-Wings-of-Mankind-CHAIN.ips"
+        "file": "The-Last-Wings-of-Mankind-CHAIN.ips",
+        "label": "update"
       }
     ]
   },
@@ -22,12 +24,12 @@
     "tid": "00040000001AA200",
     "patches": [
       {
-        "file": "Attack-on-Titan-2-Future-Coordinates-Original.ips",
-        "label": "original"
+        "file": "Attack-on-Titan-2-Future-Coordinates-Base.ips",
+        "label": "base"
       },
       {
-        "file": "Attack-on-Titan-2-Future-Coordinates-Modified.ips",
-        "label": "modified"
+        "file": "Attack-on-Titan-2-Future-Coordinates-Update.ips",
+        "label": "update"
       }
     ]
   }

@@ -18,9 +18,9 @@ Emulator schließen und eine IPS-Datei als code.ips im Benutzerordner ablegen. N
 
 `load/mods/<Title ID>/code.ips`
 
-- Attack on Titan: The Last Wings of Mankind · [IPS](../patches/The-Last-Wings-of-Mankind.ips)
-- Attack on Titan: The Last Wings of Mankind CHAIN · [IPS](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
-- Attack on Titan 2: Future Coordinates · [Original](../patches/Attack-on-Titan-2-Future-Coordinates-Original.ips) / [Modifiziert](../patches/Attack-on-Titan-2-Future-Coordinates-Modified.ips)
+- Attack on Titan: The Last Wings of Mankind · [Update](../patches/The-Last-Wings-of-Mankind.ips)
+- Attack on Titan: The Last Wings of Mankind CHAIN · [Update](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
+- Attack on Titan 2: Future Coordinates · [Grundspiel](../patches/Attack-on-Titan-2-Future-Coordinates-Base.ips) / [Update](../patches/Attack-on-Titan-2-Future-Coordinates-Update.ips)
 
 <a name="faq"></a>
 
@@ -34,13 +34,13 @@ Emulator schließen und eine IPS-Datei als code.ips im Benutzerordner ablegen. N
 
 ## Kompatibilität
 
-- Für Future Coordinates mit Originalprogramm die Original-IPS verwenden. Die andere IPS und das Tool sind nur für das getestete modifizierte Programm gedacht.
+- Das geladene Programm entscheidet. Reine Text- und Bildübersetzungen können dieselbe IPS nutzen. Nur für Future Coordinates gibt es eine IPS ohne Update. Das ROM-Tool erfordert das getestete Layout mit integriertem Update. Ein separates Update kann die Korrektur verdrängen.
 
-| 3DS | Title ID | ROM / IPS |
+| 3DS | Title ID | IPS |
 |---|---|---|
-| Attack on Titan: The Last Wings of Mankind | 00040000000DF800 | Patcher.html / IPS |
-| Attack on Titan: The Last Wings of Mankind CHAIN | 0004000000134500 | Patcher.html / IPS |
-| Attack on Titan 2: Future Coordinates | 00040000001AA200 | Patcher.html / IPS |
+| Attack on Titan: The Last Wings of Mankind | 00040000000DF800 | Update |
+| Attack on Titan: The Last Wings of Mankind CHAIN | 0004000000134500 | Update |
+| Attack on Titan 2: Future Coordinates | 00040000001AA200 | Grundspiel / Update |
 
 - Spielanfang unter Windows mit Citra Nightly 2104 (Diagnoseversion) und Vulkan getestet. Android, MMJ, Azahar und OpenGL ungeprüft. Nicht auf einem echten 3DS installieren.
 

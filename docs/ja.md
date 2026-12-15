@@ -18,9 +18,9 @@
 
 `load/mods/<Title ID>/code.ips`
 
-- 進撃の巨人 ～人類最後の翼～ · [IPS](../patches/The-Last-Wings-of-Mankind.ips)
-- 進撃の巨人 ～人類最後の翼～ CHAIN · [IPS](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
-- 進撃の巨人２～未来の座標～ · [オリジナル](../patches/Attack-on-Titan-2-Future-Coordinates-Original.ips) / [変更済み](../patches/Attack-on-Titan-2-Future-Coordinates-Modified.ips)
+- 進撃の巨人 ～人類最後の翼～ · [更新後](../patches/The-Last-Wings-of-Mankind.ips)
+- 進撃の巨人 ～人類最後の翼～ CHAIN · [更新後](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
+- 進撃の巨人２～未来の座標～ · [更新前](../patches/Attack-on-Titan-2-Future-Coordinates-Base.ips) / [更新後](../patches/Attack-on-Titan-2-Future-Coordinates-Update.ips)
 
 <a name="faq"></a>
 
@@ -34,13 +34,13 @@
 
 ## 対応一覧
 
-- 『未来の座標』の通常版にはオリジナル用 IPS を使います。もう一方の IPS とツールは検証済みの変更済みプログラム専用です。
+- 読み込まれるプログラムに合わせて選んでください。翻訳が文章や画像だけなら同じ IPS が使えます。更新前の IPS は『未来の座標』のみです。ROM ツールは検証済みの更新統合済み構成専用です。別途導入した更新が優先される場合があります。
 
-| 3DS | Title ID | ROM / IPS |
+| 3DS | Title ID | IPS |
 |---|---|---|
-| 進撃の巨人 ～人類最後の翼～ | 00040000000DF800 | Patcher.html / IPS |
-| 進撃の巨人 ～人類最後の翼～ CHAIN | 0004000000134500 | Patcher.html / IPS |
-| 進撃の巨人２～未来の座標～ | 00040000001AA200 | Patcher.html / IPS |
+| 進撃の巨人 ～人類最後の翼～ | 00040000000DF800 | 更新後 |
+| 進撃の巨人 ～人類最後の翼～ CHAIN | 0004000000134500 | 更新後 |
+| 進撃の巨人２～未来の座標～ | 00040000001AA200 | 更新前 / 更新後 |
 
 - Windows の Citra Nightly 2104 診断版と Vulkan で冒頭を確認。Android、MMJ、Azahar、OpenGL は未確認です。3DS 実機では使用しないでください。
 

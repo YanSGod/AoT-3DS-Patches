@@ -18,9 +18,9 @@
 
 `load/mods/<Title ID>/code.ips`
 
-- 진격의 거인 ~인류 최후의 날개~ · [IPS](../patches/The-Last-Wings-of-Mankind.ips)
-- 진격의 거인 ~인류 최후의 날개~ CHAIN · [IPS](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
-- 진격의 거인 2 ~미래의 좌표~ · [원본](../patches/Attack-on-Titan-2-Future-Coordinates-Original.ips) / [수정본](../patches/Attack-on-Titan-2-Future-Coordinates-Modified.ips)
+- 진격의 거인 ~인류 최후의 날개~ · [업데이트 후](../patches/The-Last-Wings-of-Mankind.ips)
+- 진격의 거인 ~인류 최후의 날개~ CHAIN · [업데이트 후](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
+- 진격의 거인 2 ~미래의 좌표~ · [업데이트 전](../patches/Attack-on-Titan-2-Future-Coordinates-Base.ips) / [업데이트 후](../patches/Attack-on-Titan-2-Future-Coordinates-Update.ips)
 
 <a name="faq"></a>
 
@@ -34,13 +34,13 @@
 
 ## 호환성 목록
 
-- 후속작 원본에는 원본 IPS를 사용하세요. 다른 IPS와 도구는 테스트한 수정 실행 파일만 지원합니다.
+- 실행 파일이 같으면 텍스트와 이미지만 번역한 버전은 같은 IPS를 쓸 수 있습니다. 업데이트 전 IPS는 후속작만 제공합니다. ROM 도구는 테스트한 업데이트 통합 구조 전용입니다. 별도 업데이트가 우선될 수 있습니다.
 
-| 3DS | Title ID | ROM / IPS |
+| 3DS | Title ID | IPS |
 |---|---|---|
-| 진격의 거인 ~인류 최후의 날개~ | 00040000000DF800 | Patcher.html / IPS |
-| 진격의 거인 ~인류 최후의 날개~ CHAIN | 0004000000134500 | Patcher.html / IPS |
-| 진격의 거인 2 ~미래의 좌표~ | 00040000001AA200 | Patcher.html / IPS |
+| 진격의 거인 ~인류 최후의 날개~ | 00040000000DF800 | 업데이트 후 |
+| 진격의 거인 ~인류 최후의 날개~ CHAIN | 0004000000134500 | 업데이트 후 |
+| 진격의 거인 2 ~미래의 좌표~ | 00040000001AA200 | 업데이트 전 / 업데이트 후 |
 
 - Windows Citra Nightly 2104 진단 빌드와 Vulkan으로 도입부만 확인했습니다. Android, MMJ, Azahar, OpenGL은 미검증입니다. 3DS 실기에는 설치하지 마세요.
 

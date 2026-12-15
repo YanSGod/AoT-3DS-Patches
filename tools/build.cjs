@@ -13,8 +13,8 @@ const root='https://github.com/YanSGod/AoT-3DS-Rendering-Fix'
 const pages={}
 function support(k){
  const {headings,sections}=help[k]
- const matrix=editions.map(g=>[names[k][g.key],g.tid,'Patcher.html / IPS'])
- const rows=[['3DS','Title ID','ROM / IPS'],...matrix]
+ const matrix=editions.map(g=>[names[k][g.key],g.tid,g.patches.map(x=>names[k][x.label]).join(' / ')])
+ const rows=[['3DS','Title ID','IPS'],...matrix]
  const links=[null,null,null,['research.md',root+'/blob/main/docs/research.md'],['GitHub Issues',root+'/issues/new/choose']]
  const esc=x=>x.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
  const table='<table>'+rows.map((row,i)=>{const tag=i?'td':'th';return '<tr>'+row.map(x=>'<'+tag+'>'+esc(x)+'</'+tag+'>').join('')+'</tr>'}).join('')+'</table>'

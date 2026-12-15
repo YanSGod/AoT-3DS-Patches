@@ -18,9 +18,9 @@ Cierra el emulador y coloca un IPS como code.ips en la carpeta de usuario. No lo
 
 `load/mods/<Title ID>/code.ips`
 
-- Shingeki no Kyojin: Jinrui Saigo no Tsubasa · [IPS](../patches/The-Last-Wings-of-Mankind.ips)
-- Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN · [IPS](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
-- Attack on Titan 2: Future Coordinates · [Original](../patches/Attack-on-Titan-2-Future-Coordinates-Original.ips) / [Modificado](../patches/Attack-on-Titan-2-Future-Coordinates-Modified.ips)
+- Shingeki no Kyojin: Jinrui Saigo no Tsubasa · [Actualización](../patches/The-Last-Wings-of-Mankind.ips)
+- Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN · [Actualización](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
+- Attack on Titan 2: Future Coordinates · [Juego base](../patches/Attack-on-Titan-2-Future-Coordinates-Base.ips) / [Actualización](../patches/Attack-on-Titan-2-Future-Coordinates-Update.ips)
 
 <a name="faq"></a>
 
@@ -34,13 +34,13 @@ Cierra el emulador y coloca un IPS como code.ips en la carpeta de usuario. No lo
 
 ## Compatibilidad
 
-- Para Future Coordinates usa el IPS Original con el ejecutable original. El otro IPS y la herramienta solo admiten el ejecutable modificado probado.
+- Elige según el ejecutable cargado. Si solo cambian textos o imágenes, sirve el mismo IPS. Solo Future Coordinates tiene IPS para el juego base. La herramienta requiere la estructura probada con actualización integrada. Una actualización aparte puede anular el cambio.
 
-| 3DS | Title ID | ROM / IPS |
+| 3DS | Title ID | IPS |
 |---|---|---|
-| Shingeki no Kyojin: Jinrui Saigo no Tsubasa | 00040000000DF800 | Patcher.html / IPS |
-| Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN | 0004000000134500 | Patcher.html / IPS |
-| Attack on Titan 2: Future Coordinates | 00040000001AA200 | Patcher.html / IPS |
+| Shingeki no Kyojin: Jinrui Saigo no Tsubasa | 00040000000DF800 | Actualización |
+| Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN | 0004000000134500 | Actualización |
+| Attack on Titan 2: Future Coordinates | 00040000001AA200 | Juego base / Actualización |
 
 - Inicio probado en Windows con Citra Nightly 2104 de diagnóstico y Vulkan. Android, MMJ, Azahar y OpenGL sin verificar. No instalar en una 3DS real.
 

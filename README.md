@@ -15,18 +15,20 @@ Left to right — original rendering and patched rendering. Top to bottom — *F
 ## Patcher.html
 
 1. Back up your save and leave 2 GB free. Open the downloaded HTML file in a browser.
-2. Choose the game by name, then open your .3ds or .cci file. For *Future Coordinates* with the original executable, use the Original IPS instead.
+2. Choose the game by name, then open your .3ds or .cci file. The tool requires the tested layout with the update built in. A separate emulator update can override the patched program.
 3. Save the patched copy under a new name. Start it without IPS or a save state. To undo, open the original.
 
 ## IPS
 
-Use just one patch. For *Future Coordinates*, choose **Original** for the stock executable or **Modified** for the tested modified executable. Other modifications may be incompatible.
+Choose the IPS for the executable your emulator loads. A translation that changes only text or textures can use the same IPS. If it also changes the executable, compatibility is unverified. Use one patch at a time.
 
 | Game | Title ID | IPS |
 |---|---|---|
-| Attack on Titan: The Last Wings of Mankind | `00040000000DF800` | [IPS](patches/The-Last-Wings-of-Mankind.ips) |
-| Attack on Titan: The Last Wings of Mankind CHAIN | `0004000000134500` | [IPS](patches/The-Last-Wings-of-Mankind-CHAIN.ips) |
-| Attack on Titan 2: Future Coordinates | `00040000001AA200` | [Original](patches/Attack-on-Titan-2-Future-Coordinates-Original.ips) / [Modified](patches/Attack-on-Titan-2-Future-Coordinates-Modified.ips) |
+| Attack on Titan: The Last Wings of Mankind | `00040000000DF800` | [Update](patches/The-Last-Wings-of-Mankind.ips) |
+| Attack on Titan: The Last Wings of Mankind CHAIN | `0004000000134500` | [Update](patches/The-Last-Wings-of-Mankind-CHAIN.ips) |
+| Attack on Titan 2: Future Coordinates | `00040000001AA200` | [Base game](patches/Attack-on-Titan-2-Future-Coordinates-Base.ips) / [Update](patches/Attack-on-Titan-2-Future-Coordinates-Update.ips) |
+
+Only *Future Coordinates* has a base-game patch. The other two patches require the tested Japanese updates. [How the layouts differ](docs/research.md#program-layouts)
 
 1. Close the emulator. Rename the matching patch to `code.ips`.
 2. Put it in `load/mods/<Title ID>/` under the emulator’s user folder. Don’t overwrite another patch or combine it with an ExeFS override.

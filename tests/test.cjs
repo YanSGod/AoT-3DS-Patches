@@ -58,7 +58,7 @@ test('three games and four IPS downloads in every locale',()=>{
  const read=f=>fs.readFileSync(f,'utf8')
  assert.deepEqual(Object.keys(names).sort(),Object.keys(dict).sort())
  assert.deepEqual(games.map(g=>g.key),['wings','chain','coordinates'])
- assert.deepEqual(games.map(g=>g.patches.length),[1,1,2])
+ assert.deepEqual(games.map(g=>g.patches.map(p=>p.label)),[['update'],['update'],['base','update']])
  assert(read('docs/index.html').includes('YanSGod/AoT-3DS-Rendering-Fix/releases/download/'))
  for(const [code,t] of Object.entries(names)){
   const md=read('docs/'+code+'.md')
@@ -92,7 +92,7 @@ test('all localized help links, sections and supported methods',()=>{
    assert(md.includes('## '+headings[i])&&web.includes(headings[i]))
    if(k==='en'||k==='zh-Hans')assert(root.includes('docs/'+k+'.md#'+id))
   }
-  for(const p of profiles)assert.equal(md.split('| '+p.tid+' | Patcher.html / IPS |').length,2)
+  for(const p of profiles)assert.equal(md.split('| '+p.tid+' | ').length,2)
   assert(!/sha-?256/i.test(md+web+root))
  }
 })

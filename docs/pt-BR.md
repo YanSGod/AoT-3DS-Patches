@@ -18,9 +18,9 @@ Feche o emulador e coloque um IPS como code.ips na pasta do usuário. Não combi
 
 `load/mods/<Title ID>/code.ips`
 
-- Attack on Titan: Last Wings of Humanity · [IPS](../patches/The-Last-Wings-of-Mankind.ips)
-- Attack on Titan: Last Wings of Humanity CHAIN · [IPS](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
-- Attack on Titan 2: Future Coordinates · [Original](../patches/Attack-on-Titan-2-Future-Coordinates-Original.ips) / [Modificado](../patches/Attack-on-Titan-2-Future-Coordinates-Modified.ips)
+- Attack on Titan: Last Wings of Humanity · [Atualização](../patches/The-Last-Wings-of-Mankind.ips)
+- Attack on Titan: Last Wings of Humanity CHAIN · [Atualização](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
+- Attack on Titan 2: Future Coordinates · [Jogo base](../patches/Attack-on-Titan-2-Future-Coordinates-Base.ips) / [Atualização](../patches/Attack-on-Titan-2-Future-Coordinates-Update.ips)
 
 <a name="faq"></a>
 
@@ -34,13 +34,13 @@ Feche o emulador e coloque um IPS como code.ips na pasta do usuário. Não combi
 
 ## Compatibilidade
 
-- Para Future Coordinates use o IPS Original com o executável original. O outro IPS e a ferramenta aceitam apenas o executável modificado testado.
+- Escolha pelo executável carregado. Traduções só de texto e imagens podem usar o mesmo IPS. Apenas Future Coordinates tem IPS para o jogo base. A ferramenta exige a estrutura testada com atualização integrada. Uma atualização separada pode substituir a correção.
 
-| 3DS | Title ID | ROM / IPS |
+| 3DS | Title ID | IPS |
 |---|---|---|
-| Attack on Titan: Last Wings of Humanity | 00040000000DF800 | Patcher.html / IPS |
-| Attack on Titan: Last Wings of Humanity CHAIN | 0004000000134500 | Patcher.html / IPS |
-| Attack on Titan 2: Future Coordinates | 00040000001AA200 | Patcher.html / IPS |
+| Attack on Titan: Last Wings of Humanity | 00040000000DF800 | Atualização |
+| Attack on Titan: Last Wings of Humanity CHAIN | 0004000000134500 | Atualização |
+| Attack on Titan 2: Future Coordinates | 00040000001AA200 | Jogo base / Atualização |
 
 - Início testado no Windows com Citra Nightly 2104 de diagnóstico e Vulkan. Android, MMJ, Azahar e OpenGL ainda sem validação. Não instale no 3DS físico.
 

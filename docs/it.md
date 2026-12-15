@@ -18,9 +18,9 @@ Chiudi l’emulatore e salva un IPS come code.ips nella cartella utente. Non com
 
 `load/mods/<Title ID>/code.ips`
 
-- Shingeki no Kyojin: Jinrui Saigo no Tsubasa · [IPS](../patches/The-Last-Wings-of-Mankind.ips)
-- Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN · [IPS](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
-- Shingeki no Kyojin 2: Future Coordinates · [Originale](../patches/Attack-on-Titan-2-Future-Coordinates-Original.ips) / [Modificato](../patches/Attack-on-Titan-2-Future-Coordinates-Modified.ips)
+- Shingeki no Kyojin: Jinrui Saigo no Tsubasa · [Aggiornamento](../patches/The-Last-Wings-of-Mankind.ips)
+- Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN · [Aggiornamento](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
+- Shingeki no Kyojin 2: Future Coordinates · [Gioco base](../patches/Attack-on-Titan-2-Future-Coordinates-Base.ips) / [Aggiornamento](../patches/Attack-on-Titan-2-Future-Coordinates-Update.ips)
 
 <a name="faq"></a>
 
@@ -34,13 +34,13 @@ Chiudi l’emulatore e salva un IPS come code.ips nella cartella utente. Non com
 
 ## Compatibilità
 
-- Per Future Coordinates usa l’IPS Originale con il programma originale. L’altro IPS e lo strumento supportano solo il programma modificato testato.
+- Scegli in base al programma caricato. Le traduzioni di soli testi e immagini possono usare lo stesso IPS. Solo Future Coordinates offre un IPS per il gioco base. Lo strumento richiede la struttura provata con aggiornamento integrato. Un aggiornamento separato può sostituire la correzione.
 
-| 3DS | Title ID | ROM / IPS |
+| 3DS | Title ID | IPS |
 |---|---|---|
-| Shingeki no Kyojin: Jinrui Saigo no Tsubasa | 00040000000DF800 | Patcher.html / IPS |
-| Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN | 0004000000134500 | Patcher.html / IPS |
-| Shingeki no Kyojin 2: Future Coordinates | 00040000001AA200 | Patcher.html / IPS |
+| Shingeki no Kyojin: Jinrui Saigo no Tsubasa | 00040000000DF800 | Aggiornamento |
+| Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN | 0004000000134500 | Aggiornamento |
+| Shingeki no Kyojin 2: Future Coordinates | 00040000001AA200 | Gioco base / Aggiornamento |
 
 - Inizio provato su Windows con Citra Nightly 2104 diagnostico e Vulkan. Android, MMJ, Azahar e OpenGL da verificare. Non installare su 3DS reale.
 

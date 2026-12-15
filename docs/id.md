@@ -18,9 +18,9 @@ Tutup emulator dan simpan satu IPS sebagai code.ips di folder pengguna. Jangan g
 
 `load/mods/<Title ID>/code.ips`
 
-- Shingeki no Kyojin: Jinrui Saigo no Tsubasa · [IPS](../patches/The-Last-Wings-of-Mankind.ips)
-- Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN · [IPS](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
-- Attack on Titan 2: Future Coordinates · [Asli](../patches/Attack-on-Titan-2-Future-Coordinates-Original.ips) / [Modifikasi](../patches/Attack-on-Titan-2-Future-Coordinates-Modified.ips)
+- Shingeki no Kyojin: Jinrui Saigo no Tsubasa · [Pembaruan](../patches/The-Last-Wings-of-Mankind.ips)
+- Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN · [Pembaruan](../patches/The-Last-Wings-of-Mankind-CHAIN.ips)
+- Attack on Titan 2: Future Coordinates · [Gim dasar](../patches/Attack-on-Titan-2-Future-Coordinates-Base.ips) / [Pembaruan](../patches/Attack-on-Titan-2-Future-Coordinates-Update.ips)
 
 <a name="faq"></a>
 
@@ -34,13 +34,13 @@ Tutup emulator dan simpan satu IPS sebagai code.ips di folder pengguna. Jangan g
 
 ## Kompatibilitas
 
-- Untuk Future Coordinates gunakan IPS Asli dengan program asli. IPS lainnya dan alat ini hanya mendukung program modifikasi yang diuji.
+- Pilih sesuai program yang dimuat. Terjemahan teks dan gambar saja dapat memakai IPS yang sama. Hanya Future Coordinates yang menyediakan IPS untuk gim dasar. Alat ROM memerlukan tata letak pembaruan terintegrasi yang diuji. Pembaruan terpisah bisa menimpa perbaikan.
 
-| 3DS | Title ID | ROM / IPS |
+| 3DS | Title ID | IPS |
 |---|---|---|
-| Shingeki no Kyojin: Jinrui Saigo no Tsubasa | 00040000000DF800 | Patcher.html / IPS |
-| Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN | 0004000000134500 | Patcher.html / IPS |
-| Attack on Titan 2: Future Coordinates | 00040000001AA200 | Patcher.html / IPS |
+| Shingeki no Kyojin: Jinrui Saigo no Tsubasa | 00040000000DF800 | Pembaruan |
+| Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN | 0004000000134500 | Pembaruan |
+| Attack on Titan 2: Future Coordinates | 00040000001AA200 | Gim dasar / Pembaruan |
 
 - Adegan awal diuji di Windows dengan Citra Nightly 2104 diagnostik dan Vulkan. Android, MMJ, Azahar dan OpenGL belum diuji. Jangan pasang di 3DS asli.
 

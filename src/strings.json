@@ -2,7 +2,7 @@
   "en": [
     "English",
     "Offline ROM patcher",
-    "Select the game, then open the ROM and save a new copy.",
+    "Select the game, then open the ROM and save a new copy. The ROM tool needs the tested integrated update layout. A separately installed update can override it.",
     "For emulators only. Do not install on a 3DS.",
     "Choose ROM",
     "Choose a game",
@@ -14,7 +14,7 @@
   "zh-Hans": [
     "简体中文",
     "离线 ROM 补丁工具",
-    "先选游戏，再打开 ROM，另存修正版。",
+    "先选游戏，再打开 ROM，另存修正版。离线工具只测过已整合更新的 ROM。模拟器另装的更新可能覆盖内置修复。",
     "仅供模拟器使用，请勿安装到 3DS 实机。",
     "选择 ROM",
     "选择游戏",
@@ -26,7 +26,7 @@
   "zh-Hant": [
     "繁體中文",
     "離線 ROM 修補工具",
-    "選擇遊戲，開啟 ROM，再另存修正版。",
+    "選擇遊戲，開啟 ROM，再另存修正版。離線工具僅適用於已測試的整合更新檔案配置。另裝的更新可能會覆蓋內建修正。",
     "僅供模擬器使用，請勿安裝至 3DS 主機。",
     "選擇 ROM",
     "選擇遊戲",
@@ -38,7 +38,7 @@
   "ja": [
     "日本語",
     "オフライン ROM パッチャー",
-    "ゲームを選び、ROM を開いて別名で保存します。",
+    "ゲームを選び、ROM を開いて別名で保存します。ROM ツールは検証済みの更新統合済み構成専用です。別途導入した更新が優先される場合があります。",
     "エミュレーター専用です。3DS 実機では使用しないでください。",
     "ROM を選択",
     "ゲームを選択",
@@ -50,7 +50,7 @@
   "ko": [
     "한국어",
     "오프라인 ROM 패치 도구",
-    "게임을 선택하고 ROM을 연 뒤 새 파일로 저장하세요.",
+    "게임을 선택하고 ROM을 연 뒤 새 파일로 저장하세요. ROM 도구는 테스트한 업데이트 통합 구조 전용입니다. 별도 업데이트가 우선될 수 있습니다.",
     "에뮬레이터 전용이며 3DS 실기에서는 사용하지 마세요.",
     "ROM 선택",
     "게임 선택",
@@ -62,7 +62,7 @@
   "es": [
     "Español",
     "Parcheador de ROM sin conexión",
-    "Elige el juego, abre la ROM y guarda una copia.",
+    "Elige el juego, abre la ROM y guarda una copia. La herramienta requiere la estructura probada con actualización integrada. Una actualización aparte puede anular el cambio.",
     "Solo para emuladores. No lo instales en una consola 3DS.",
     "Elegir ROM",
     "Elige un juego",
@@ -74,7 +74,7 @@
   "pt-BR": [
     "Português (Brasil)",
     "Aplicador de patches offline",
-    "Escolha o jogo, abra a ROM e salve uma cópia.",
+    "Escolha o jogo, abra a ROM e salve uma cópia. A ferramenta exige a estrutura testada com atualização integrada. Uma atualização separada pode substituir a correção.",
     "Uso exclusivo em emuladores. Não instale no console 3DS.",
     "Escolher ROM",
     "Escolha o jogo",
@@ -86,7 +86,7 @@
   "fr": [
     "Français",
     "Correctif de ROM hors ligne",
-    "Choisissez le jeu, ouvrez la ROM et enregistrez une copie.",
+    "Choisissez le jeu, ouvrez la ROM et enregistrez une copie. L’outil exige la structure testée avec mise à jour intégrée. Une mise à jour séparée peut remplacer le correctif.",
     "Réservé aux émulateurs. Ne pas installer sur une console 3DS.",
     "Choisir la ROM",
     "Choisir un jeu",
@@ -98,7 +98,7 @@
   "de": [
     "Deutsch",
     "ROM offline patchen",
-    "Spiel wählen, ROM öffnen und Kopie speichern.",
+    "Spiel wählen, ROM öffnen und Kopie speichern. Das ROM-Tool erfordert das getestete Layout mit integriertem Update. Ein separates Update kann die Korrektur verdrängen.",
     "Nur für Emulatoren. Nicht auf einem 3DS installieren.",
     "ROM wählen",
     "Spiel wählen",
@@ -110,7 +110,7 @@
   "it": [
     "Italiano",
     "Patcher ROM offline",
-    "Scegli il gioco, apri la ROM e salva una copia.",
+    "Scegli il gioco, apri la ROM e salva una copia. Lo strumento richiede la struttura provata con aggiornamento integrato. Un aggiornamento separato può sostituire la correzione.",
     "Solo per emulatori. Non installare sulla console 3DS.",
     "Scegli ROM",
     "Scegli il gioco",
@@ -122,7 +122,7 @@
   "id": [
     "Bahasa Indonesia",
     "Pemasang patch ROM luring",
-    "Pilih gim, buka ROM, lalu simpan salinan.",
+    "Pilih gim, buka ROM, lalu simpan salinan. Alat ROM memerlukan tata letak pembaruan terintegrasi yang diuji. Pembaruan terpisah bisa menimpa perbaikan.",
     "Khusus emulator. Jangan pasang di konsol 3DS.",
     "Pilih ROM",
     "Pilih gim",
