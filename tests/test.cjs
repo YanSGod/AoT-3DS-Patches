@@ -31,10 +31,10 @@ test('block verification, copy semantics and rejection',async()=>{
 
 test('public build labels use game names and language only',()=>{
  for(const p of profiles){
-  assert.match(p.title,/^[A-Z]+$/)
+  assert.equal(p.title,require('../src/titles.json').en[p.id])
   assert.match(p.id,/^[a-z]+$/)
  }
- for(const name of require('node:fs').readdirSync('patches'))assert.match(name,/^[A-Z]+-(JP|ZH)\.ips$/)
+ for(const name of require('node:fs').readdirSync('patches'))assert.match(name,/^[A-Za-z2-]+-(Japanese|Chinese)\.ips$/)
 })
 
 const chooseLanguage=require('../src/locale.cjs')
@@ -51,5 +51,26 @@ test('language priority and fallback',()=>{
   const s=require('node:fs').readFileSync(f,'utf8')
   assert(s.includes('navigator.languages')&&s.includes('function chooseLanguage'))
   new Function(s.split('<script>')[1].split('</script>')[0])
+ }
+})
+test('every locale identifies all editions and links the correct IPS',()=>{
+ const fs=require('node:fs'),names=require('../src/titles.json'),editions=require('../src/editions.json')
+ const read=f=>fs.readFileSync(f,'utf8')
+ assert.deepEqual(Object.keys(names).sort(),Object.keys(dict).sort())
+ assert.equal(new Set(editions.map(e=>e.file)).size,4)
+ for(const [code,t] of Object.entries(names)){
+  const md=read('docs/'+code+'.md')
+  assert.equal(t.chain,t.wings+' CHAIN')
+  assert.match(t.coordinates,/[2２]/)
+  for(const p of editions){
+   const title=t[p.key]
+   assert(title&&title.length>8&&t[p.variant])
+   assert(md.includes('['+title+'](../patches/'+p.file+') — '+t[p.variant]))
+   assert(read('README.md').includes('](patches/'+p.file+')'))
+   assert(read('docs/index.html').includes(title))
+   assert(read('Patcher.html').includes(title))
+   assert.equal(p.tid,profiles.find(x=>x.id===p.key).tid)
+   assert.equal(read('patches/'+p.file).slice(0,5),'PATCH')
+  }
  }
 })

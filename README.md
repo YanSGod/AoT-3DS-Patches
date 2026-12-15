@@ -14,22 +14,24 @@ Offline tools for the first mission rendering problems in three Attack on Titan 
 2. Choose your own matching .3ds or .cci file. Every 16 MiB block is checked locally with SHA-256. No network requests. A mismatch stops processing. The file name alone does not establish compatibility.
 3. Save the fixed copy under a new name, keeping the original. Allow at least 2 GB free. Start from a cold boot without other patches. To roll back, open the original. Keep a separate backup of your save.
 
-**The interface language does not change the game language.** Only the three listed Chinese translations of Japanese builds are supported by the ROM tool. The Japanese MNZ file has a separate IPS option. Neither US nor European Humanity in Chains has been verified.
+**The interface language does not change the game language.** Only the three listed Chinese translations of Japanese builds are supported by the ROM tool. The original Japanese edition of *Attack on Titan 2: Future Coordinates* has a separate IPS option. Neither US nor European Humanity in Chains has been verified.
 
-| Build | Title ID | Tested scene | External IPS |
+[Game names and regional references](docs/titles.md)
+
+| Game | Edition | Title ID | External patch |
 |---|---|---|---|
-| Last Wings of Humanity · LWC ZH | 00040000000DF800 | Eren in the first wall scene | [LWC](patches/LWC-ZH.ips) |
-| Last Wings of Humanity CHAIN · ZH | 0004000000134500 | Same scene | [CHAIN](patches/CHAIN-ZH.ips) |
-| Future Coordinates · MNZ ZH | 00040000001AA200 | Mission preview and city | [MNZ ZH](patches/MNZ-ZH.ips) |
-| Future Coordinates · MNZ JP | 00040000001AA200 | Mission preview and city | [MNZ JP](patches/MNZ-JP.ips) |
+| Attack on Titan: The Last Wings of Mankind | Japanese release · Chinese fan translation | `00040000000DF800` | [IPS](patches/The-Last-Wings-of-Mankind-Chinese.ips) |
+| Attack on Titan: The Last Wings of Mankind CHAIN | Japanese release · Chinese fan translation | `0004000000134500` | [IPS](patches/The-Last-Wings-of-Mankind-CHAIN-Chinese.ips) |
+| Attack on Titan 2: Future Coordinates | Japanese release · Chinese fan translation | `00040000001AA200` | [IPS](patches/Attack-on-Titan-2-Future-Coordinates-Chinese.ips) |
+| Attack on Titan 2: Future Coordinates | Japanese release · Original Japanese | `00040000001AA200` | [IPS](patches/Attack-on-Titan-2-Future-Coordinates-Japanese.ips) |
 
-![Left column shows fallback and right column shows automatic correction. From top to bottom MNZ, LWC and CHAIN.](docs/compare.png)
+![Left column shows fallback and right column shows automatic correction. From top to bottom Future Coordinates, The Last Wings of Mankind and CHAIN.](docs/compare.png)
 
-Left shows the fallback control. Right shows the automatic patch. Images are game captures for comparison. From top to bottom, Future Coordinates, Last Wings of Humanity and CHAIN.
+Left shows the fallback control. Right shows the automatic patch. Images are game captures for comparison. From top to bottom, Future Coordinates, The Last Wings of Mankind and CHAIN.
 
 ## IPS
 
-Use **one method only**. IPS is a separate emulator modification. It does not check your version or include the automatic environment check. Match the entire input hash below. The two MNZ builds share an ID but require different patches.
+Use **one method only**. IPS is a separate emulator modification. It does not check your version or include the automatic environment check. Match the entire input hash below. The two Future Coordinates editions share an ID but require different patches.
 
 - **PC** — Close the emulator. In the emulator user directory, put the matching IPS at `load/mods/<Title ID>/code.ips`. Rename the downloaded patch to `code.ips`. Do not overwrite existing code patches or combine with an ExeFS override.
 - **Android** — Use the emulator's selected user folder if the build supports IPS. Create the same relative path. Restart normally without a save state. No CIA installation. If the mobile browser cannot handle a large copy, patch on desktop first. Android loading and rendering still need device testing.
@@ -40,19 +42,19 @@ Tested on Windows with local Citra Nightly 2104 diagnostic builds using Vulkan. 
 ## SHA-256
 
 ```text
-MNZ ZH
+Attack on Titan 2: Future Coordinates — Japanese release · Chinese fan translation
 Input   45ed50c92acaedaf48dc9f4804a5c37e2fbabe2e9fa7f5e159193156eea06b05
 Output  c52fdbec275ead5424d69a68b83ff04f4785de2937b8e22336ff1109021feaf0
 
-LWC ZH
+Attack on Titan: The Last Wings of Mankind — Japanese release · Chinese fan translation
 Input   7a570039131979ade128d4a5ce9b014790af216b837cc9971fb3441ec64e7980
 Output  be65eba08ed274d4497e666ec8664c059dc0fa6af71feb9ea8fc5908a228169b
 
-CHAIN ZH
+Attack on Titan: The Last Wings of Mankind CHAIN — Japanese release · Chinese fan translation
 Input   7e3bc306ebf9331765c1d1b7dc54f9abade956a543743d067af22976055f69d4
 Output  b6a588e1505c05caea2ca047131ad767b0981a677dfd1dc5e8c22ea54984ba41
 
-MNZ JP (IPS only)
+Attack on Titan 2: Future Coordinates — Japanese release · Original Japanese (IPS only)
 Input   e875ec676fbb7e159246562e533ba45a7c8ae653e756d147a6548129326400f4
 ```
 

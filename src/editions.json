@@ -1,0 +1,26 @@
+[
+  {
+    "key": "wings",
+    "tid": "00040000000DF800",
+    "file": "The-Last-Wings-of-Mankind-Chinese.ips",
+    "variant": "cn"
+  },
+  {
+    "key": "chain",
+    "tid": "0004000000134500",
+    "file": "The-Last-Wings-of-Mankind-CHAIN-Chinese.ips",
+    "variant": "cn"
+  },
+  {
+    "key": "coordinates",
+    "tid": "00040000001AA200",
+    "file": "Attack-on-Titan-2-Future-Coordinates-Chinese.ips",
+    "variant": "cn"
+  },
+  {
+    "key": "coordinates",
+    "tid": "00040000001AA200",
+    "file": "Attack-on-Titan-2-Future-Coordinates-Japanese.ips",
+    "variant": "jp"
+  }
+]

@@ -8,17 +8,18 @@
 <h1 data-i="0">Rendering fixes</h1>
 <noscript><a href="https://github.com/YanSGod/AoT-3DS-Rendering-Fix#readme">English · GitHub</a></noscript>
 <aside data-i="1"></aside>
-<article><b>LWC · CHAIN · MNZ　/　ZH</b>
+<article><b id="edition"></b><ul id="titles"></ul>
 <p data-i="2"></p><p data-i="3"></p>
 <a class="cta" data-i="4" href="https://github.com/YanSGod/releases/download/v0.1.0-beta/Patcher.html"></a>
 <p data-i="5"></p></article>
 <nav><b>IPS</b><a data-i="6" href="https://github.com/YanSGod/AoT-3DS-Rendering-Fix#sha-256"></a></nav>
 <p data-i="7"></p><code>load/mods/&lt;Title ID&gt;/code.ips</code>
-<p data-i="8"></p><p data-i="9"></p>
-<img src="compare.png" alt="MNZ · LWC · CHAIN">
+<ul id="ips"></ul><p data-i="8"></p><p data-i="9"></p>
+<img src="compare.png" alt="Future Coordinates · The Last Wings of Mankind · CHAIN">
 <footer><nav><a href="https://github.com/YanSGod/AoT-3DS-Rendering-Fix">GitHub</a><a href="https://github.com/YanSGod/releases/tag/v0.1.0-beta">v0.1.0-beta</a></nav></footer>
 <script>
 __LOCALE__
+const names=__NAMES__,editions=__EDITIONS__;
 const translations=__GUIDE__;
 const menu=document.getElementById('language');
 for(const [key,row] of Object.entries(translations))menu.add(new Option(row[0],key));
@@ -27,6 +28,21 @@ menu.value=chooseLanguage([selected,...(navigator.languages||[]),navigator.langu
 function display(){
  const [name,...labels]=translations[menu.value];
  document.documentElement.lang=menu.value;
+ const titles=names[menu.value];
+ document.getElementById('edition').textContent=titles.cn;
+ const games=document.getElementById('titles'),links=document.getElementById('ips');
+ games.replaceChildren();links.replaceChildren();
+ for(const p of editions){
+  const name=titles[p.key];
+  if(p.variant==='cn'){
+   const item=document.createElement('li');item.textContent=name;games.append(item);
+  }
+  const li=document.createElement('li'),a=document.createElement('a');
+  a.href='https://github.com/YanSGod/AoT-3DS-Rendering-Fix/raw/refs/heads/main/patches/'+p.file;
+  a.textContent=name+' — '+titles[p.variant];
+  li.append(a,document.createElement('br'),p.tid+(p.variant==='jp'?' · '+titles.ips:''));
+  links.append(li);
+ }
  document.title='AoT 3DS · '+labels[0];
  document.querySelectorAll('[data-i]').forEach(el=>el.textContent=labels[+el.dataset.i]);
 }

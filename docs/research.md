@@ -1,6 +1,6 @@
 # What the patches change
 
-## Last Wings and CHAIN
+## Attack on Titan: The Last Wings of Mankind / CHAIN
 
 In the opening wall scene, bright rectangles cover Eren's mouth and hair. A 256 × 512 intermediate texture receives five reductions. The last three regions are blended back into the main frame. Removing all three passes hides the defect but also loses bloom. We keep all three.
 
@@ -8,7 +8,7 @@ The Vulkan sampler in the tested build uses maxLod zero for a single level. That
 
 At capture group 188 the 264 × 240 RGB region matched the IPS with the automatic build and matched the original with the fallback control for both games. Later groups 206 and 220 differed between runs. These are scene samples, not whole-game equivalence.
 
-## Future Coordinates
+## Attack on Titan 2: Future Coordinates
 
 In this scene the auxiliary pass has a null depth pointer, but the emulator can retain the previous depth binding. The original preview-only workaround failed in the city. For the matching auxiliary color target the patch substitutes a zero-depth binding for the secondary render-buffer dimension command. On the matching main target it restores physical depth 0x18300000. The primary size command remains. This depends on emulator behavior.
 
@@ -31,4 +31,4 @@ cmake -S . -B build -G Ninja
 cmake --build build --target citra
 ```
 
-MNZ-Vulkan is title-specific. The sampler and weighted Max SPIR-V experiments match graphics state across titles and need wider regression tests. The latter scales source RGB by source alpha before Max and leaves alpha intact. Neither renderer modification is required for the ROM tool. No Azahar port is claimed.
+Future-Coordinates-Vulkan is title-specific. The sampler and weighted Max SPIR-V experiments match graphics state across titles and need wider regression tests. The latter scales source RGB by source alpha before Max and leaves alpha intact. Neither renderer modification is required for the ROM tool. No Azahar port is claimed.
