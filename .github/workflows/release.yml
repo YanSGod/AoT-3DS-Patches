@@ -29,7 +29,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          zip -q -r AoT-IPS.zip patches README.md docs
+          zip -q -r AoT-IPS.zip patches README.md docs Patcher.html CHANGELOG.md LICENSE
           sha256sum AoT-IPS.zip Patcher.html > SHA256SUMS
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             gh release upload "$GITHUB_REF_NAME" Patcher.html AoT-IPS.zip SHA256SUMS --clobber

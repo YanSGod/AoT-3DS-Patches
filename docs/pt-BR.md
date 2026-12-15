@@ -2,6 +2,8 @@
 
 # Aplicador de patches offline
 
+[Perguntas e soluções](#faq) · [Compatibilidade](#compatibility) · [Remoção e restauração](#recovery) · [Causas das falhas gráficas](#rendering) · [Problemas conhecidos e planos](#roadmap)
+
 **O SHA-256 do arquivo deve corresponder ao indicado. Uso exclusivo em emuladores. Não instale no console 3DS.**
 
 - **Attack on Titan: Last Wings of Humanity** · `00040000000DF800`
@@ -26,3 +28,53 @@ Outra opção é conferir o SHA-256, fechar o emulador e colocar o IPS correspon
 ⚠ Arquivo incompatível, modificado ou já corrigido. Confira a versão. Falha na leitura ou verificação. Tente um navegador atualizado no computador.
 
 [SHA-256](../README.md#sha-256) · [IPS](../README.md#ips)
+
+<a name="faq"></a>
+
+## Perguntas e soluções
+
+- Arquivo recusado? Confira o SHA-256 completo do .3ds ou .cci original. Não reaplique o patch nem troque a extensão de um CIA.
+- Nada mudou? Use só um método. Para IPS, confira `load/mods/<Title ID>/code.ips` na pasta do usuário e procure “patching code.bin” no log. Reinicie sem carregar estados.
+- O Android dispensa a instalação de CIA. Se faltar memória, crie a cópia no PC. Verifique se o emulador aceita IPS.
+
+<a name="compatibility"></a>
+
+## Compatibilidade
+
+- A tabela mostra os 8 primeiros caracteres do SHA-256 original. Compare os 64. Mesmo Title ID não garante compatibilidade com outros arquivos.
+
+| 3DS | SHA-256 | Patcher.html / IPS |
+|---|---|---|
+| Attack on Titan: Last Wings of Humanity | 7a570039 | Patcher.html / IPS |
+| Attack on Titan: Last Wings of Humanity CHAIN | 7e3bc306 | Patcher.html / IPS |
+| Attack on Titan 2: Future Coordinates | 45ed50c9 | Patcher.html / IPS |
+| Attack on Titan 2: Future Coordinates | e875ec67 | Somente IPS |
+
+- Início testado no Windows com Citra Nightly 2104 de diagnóstico e Vulkan. Android, MMJ, Azahar e OpenGL ainda sem validação. Não instale no 3DS físico.
+
+[SHA-256](https://github.com/YanSGod/AoT-3DS-Rendering-Fix#sha-256)
+
+<a name="recovery"></a>
+
+## Remoção e restauração
+
+- Feche o emulador e faça backup das partidas. Abra a ROM original e guarde a cópia corrigida até confirmar o funcionamento.
+- Para IPS, mova apenas o code.ips adicionado para fora de mods. Restaure o anterior se houver. Reinicie e carregue a partida pelo jogo. Preserve a pasta de saves.
+
+<a name="rendering"></a>
+
+## Causas das falhas gráficas
+
+- No primeiro jogo e em CHAIN, o filtro de redução do brilho cria blocos no rosto de Eren. A filtragem linear mantém o brilho.
+- Na sequência, o buffer de profundidade anterior pode ocultar a cena. O patch o desvincula na etapa auxiliar e o restaura na principal.
+
+[research.md](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/blob/main/docs/research.md)
+
+<a name="roadmap"></a>
+
+## Problemas conhecidos e planos
+
+- Pode haver névoa contra a luz. Emuladores não reconhecidos mantêm a renderização original. Missões posteriores ainda sem validação.
+- Vamos testar IPS no Android, Azahar no PC, OpenGL e outras missões. Informe cena, versão do emulador, GPU, resolução e método. Não envie jogos nem saves.
+
+[GitHub Issues](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/issues/new/choose)

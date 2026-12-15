@@ -6,6 +6,12 @@
 
 Offline tools for the first mission rendering problems in three Attack on Titan games. **Emulator preview · v0.1.0-beta**. Bring your own game file. No ROMs, translations, keys or saves are distributed.
 
+## Help
+
+[FAQ and troubleshooting](docs/en.md#faq) · [Compatibility](docs/en.md#compatibility) · [Removal and recovery](docs/en.md#recovery) · [Why rendering fails](docs/en.md#rendering) · [Known issues and roadmap](docs/en.md#roadmap)
+
+[常见问题与故障排查](docs/zh-Hans.md#faq) · [各版本兼容性列表](docs/zh-Hans.md#compatibility) · [卸载及恢复教程](docs/zh-Hans.md#recovery) · [渲染故障原理分析](docs/zh-Hans.md#rendering) · [已知问题与开发路线图](docs/zh-Hans.md#roadmap)
+
 ## Start here
 
 [Download the offline patcher](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.1.0-beta/Patcher.html) · [Source archive](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/archive/refs/heads/main.zip) · [Technical notes](docs/research.md)

@@ -2,6 +2,8 @@
 
 # 离线 ROM 修补工具
 
+[常见问题与故障排查](#faq) · [各版本兼容性列表](#compatibility) · [卸载及恢复教程](#recovery) · [渲染故障原理分析](#rendering) · [已知问题与开发路线图](#roadmap)
+
 **仅支持 SHA-256 校验值匹配的文件。仅供模拟器使用，请勿安装到 3DS 实机。**
 
 - **进击的巨人 ～人类最后之翼～** · `00040000000DF800`
@@ -26,3 +28,53 @@
 ⚠ 文件不匹配、已修改或已打补丁，请核对具体版本。 读取或校验失败，请改用新版电脑浏览器。
 
 [SHA-256](../README.md#sha-256) · [IPS](../README.md#ips)
+
+<a name="faq"></a>
+
+## 常见问题与故障排查
+
+- 提示文件不匹配？核对原始 .3ds 或 .cci 文件的完整 SHA-256。修正版不能重复打补丁，改扩展名也不能把 CIA 转成 .3ds。
+- 画面没变化？只保留一种修复方式。使用 IPS 时，检查模拟器用户目录下的 `load/mods/<Title ID>/code.ips`，再在日志中搜索“patching code.bin”。完全退出后重新启动，别读即时存档。
+- 手机要装 CIA 吗？不用。浏览器内存不足时可在电脑上生成修正版再传到手机。使用 IPS 前先确认模拟器支持加载。
+
+<a name="compatibility"></a>
+
+## 各版本兼容性列表
+
+- 下表只显示原文件 SHA-256 的前八位，选择前请核对全部 64 位。即使 Title ID 相同，未列出的文件也未经验证。
+
+| 3DS | SHA-256 | Patcher.html / IPS |
+|---|---|---|
+| 进击的巨人 ～人类最后之翼～ | 7a570039 | Patcher.html / IPS |
+| 进击的巨人 ～人类最后之翼～ CHAIN | 7e3bc306 | Patcher.html / IPS |
+| 进击的巨人 2 ～未来的坐标～ | 45ed50c9 | Patcher.html / IPS |
+| 进击的巨人 2 ～未来的坐标～ | e875ec67 | 仅限 IPS |
+
+- 已在 Windows 的 Citra Nightly 2104 诊断版上用 Vulkan 测试开场场景。Android、MMJ、Azahar 和 OpenGL 尚未验证。请勿安装到 3DS 实机。
+
+[SHA-256](https://github.com/YanSGod/AoT-3DS-Rendering-Fix#sha-256)
+
+<a name="recovery"></a>
+
+## 卸载及恢复教程
+
+- 完全退出模拟器并备份游戏存档。若使用修正版 ROM，改为打开保留的原文件，确认能正常进入游戏后再处理修正版。
+- 若使用 IPS，只把本次添加的 code.ips 移出 mods 目录。如曾替换旧文件，从备份还原。重新启动游戏，在游戏内读取存档确认进度，勿删除存档目录。
+
+<a name="rendering"></a>
+
+## 渲染故障原理分析
+
+- 初代和 CHAIN 在缩小辉光贴图时选错了过滤方式，亮块叠回画面后盖住艾伦的脸和头发。改用线性采样可以保留辉光。
+- 《未来的坐标》的辅助绘制可能沿用上一次的深度缓冲，遮挡场景。补丁在辅助绘制时解除深度绑定，回到主画面时恢复。
+
+[research.md](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/blob/main/docs/research.md)
+
+<a name="roadmap"></a>
+
+## 已知问题与开发路线图
+
+- 强逆光下仍可能有雾感。修正版 ROM 无法识别模拟器时会沿用原绘制方式。后续任务尚未全面验证。
+- 接下来测试 Android 加载 IPS、电脑版 Azahar、OpenGL 和后续任务。反馈请附具体场景、模拟器版本、显卡、分辨率和修复方式，勿上传游戏或存档。
+
+[GitHub Issues](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/issues/new/choose)

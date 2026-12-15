@@ -81,3 +81,21 @@ test('three games and four hash-matched IPS downloads in every locale',()=>{
   }
  }
 })
+
+test('all localized help links, sections and supported methods',()=>{
+ const fs=require('node:fs'),help=require('../src/help.json')
+ const web=fs.readFileSync('docs/index.html','utf8')
+ const root=fs.readFileSync('README.md','utf8')
+ for(const k of Object.keys(dict)){
+  const md=fs.readFileSync('docs/'+k+'.md','utf8')
+  const {headings,sections}=help[k]
+  assert.deepEqual(sections.map(x=>x.length),[3,2,2,2,2])
+  for(const [i,id] of ['faq','compatibility','recovery','rendering','roadmap'].entries()){
+   assert(md.includes('](#'+id+')')&&md.includes('<a name="'+id+'"></a>'))
+   assert(md.includes('## '+headings[i])&&web.includes(headings[i]))
+   if(k==='en'||k==='zh-Hans')assert(root.includes('docs/'+k+'.md#'+id))
+  }
+  for(const p of profiles)assert(md.includes('| '+p.input.slice(0,8)+' | Patcher.html / IPS |'))
+  assert(md.includes('| e875ec67 | '+require('../src/titles.json')[k].ips+' |'))
+ }
+})

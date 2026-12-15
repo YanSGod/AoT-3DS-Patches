@@ -1,0 +1,354 @@
+{
+  "en": {
+    "headings": [
+      "FAQ and troubleshooting",
+      "Compatibility",
+      "Removal and recovery",
+      "Why rendering fails",
+      "Known issues and roadmap"
+    ],
+    "sections": [
+      [
+        "File rejected? Check the full SHA-256 of the original .3ds or .cci. Do not patch a fixed copy again. Renaming a CIA will not convert it.",
+        "No visible change? Use one method. For IPS, check load/mods/<Title ID>/code.ips in the emulator user folder and look for “patching code.bin” in the log. Boot without a save state.",
+        "Android? No CIA installation is needed. If the browser runs out of memory, make the copy on a computer. IPS requires emulator support."
+      ],
+      [
+        "Input SHA-256 prefixes are shown below. Compare all 64 digits before choosing. An unlisted file is unverified even if the Title ID matches.",
+        "Opening scenes tested on Windows with Citra Nightly 2104 diagnostic builds and Vulkan. Android, MMJ, Azahar and OpenGL remain unverified. Do not install on a real 3DS."
+      ],
+      [
+        "Close the emulator and back up your saves. For a patched ROM, open the untouched original. Keep the fixed copy until the original loads correctly.",
+        "For IPS, move only the code.ips you added outside the mods folder. Restore any previous file from backup. Cold boot and check your in-game save. Keep the save folder intact."
+      ],
+      [
+        "In the first game and CHAIN, shrinking a glow texture with the wrong filter creates bright blocks on Eren’s face. Linear sampling preserves the glow.",
+        "In Future Coordinates, an auxiliary pass can inherit stale depth data and obscure the scene. The fix clears the depth binding for that pass and restores it for the main scene."
+      ],
+      [
+        "Strong backlight can still look hazy. Unrecognized emulators may keep the original rendering path. Later missions are unverified.",
+        "Next tests cover Android IPS loading, desktop Azahar, OpenGL and later missions. Report the exact scene, emulator build, GPU, resolution and method. Do not attach games or saves."
+      ]
+    ]
+  },
+  "zh-Hans": {
+    "headings": [
+      "常见问题与故障排查",
+      "各版本兼容性列表",
+      "卸载及恢复教程",
+      "渲染故障原理分析",
+      "已知问题与开发路线图"
+    ],
+    "sections": [
+      [
+        "提示文件不匹配？核对原始 .3ds 或 .cci 文件的完整 SHA-256。修正版不能重复打补丁，改扩展名也不能把 CIA 转成 .3ds。",
+        "画面没变化？只保留一种修复方式。使用 IPS 时，检查模拟器用户目录下的 load/mods/<Title ID>/code.ips，再在日志中搜索“patching code.bin”。完全退出后重新启动，别读即时存档。",
+        "手机要装 CIA 吗？不用。浏览器内存不足时可在电脑上生成修正版再传到手机。使用 IPS 前先确认模拟器支持加载。"
+      ],
+      [
+        "下表只显示原文件 SHA-256 的前八位，选择前请核对全部 64 位。即使 Title ID 相同，未列出的文件也未经验证。",
+        "已在 Windows 的 Citra Nightly 2104 诊断版上用 Vulkan 测试开场场景。Android、MMJ、Azahar 和 OpenGL 尚未验证。请勿安装到 3DS 实机。"
+      ],
+      [
+        "完全退出模拟器并备份游戏存档。若使用修正版 ROM，改为打开保留的原文件，确认能正常进入游戏后再处理修正版。",
+        "若使用 IPS，只把本次添加的 code.ips 移出 mods 目录。如曾替换旧文件，从备份还原。重新启动游戏，在游戏内读取存档确认进度，勿删除存档目录。"
+      ],
+      [
+        "初代和 CHAIN 在缩小辉光贴图时选错了过滤方式，亮块叠回画面后盖住艾伦的脸和头发。改用线性采样可以保留辉光。",
+        "《未来的坐标》的辅助绘制可能沿用上一次的深度缓冲，遮挡场景。补丁在辅助绘制时解除深度绑定，回到主画面时恢复。"
+      ],
+      [
+        "强逆光下仍可能有雾感。修正版 ROM 无法识别模拟器时会沿用原绘制方式。后续任务尚未全面验证。",
+        "接下来测试 Android 加载 IPS、电脑版 Azahar、OpenGL 和后续任务。反馈请附具体场景、模拟器版本、显卡、分辨率和修复方式，勿上传游戏或存档。"
+      ]
+    ]
+  },
+  "zh-Hant": {
+    "headings": [
+      "常見問題與疑難排解",
+      "各版本相容性列表",
+      "移除與還原教學",
+      "畫面異常的成因",
+      "已知問題與開發計畫"
+    ],
+    "sections": [
+      [
+        "檔案不符？請核對原始 .3ds 或 .cci 的完整 SHA-256。請勿重複套用修補程式，改副檔名也無法將 CIA 轉成 .3ds。",
+        "畫面沒變？只選一種修補方式。使用 IPS 時，檢查模擬器使用者目錄下的 load/mods/<Title ID>/code.ips，在日誌搜尋「patching code.bin」。完全關閉後重開，別讀取即時存檔。",
+        "手機需要安裝 CIA 嗎？不用。瀏覽器記憶體不足時，可在電腦產生修正版再傳到手機。使用 IPS 前請確認模擬器支援載入。"
+      ],
+      [
+        "下表僅列原始檔案 SHA-256 的前八碼，選擇前請比對完整 64 碼。即使 Title ID 相同，未列出的檔案仍未驗證。",
+        "已在 Windows 的 Citra Nightly 2104 診斷版使用 Vulkan 測試開場。Android、MMJ、Azahar 和 OpenGL 尚未驗證。請勿安裝到 3DS 主機。"
+      ],
+      [
+        "完全關閉模擬器並備份遊戲存檔。若使用修正版 ROM，請開啟保留的原始檔案，確認能正常進入遊戲後再處理修正版。",
+        "若使用 IPS，僅將這次新增的 code.ips 移出 mods 目錄。若曾取代舊檔，請從備份還原。重新啟動並在遊戲內讀取存檔確認進度，勿刪除存檔目錄。"
+      ],
+      [
+        "初代與 CHAIN 縮小光暈貼圖時選錯了濾鏡，亮塊疊回畫面後遮住艾連的臉與頭髮。線性取樣能保留光暈。",
+        "《未來的座標》的輔助繪製可能沿用先前的深度緩衝，遮住場景。修補程式在輔助繪製時解除深度綁定，回到主畫面時恢復。"
+      ],
+      [
+        "強烈逆光下仍可能有霧感。修正版 ROM 無法辨識模擬器時會沿用原繪製方式。後續任務尚未全面驗證。",
+        "接下來測試 Android 載入 IPS、電腦版 Azahar、OpenGL 和後續任務。回報請附場景、模擬器版本、顯示卡、解析度及修補方式，勿上傳遊戲或存檔。"
+      ]
+    ]
+  },
+  "ja": {
+    "headings": [
+      "よくある質問と対処法",
+      "対応一覧",
+      "削除と復元",
+      "描画不具合の原因",
+      "既知の問題と今後の予定"
+    ],
+    "sections": [
+      [
+        "ファイルが一致しない場合は元の .3ds または .cci の SHA-256 を確認してください。二重適用や CIA の拡張子変更は避けてください。",
+        "変化がない場合は修正方法を一つに絞ります。IPS はユーザーフォルダー内の load/mods/<Title ID>/code.ips とログの「patching code.bin」を確認し、ステートを使わず再起動します。",
+        "Android で CIA のインストールは不要です。メモリ不足なら PC で修正版を作成します。IPS には対応エミュレーターが必要です。"
+      ],
+      [
+        "表は元ファイルの SHA-256 の先頭 8 桁です。全 64 桁を照合してください。Title ID が同じでも表にないファイルは未確認です。",
+        "Windows の Citra Nightly 2104 診断版と Vulkan で冒頭を確認。Android、MMJ、Azahar、OpenGL は未確認です。3DS 実機では使用しないでください。"
+      ],
+      [
+        "エミュレーターを終了し、セーブデータをバックアップします。ROM の場合は元のファイルを起動し、動作確認まで修正版を残します。",
+        "IPS は今回追加した code.ips だけを mods の外へ移し、以前のファイルがあれば復元します。再起動後、ゲーム内でセーブを読み込みます。セーブフォルダーは削除しないでください。"
+      ],
+      [
+        "初代と CHAIN では光彩の縮小時に不適切なフィルターが使われ、エレンの顔に明るいブロックが重なります。線形補間で光彩を残します。",
+        "『未来の座標』では補助描画に前の深度バッファが残り、場面が隠れることがあります。補助描画で深度の割り当てを解除し、主描画で戻します。"
+      ],
+      [
+        "強い逆光ではかすみが残ります。未認識のエミュレーターでは元の描画に戻ります。後半の任務は未確認です。",
+        "今後は Android の IPS 読み込み、PC 版 Azahar、OpenGL、後半の任務を検証します。報告には場面、エミュレーターの版、GPU、解像度、適用方法を記し、ゲームやセーブは添付しないでください。"
+      ]
+    ]
+  },
+  "ko": {
+    "headings": [
+      "자주 묻는 질문과 해결 방법",
+      "호환성 목록",
+      "제거 및 복구",
+      "렌더링 오류 원인",
+      "알려진 문제와 개발 계획"
+    ],
+    "sections": [
+      [
+        "파일이 거부되면 원본 .3ds 또는 .cci의 전체 SHA-256을 확인하세요. 중복 적용하거나 CIA의 확장자만 바꾸지 마세요.",
+        "변화가 없으면 한 가지 방법만 사용하세요. IPS는 사용자 폴더의 load/mods/<Title ID>/code.ips와 로그의 “patching code.bin”을 확인하고 상태 저장을 불러오지 말고 재시작하세요.",
+        "Android에서 CIA 설치는 필요 없습니다. 메모리가 부족하면 PC에서 사본을 만드세요. IPS 지원 여부도 확인하세요."
+      ],
+      [
+        "표에는 원본 SHA-256 앞 8자리만 표시됩니다. 전체 64자리를 비교하세요. Title ID가 같아도 목록에 없는 파일은 미검증입니다.",
+        "Windows Citra Nightly 2104 진단 빌드와 Vulkan으로 도입부만 확인했습니다. Android, MMJ, Azahar, OpenGL은 미검증입니다. 3DS 실기에는 설치하지 마세요."
+      ],
+      [
+        "에뮬레이터를 종료하고 저장 데이터를 백업하세요. ROM은 원본을 실행하고 정상 작동할 때까지 수정본을 보관하세요.",
+        "IPS는 추가한 code.ips만 mods 밖으로 옮기세요. 기존 파일은 백업에서 복원하고 재시작 후 게임 안에서 저장을 불러오세요. 저장 폴더를 삭제하지 마세요."
+      ],
+      [
+        "첫 작품과 CHAIN은 광원 효과 축소 시 필터 선택 오류로 에렌의 얼굴에 밝은 블록이 생깁니다. 선형 필터링으로 광원 효과를 유지합니다.",
+        "후속작은 보조 렌더링에 이전 깊이 버퍼가 남아 화면을 가릴 수 있습니다. 보조 단계에서 깊이 연결을 풀고 주 단계에서 복원합니다."
+      ],
+      [
+        "강한 역광에서 안개가 남을 수 있습니다. 미인식 환경에서는 원래 렌더링을 유지합니다. 후반 임무는 미검증입니다.",
+        "Android IPS 로딩, PC Azahar, OpenGL, 후반 임무를 테스트할 예정입니다. 장면, 버전, GPU, 해상도, 적용 방식을 알려 주세요. 게임 및 저장 파일은 첨부하지 마세요."
+      ]
+    ]
+  },
+  "es": {
+    "headings": [
+      "Preguntas y soluciones",
+      "Compatibilidad",
+      "Desinstalación y recuperación",
+      "Causas gráficas",
+      "Problemas conocidos y próximos pasos"
+    ],
+    "sections": [
+      [
+        "¿Archivo rechazado? Comprueba el SHA-256 completo del .3ds o .cci original. No apliques el parche dos veces ni cambies la extensión de un CIA.",
+        "¿Sin cambios? Usa un solo método. Para IPS, revisa load/mods/<Title ID>/code.ips en la carpeta de usuario y busca «patching code.bin» en el registro. Reinicia sin cargar estados.",
+        "Android no requiere instalar un CIA. Si falta memoria, crea la copia en un PC. Comprueba que el emulador admita IPS."
+      ],
+      [
+        "Se muestran los primeros 8 caracteres del SHA-256 original. Compara los 64. Un Title ID idéntico no garantiza compatibilidad con otros archivos.",
+        "Inicio probado en Windows con Citra Nightly 2104 de diagnóstico y Vulkan. Android, MMJ, Azahar y OpenGL sin verificar. No instalar en una 3DS real."
+      ],
+      [
+        "Cierra el emulador y guarda una copia de tus partidas. Abre la ROM original y conserva la modificada hasta confirmar que funciona.",
+        "Para IPS, mueve solo el code.ips añadido fuera de mods. Restaura el anterior si lo había. Reinicia y carga la partida desde el juego. Conserva la carpeta de partidas."
+      ],
+      [
+        "En el primer juego y CHAIN, el filtro de reducción del resplandor produce bloques en la cara de Eren. El filtrado lineal conserva el brillo.",
+        "En la secuela, el búfer de profundidad anterior puede ocultar la escena. Se desvincula en el pase auxiliar y se restaura en el principal."
+      ],
+      [
+        "Puede quedar neblina a contraluz. En emuladores no reconocidos se mantiene el renderizado original. Faltan pruebas en misiones posteriores.",
+        "Probaremos IPS en Android, Azahar para PC, OpenGL y más misiones. Indica escena, versión del emulador, GPU, resolución y método. No adjuntes juegos ni partidas."
+      ]
+    ]
+  },
+  "pt-BR": {
+    "headings": [
+      "Perguntas e soluções",
+      "Compatibilidade",
+      "Remoção e restauração",
+      "Causas das falhas gráficas",
+      "Problemas conhecidos e planos"
+    ],
+    "sections": [
+      [
+        "Arquivo recusado? Confira o SHA-256 completo do .3ds ou .cci original. Não reaplique o patch nem troque a extensão de um CIA.",
+        "Nada mudou? Use só um método. Para IPS, confira load/mods/<Title ID>/code.ips na pasta do usuário e procure “patching code.bin” no log. Reinicie sem carregar estados.",
+        "O Android dispensa a instalação de CIA. Se faltar memória, crie a cópia no PC. Verifique se o emulador aceita IPS."
+      ],
+      [
+        "A tabela mostra os 8 primeiros caracteres do SHA-256 original. Compare os 64. Mesmo Title ID não garante compatibilidade com outros arquivos.",
+        "Início testado no Windows com Citra Nightly 2104 de diagnóstico e Vulkan. Android, MMJ, Azahar e OpenGL ainda sem validação. Não instale no 3DS físico."
+      ],
+      [
+        "Feche o emulador e faça backup das partidas. Abra a ROM original e guarde a cópia corrigida até confirmar o funcionamento.",
+        "Para IPS, mova apenas o code.ips adicionado para fora de mods. Restaure o anterior se houver. Reinicie e carregue a partida pelo jogo. Preserve a pasta de saves."
+      ],
+      [
+        "No primeiro jogo e em CHAIN, o filtro de redução do brilho cria blocos no rosto de Eren. A filtragem linear mantém o brilho.",
+        "Na sequência, o buffer de profundidade anterior pode ocultar a cena. O patch o desvincula na etapa auxiliar e o restaura na principal."
+      ],
+      [
+        "Pode haver névoa contra a luz. Emuladores não reconhecidos mantêm a renderização original. Missões posteriores ainda sem validação.",
+        "Vamos testar IPS no Android, Azahar no PC, OpenGL e outras missões. Informe cena, versão do emulador, GPU, resolução e método. Não envie jogos nem saves."
+      ]
+    ]
+  },
+  "fr": {
+    "headings": [
+      "Questions et dépannage",
+      "Compatibilité",
+      "Désinstallation et restauration",
+      "Origine des défauts graphiques",
+      "Problèmes connus et feuille de route"
+    ],
+    "sections": [
+      [
+        "Fichier refusé ? Vérifiez le SHA-256 complet du .3ds ou .cci original. Évitez une seconde application ou le renommage d’un CIA.",
+        "Aucun effet ? Gardez une seule méthode. Pour IPS, vérifiez load/mods/<Title ID>/code.ips dans le dossier utilisateur et cherchez « patching code.bin » dans le journal. Redémarrez sans charger d’état.",
+        "Android ne nécessite aucune installation CIA. En cas de mémoire insuffisante, créez la copie sur PC. Vérifiez la prise en charge IPS."
+      ],
+      [
+        "Seuls les 8 premiers caractères du SHA-256 original figurent ici. Comparez les 64. Un Title ID identique ne garantit rien pour les autres fichiers.",
+        "Début testé sous Windows avec Citra Nightly 2104 de diagnostic et Vulkan. Android, MMJ, Azahar et OpenGL restent à vérifier. Ne pas installer sur une vraie 3DS."
+      ],
+      [
+        "Fermez l’émulateur et sauvegardez vos parties ailleurs. Lancez la ROM d’origine et gardez la copie corrigée jusqu’à confirmation.",
+        "Pour IPS, sortez de mods uniquement le code.ips ajouté. Restaurez le précédent si nécessaire. Redémarrez et chargez la partie depuis le jeu. Conservez les sauvegardes."
+      ],
+      [
+        "Dans le premier jeu et CHAIN, le filtre de réduction du halo crée des blocs sur le visage d’Eren. Le filtrage linéaire préserve le halo.",
+        "Dans la suite, un ancien tampon de profondeur peut masquer la scène. Le correctif le détache pour la passe auxiliaire et le rétablit pour la passe principale."
+      ],
+      [
+        "Un voile reste possible à contre-jour. Les émulateurs non reconnus conservent le rendu initial. Les missions suivantes restent à vérifier.",
+        "Prochains essais sur Android avec IPS, Azahar sur PC, OpenGL et les missions suivantes. Précisez scène, version, GPU, résolution et méthode sans joindre de jeu ni de sauvegarde."
+      ]
+    ]
+  },
+  "de": {
+    "headings": [
+      "Häufige Fragen und Fehlerbehebung",
+      "Kompatibilität",
+      "Entfernen und Wiederherstellen",
+      "Ursachen der Grafikfehler",
+      "Bekannte Probleme und Ausblick"
+    ],
+    "sections": [
+      [
+        "Datei abgelehnt? Den vollständigen SHA-256-Wert der ursprünglichen .3ds oder .cci prüfen. Nicht zweimal patchen oder eine CIA umbenennen.",
+        "Keine Änderung? Nur eine Methode verwenden. Für IPS im Benutzerordner load/mods/<Title ID>/code.ips prüfen und im Protokoll nach „patching code.bin“ suchen. Ohne Speicherabbild neu starten.",
+        "Android braucht keine CIA-Installation. Bei Speichermangel die Kopie am PC erstellen. IPS-Unterstützung prüfen."
+      ],
+      [
+        "Die Tabelle zeigt die ersten 8 Zeichen des ursprünglichen SHA-256-Werts. Alle 64 vergleichen. Gleiche Title ID garantiert keine Unterstützung anderer Dateien.",
+        "Spielanfang unter Windows mit Citra Nightly 2104 (Diagnoseversion) und Vulkan getestet. Android, MMJ, Azahar und OpenGL ungeprüft. Nicht auf einem echten 3DS installieren."
+      ],
+      [
+        "Emulator schließen und Spielstände sichern. Original-ROM starten und die korrigierte Kopie bis zur erfolgreichen Prüfung behalten.",
+        "Bei IPS nur die hinzugefügte code.ips aus mods verschieben. Vorherige Datei ggf. wiederherstellen. Neu starten und Spielstand im Spiel laden. Speicherordner behalten."
+      ],
+      [
+        "Im ersten Spiel und in CHAIN erzeugt der falsche Verkleinerungsfilter helle Blöcke auf Erens Gesicht. Lineare Filterung erhält den Leuchteffekt.",
+        "Im Nachfolger kann ein alter Tiefenpuffer die Szene verdecken. Der Patch löst die Bindung im Hilfsdurchlauf und stellt sie im Hauptdurchlauf wieder her."
+      ],
+      [
+        "Bei Gegenlicht bleibt eventuell ein Schleier. Unbekannte Emulatoren behalten die ursprüngliche Darstellung. Spätere Missionen sind ungeprüft.",
+        "Geplant sind Tests mit Android und IPS, Azahar am PC, OpenGL und späteren Missionen. Szene, Version, GPU, Auflösung und Methode melden. Keine Spiele oder Spielstände anhängen."
+      ]
+    ]
+  },
+  "it": {
+    "headings": [
+      "Domande e soluzioni",
+      "Compatibilità",
+      "Rimozione e ripristino",
+      "Cause dei difetti grafici",
+      "Problemi noti e prossimi passi"
+    ],
+    "sections": [
+      [
+        "File rifiutato? Controlla lo SHA-256 completo del .3ds o .cci originale. Non applicare due volte la patch né rinominare un CIA.",
+        "Nessun effetto? Usa un solo metodo. Per IPS controlla load/mods/<Title ID>/code.ips nella cartella utente e cerca “patching code.bin” nel registro. Riavvia senza caricare stati.",
+        "Android non richiede installazioni CIA. Se manca memoria, crea la copia sul PC. Verifica il supporto IPS."
+      ],
+      [
+        "Sono mostrati i primi 8 caratteri dello SHA-256 originale. Confronta tutti i 64. Lo stesso Title ID non garantisce la compatibilità di altri file.",
+        "Inizio provato su Windows con Citra Nightly 2104 diagnostico e Vulkan. Android, MMJ, Azahar e OpenGL da verificare. Non installare su 3DS reale."
+      ],
+      [
+        "Chiudi l’emulatore e fai una copia dei salvataggi. Avvia la ROM originale e conserva la copia modificata fino alla verifica.",
+        "Per IPS sposta fuori da mods solo il code.ips aggiunto. Ripristina il precedente se presente. Riavvia e carica la partita dal gioco. Conserva i salvataggi."
+      ],
+      [
+        "Nel primo gioco e in CHAIN il filtro di riduzione del bagliore crea blocchi sul volto di Eren. Il filtro lineare preserva il bagliore.",
+        "Nel seguito il vecchio buffer di profondità può nascondere la scena. La patch lo scollega nel passaggio ausiliario e lo ripristina in quello principale."
+      ],
+      [
+        "Può restare foschia in controluce. Gli emulatori non riconosciuti mantengono la resa originale. Missioni successive da verificare.",
+        "Proveremo IPS su Android, Azahar su PC, OpenGL e altre missioni. Indica scena, versione, GPU, risoluzione e metodo senza allegare giochi o salvataggi."
+      ]
+    ]
+  },
+  "id": {
+    "headings": [
+      "Pertanyaan dan solusi",
+      "Kompatibilitas",
+      "Menghapus dan memulihkan",
+      "Penyebab gangguan grafis",
+      "Masalah dan rencana pengembangan"
+    ],
+    "sections": [
+      [
+        "Berkas ditolak? Periksa SHA-256 lengkap dari .3ds atau .cci asli. Jangan tambal dua kali atau mengganti ekstensi CIA.",
+        "Tidak ada perubahan? Gunakan satu metode. Untuk IPS periksa load/mods/<Title ID>/code.ips di folder pengguna dan cari “patching code.bin” di log. Mulai ulang tanpa memuat save state.",
+        "Android tidak perlu instalasi CIA. Jika memori kurang, buat salinan di PC. Pastikan emulator mendukung IPS."
+      ],
+      [
+        "Tabel menampilkan 8 karakter pertama SHA-256 asli. Cocokkan semua 64 karakter. Title ID yang sama tidak menjamin dukungan berkas lain.",
+        "Adegan awal diuji di Windows dengan Citra Nightly 2104 diagnostik dan Vulkan. Android, MMJ, Azahar dan OpenGL belum diuji. Jangan pasang di 3DS asli."
+      ],
+      [
+        "Tutup emulator dan cadangkan data simpanan. Buka ROM asli dan simpan salinan hasil tambalan sampai berhasil.",
+        "Untuk IPS pindahkan hanya code.ips yang ditambahkan ke luar mods. Pulihkan berkas lama jika ada. Mulai ulang dan muat simpanan dari dalam gim. Jangan hapus folder simpanan."
+      ],
+      [
+        "Pada gim pertama dan CHAIN, filter pengecilan cahaya menghasilkan blok terang di wajah Eren. Filter linear mempertahankan efek cahaya.",
+        "Dalam sekuelnya, buffer kedalaman lama dapat menutupi adegan. Tambalan melepas ikatannya pada tahap tambahan dan memulihkannya pada tahap utama."
+      ],
+      [
+        "Kabut bisa tersisa saat menghadap cahaya. Emulator yang tidak dikenali memakai tampilan asli. Misi berikutnya belum diuji.",
+        "Pengujian berikutnya mencakup IPS di Android, Azahar di PC, OpenGL dan misi lanjutan. Laporkan adegan, versi, GPU, resolusi dan metode tanpa mengirim gim atau simpanan."
+      ]
+    ]
+  }
+}

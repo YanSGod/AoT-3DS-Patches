@@ -4,6 +4,8 @@
 - Standalone IPS downloads grouped by game and input SHA-256. Read the input hashes and use only one method.
 - Windows Citra Vulkan opening-scene tests, comparison images and renderer experiments. Emulator use only. No ROMs included.
 
+- [FAQ, compatibility, recovery, rendering and roadmap in 11 languages](https://yansgod.github.io/AoT-3DS-Rendering-Fix/)
+
 ## Next tests
 
 - Verify Android file handling and IPS loading on Azahar and MMJ devices.

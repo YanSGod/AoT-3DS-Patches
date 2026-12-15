@@ -2,6 +2,8 @@
 
 # Offline ROM patcher
 
+[FAQ and troubleshooting](#faq) · [Compatibility](#compatibility) · [Removal and recovery](#recovery) · [Why rendering fails](#rendering) · [Known issues and roadmap](#roadmap)
+
 **Only files with a matching SHA-256 are supported. Emulator use only. Never install on a 3DS.**
 
 - **Attack on Titan: The Last Wings of Mankind** · `00040000000DF800`
@@ -26,3 +28,53 @@ Alternatively, close the emulator and place the matching IPS in its user directo
 ⚠ Unknown, modified or already patched file. Check the exact edition. Read or verification failed. Try a current desktop browser.
 
 [SHA-256](../README.md#sha-256) · [IPS](../README.md#ips)
+
+<a name="faq"></a>
+
+## FAQ and troubleshooting
+
+- File rejected? Check the full SHA-256 of the original .3ds or .cci. Do not patch a fixed copy again. Renaming a CIA will not convert it.
+- No visible change? Use one method. For IPS, check `load/mods/<Title ID>/code.ips` in the emulator user folder and look for “patching code.bin” in the log. Boot without a save state.
+- Android? No CIA installation is needed. If the browser runs out of memory, make the copy on a computer. IPS requires emulator support.
+
+<a name="compatibility"></a>
+
+## Compatibility
+
+- Input SHA-256 prefixes are shown below. Compare all 64 digits before choosing. An unlisted file is unverified even if the Title ID matches.
+
+| 3DS | SHA-256 | Patcher.html / IPS |
+|---|---|---|
+| Attack on Titan: The Last Wings of Mankind | 7a570039 | Patcher.html / IPS |
+| Attack on Titan: The Last Wings of Mankind CHAIN | 7e3bc306 | Patcher.html / IPS |
+| Attack on Titan 2: Future Coordinates | 45ed50c9 | Patcher.html / IPS |
+| Attack on Titan 2: Future Coordinates | e875ec67 | IPS only |
+
+- Opening scenes tested on Windows with Citra Nightly 2104 diagnostic builds and Vulkan. Android, MMJ, Azahar and OpenGL remain unverified. Do not install on a real 3DS.
+
+[SHA-256](https://github.com/YanSGod/AoT-3DS-Rendering-Fix#sha-256)
+
+<a name="recovery"></a>
+
+## Removal and recovery
+
+- Close the emulator and back up your saves. For a patched ROM, open the untouched original. Keep the fixed copy until the original loads correctly.
+- For IPS, move only the code.ips you added outside the mods folder. Restore any previous file from backup. Cold boot and check your in-game save. Keep the save folder intact.
+
+<a name="rendering"></a>
+
+## Why rendering fails
+
+- In the first game and CHAIN, shrinking a glow texture with the wrong filter creates bright blocks on Eren’s face. Linear sampling preserves the glow.
+- In Future Coordinates, an auxiliary pass can inherit stale depth data and obscure the scene. The fix clears the depth binding for that pass and restores it for the main scene.
+
+[research.md](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/blob/main/docs/research.md)
+
+<a name="roadmap"></a>
+
+## Known issues and roadmap
+
+- Strong backlight can still look hazy. Unrecognized emulators may keep the original rendering path. Later missions are unverified.
+- Next tests cover Android IPS loading, desktop Azahar, OpenGL and later missions. Report the exact scene, emulator build, GPU, resolution and method. Do not attach games or saves.
+
+[GitHub Issues](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/issues/new/choose)
