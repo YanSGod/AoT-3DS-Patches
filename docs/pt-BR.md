@@ -4,6 +4,10 @@
 
 [Perguntas e soluções](#faq) · [Compatibilidade](#compatibility) · [Remoção e restauração](#recovery) · [Causas das falhas gráficas](#rendering) · [Problemas conhecidos e planos](#roadmap)
 
+> [Escape from Certain Death · IPS experimental para avisos de endereço da GPU na inicialização. Disponível separadamente do Patcher.html e do ZIP.](../JFS/README.md) · `00040000001AE100`
+
+## v0.2.0-beta
+
 **Uso exclusivo em emuladores. Não instale no console 3DS.**
 
 - **Attack on Titan: Last Wings of Humanity** · `00040000000DF800`

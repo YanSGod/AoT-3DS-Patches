@@ -4,6 +4,10 @@
 
 [Questions et dépannage](#faq) · [Compatibilité](#compatibility) · [Désinstallation et restauration](#recovery) · [Origine des défauts graphiques](#rendering) · [Problèmes connus et feuille de route](#roadmap)
 
+> [Escape from Certain Death · IPS expérimental pour les alertes d’adresse GPU au démarrage. Téléchargement séparé du ZIP et de Patcher.html.](../JFS/README.md) · `00040000001AE100`
+
+## v0.2.0-beta
+
 **Réservé aux émulateurs. Ne pas installer sur une console 3DS.**
 
 - **Attack on Titan : The Last Wings of Mankind** · `00040000000DF800`

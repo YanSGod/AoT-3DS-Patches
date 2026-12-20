@@ -32,10 +32,11 @@ function support(k){
  pages[k]={nav:htmlNav,body:html.join('')}
  return {nav:mdNav,body:md.join('\n\n')}
 }
+const jfs=require('../src/jfs.json')
 const nav=Object.entries(dict).map(([k,v])=>'['+v[0]+']('+k+'.md)').join(' · ')
 for(const [k,v] of Object.entries(dict)){
  const info=support(k)
- const body=[nav,'# '+v[1],info.nav,'**'+v[3]+'**',editions.map(p=>'- **'+names[k][p.key]+'** · `'+p.tid+'`').join('\n'),
+ const body=[nav,'# '+v[1],info.nav,'> ['+jfs[k]+'](../JFS/README.md) · `00040000001AE100`','## v0.2.0-beta','**'+v[3]+'**',editions.map(p=>'- **'+names[k][p.key]+'** · `'+p.tid+'`').join('\n'),
  require('../src/guide.json')[k][2].replace('Patcher.html','[Patcher.html](../Patcher.html)'),
  '## IPS',require('../src/guide.json')[k][3],'`load/mods/<Title ID>/code.ips`',editions.map(p=>'- '+names[k][p.key]+' · '+p.patches.map(x=>'['+(x.label?names[k][x.label]:'IPS')+'](../patches/'+x.file+')').join(' / ')).join('\n'),info.body]
  fs.writeFileSync('docs/'+k+'.md',body.join('\n\n')+'\n')
@@ -45,6 +46,6 @@ const texts={}
 for(const [k,v] of Object.entries(dict)){
  const g=labels[k]
  if(g.length!==6 || !g.every(Boolean))throw Error(k)
- texts[k]=[v[0],g[0],v[3],g[2],g[1],g[5],g[3],g[4]]
+ texts[k]=[v[0],g[0],jfs[k],v[3],g[2],g[1],g[5],g[3],g[4]]
 }
 fs.writeFileSync('docs/index.html',read('guide.html').replace('__HELP__',()=>JSON.stringify(pages)).replace('__NAMES__',JSON.stringify(names)).replace('__EDITIONS__',JSON.stringify(editions)).replace('__LOCALE__',()=>read('locale.cjs')).replace('__GUIDE__',JSON.stringify(texts)))

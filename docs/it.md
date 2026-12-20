@@ -4,6 +4,10 @@
 
 [Domande e soluzioni](#faq) · [Compatibilità](#compatibility) · [Rimozione e ripristino](#recovery) · [Cause dei difetti grafici](#rendering) · [Problemi noti e prossimi passi](#roadmap)
 
+> [Escape from Certain Death · IPS sperimentale per gli avvisi sugli indirizzi GPU all’avvio. Download separato da Patcher.html e dallo ZIP.](../JFS/README.md) · `00040000001AE100`
+
+## v0.2.0-beta
+
 **Solo per emulatori. Non installare sulla console 3DS.**
 
 - **Shingeki no Kyojin: Jinrui Saigo no Tsubasa** · `00040000000DF800`

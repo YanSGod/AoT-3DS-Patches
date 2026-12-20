@@ -4,7 +4,8 @@ about: Report a scene, version or patching problem in your preferred language
 ---
 - Game and Title ID
 - Emulator build, OS, GPU, renderer and resolution
-- Patcher version and method (ROM or IPS)
+- Patch and version (standalone JFS IPS, bundled IPS or HTML patcher)
+- For JFS, mention whether the opening shows a visible issue or only address warnings
 - Exact scene and steps
 - Expected and actual result
 - Optional cropped comparison without personal information

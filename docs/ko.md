@@ -4,6 +4,10 @@
 
 [자주 묻는 질문과 해결 방법](#faq) · [호환성 목록](#compatibility) · [제거 및 복구](#recovery) · [렌더링 오류 원인](#rendering) · [알려진 문제와 개발 계획](#roadmap)
 
+> [Escape from Certain Death · 시작 시 GPU 주소 오류를 완화하는 실험용 IPS입니다. Patcher.html 및 ZIP과 별도로 받으세요.](../JFS/README.md) · `00040000001AE100`
+
+## v0.2.0-beta
+
 **에뮬레이터 전용이며 3DS 실기에서는 사용하지 마세요.**
 
 - **진격의 거인 ~인류 최후의 날개~** · `00040000000DF800`

@@ -4,6 +4,12 @@ YanSGod · 实验版 0.1 · 日版 Title ID `00040000001AE100` · Citra Nightly 
 
 [下载 code.ips](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/raw/refs/heads/main/JFS/code.ips)（26 字节）。仅处理开场一次 GPU 传输产生的无效地址日志。没有证据证明该日志导致黑屏、闪退或角色失声。没有这些问题的玩家可以保持原设置。
 
+## English · Escape from Certain Death
+
+Emulators only. Close Citra, right-click the Japanese game and open its Mods folder. Verify the Title ID above. Place [code.ips](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/raw/refs/heads/main/JFS/code.ips) alongside romfs. Back up any existing patch first. Remove this file to undo. Do not install on hardware.
+
+A 128×128 startup transfer targeted ordinary heap memory. The patch changes both allocation and release to use the game’s graphics memory path. We observed nine invalid physical address messages before the change and none in a patched opening replay on Citra Nightly 2104 with OpenGL. This does not establish a fix for crashes, missing voices or black screens. Other builds and extended play remain unverified.
+
 ## 安装与撤销
 
 仅供模拟器测试，勿安装到真机。此独立补丁未收录在旧版 Patcher.html 和 ZIP 中。

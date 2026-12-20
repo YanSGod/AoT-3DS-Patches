@@ -4,6 +4,10 @@
 
 [Preguntas y soluciones](#faq) · [Compatibilidad](#compatibility) · [Desinstalación y recuperación](#recovery) · [Causas gráficas](#rendering) · [Problemas conocidos y próximos pasos](#roadmap)
 
+> [Escape from Certain Death · IPS experimental para los avisos de dirección de GPU al iniciar. Se descarga aparte de Patcher.html y del ZIP.](../JFS/README.md) · `00040000001AE100`
+
+## v0.2.0-beta
+
 **Solo para emuladores. No lo instales en una consola 3DS.**
 
 - **Shingeki no Kyojin: Jinrui Saigo no Tsubasa** · `00040000000DF800`

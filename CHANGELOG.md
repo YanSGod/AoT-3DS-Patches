@@ -1,3 +1,7 @@
+# Standalone experimental patch · JFS 0.1
+
+- [Escape from Certain Death](JFS/README.md) — use a graphics allocation for a startup display transfer. Distributed separately. The v0.2.0-beta downloads are unchanged.
+
 # v0.2.0-beta
 
 - **The Last Wings of Mankind and CHAIN** — Fix bright blocks on Eren’s face while preserving bloom.

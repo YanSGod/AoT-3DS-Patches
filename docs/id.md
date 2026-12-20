@@ -4,6 +4,10 @@
 
 [Pertanyaan dan solusi](#faq) · [Kompatibilitas](#compatibility) · [Menghapus dan memulihkan](#recovery) · [Penyebab gangguan grafis](#rendering) · [Masalah dan rencana pengembangan](#roadmap)
 
+> [Escape from Certain Death · IPS eksperimental untuk peringatan alamat GPU saat memulai gim. Unduh terpisah dari Patcher.html dan ZIP.](../JFS/README.md) · `00040000001AE100`
+
+## v0.2.0-beta
+
 **Khusus emulator. Jangan pasang di konsol 3DS.**
 
 - **Shingeki no Kyojin: Jinrui Saigo no Tsubasa** · `00040000000DF800`
