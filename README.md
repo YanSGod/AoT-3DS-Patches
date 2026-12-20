@@ -12,6 +12,12 @@ This patch fixes the black screen in *Future Coordinates* and the bright blocks 
 
 Left to right — original rendering and patched rendering. Top to bottom — *Future Coordinates*, *The Last Wings of Mankind*, *CHAIN*.
 
+## Escape from Certain Death · 绝境逢生 (experimental)
+
+[Standalone IPS and test notes / 独立补丁与测试说明](JFS/README.md) · [Download code.ips](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/raw/refs/heads/main/JFS/code.ips)
+
+For the Japanese 3DS version (00040000001AE100). Changes one startup display transfer buffer allocation and its release. Tested on Citra Nightly 2104. This targets invalid GPU address reports only. The v0.2.0 patcher and ZIP do not include it.
+
 ## Patcher.html
 
 1. Back up your save and leave 2 GB free. Open the downloaded HTML file in a browser.
