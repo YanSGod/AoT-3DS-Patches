@@ -38,17 +38,16 @@ function show(){
   b.innerHTML='<i>0'+(i+1)+'</i>'
   b.append(game.title)
   b.setAttribute('aria-pressed',i===current)
-  b.onclick=()=>{current=i;update();$('#games').children[i].focus({preventScroll:true})}
+  b.onclick=()=>{$('#manual').open=false;current=i;update();$('#games').children[i].focus({preventScroll:true})}
   $('#games').append(b)
  })
  const name=current===3?voice:p.project[2]
  const link=(url,title)=>'<a class="action" href="'+url+'">↓　'+title+'</a>'
- $('article').innerHTML='<small>'+g.tid+'</small><h2>'+g.title+'</h2><p>'+g.description+'</p>'+link(g.url,download+' · '+name)+
- '<p>'+ (current===3?install:t[4])+'</p>'+
- (current===3?'<a href="'+root+'/tree/main/JFS">'+guide+' ↗</a>':'')+
- (g.fps?'<div class="optional"><b>'+preview+'</b><p>'+p.project[3]+'</p>'+link(g.fps,download+' · '+preview)+'</div>':'')
- $('#manual summary').textContent=p.project[2]+' · '+guide
- $('#guide').innerHTML='<p>'+t[3]+'</p><img src="glyphs.png" alt="'+p.caption+'"><p>'+p.caption+'</p><img src="compare.png" alt="'+t[8]+'"><p>'+t[8]+'</p><p>'+t[7]+'</p><code>load/mods/&lt;Title ID&gt;/code.ips</code>'+p.nav+p.body
+ $('article').innerHTML='<h2>'+g.title+'</h2><p>'+g.description+'</p>'+link(g.url,download+' · '+name)+
+ (current===3?'<p>'+install+'</p>':'')+
+ (g.fps?'<div class="optional">'+link(g.fps,download+' · '+preview)+'</div>':'')
+ $('#manual').hidden=current===3;$('#manual summary').textContent=guide
+ $('#guide').innerHTML=current===3?'<p>'+install+'</p>':'<p>'+t[4]+'</p>'+(g.fps?'<p>'+p.project[3]+'</p>':'')+'<p>'+t[3]+'</p><img src="glyphs.png" alt="'+p.caption+'"><p>'+p.caption+'</p><img src="compare.png" alt="'+t[8]+'"><p>'+t[8]+'</p><p>'+t[7]+'</p><code>load/mods/&lt;Title ID&gt;/code.ips</code>'+p.nav+p.body
  $('footer').innerHTML='<a href="'+root+'">GitHub ↗</a><a href="'+root+'/releases">'+release+'</a><a href="'+root+'/issues/new/choose">'+feedback+'</a>'
 }
 function update(){
