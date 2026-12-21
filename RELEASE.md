@@ -2,7 +2,7 @@
 
 [简体中文](https://github.com/YanSGod/AoT-3DS-Patches/blob/main/README.zh-Hans.md)
 
-![Wall](https://github.com/YanSGod/AoT-3DS-Patches/blob/main/docs/wall.svg)
+![Attack on Titan · 3DS Emulator Patches](https://raw.githubusercontent.com/YanSGod/AoT-3DS-Patches/main/docs/cover.png)
 
 [Choose your game](https://yansgod.github.io/AoT-3DS-Patches/?lang=en)
 

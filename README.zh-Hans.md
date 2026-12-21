@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-![城墙暮色](docs/wall.svg)
+![进击的巨人三作模拟器补丁](docs/cover.png)
 
 [打开补丁下载页](https://yansgod.github.io/AoT-3DS-Patches/?lang=zh-Hans)
 
