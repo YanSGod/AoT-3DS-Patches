@@ -152,7 +152,7 @@ test('all localized help links, sections and supported methods',()=>{
   for(const [i,id] of ['faq','compatibility','recovery','rendering','roadmap'].entries()){
    assert(md.includes('](#'+id+')')&&md.includes('<a name="'+id+'"></a>'))
    assert(md.includes('## '+headings[i])&&web.includes(headings[i]))
-   if(k==='en'||k==='zh-Hans')assert(fs.readFileSync(k==='en'?'README.en.md':'README.md','utf8').includes('docs/'+k+'.md#'+id))
+   if(k==='en'||k==='zh-Hans')assert(fs.readFileSync(k==='en'?'README.md':'README.zh-Hans.md','utf8').includes('docs/'+k+'.md#'+id))
   }
   for(const p of profiles)assert.equal(md.split('| '+p.tid+' | ').length,2)
   assert(!/sha-?256/i.test(md+web+root))

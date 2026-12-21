@@ -25,4 +25,4 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/CHAIN-60FPS.zip dist/MNZ-60FPS.zip dist/SHA256SUMS --verify-tag --prerelease --title "60 FPS · CHAIN / 未来的坐标 · Citra Beta" --notes-file FPS60/README.md
+          gh release create "$GITHUB_REF_NAME" dist/CHAIN-60FPS.zip dist/MNZ-60FPS.zip dist/SHA256SUMS --verify-tag --prerelease --title "60 FPS · CHAIN / Future Coordinates · Citra Beta" --notes-file FPS60/README.en.md

@@ -1,6 +1,6 @@
 [English](en.md) · [简体中文](zh-Hans.md) · [繁體中文](zh-Hant.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Português (Brasil)](pt-BR.md) · [Français](fr.md) · [Deutsch](de.md) · [Italiano](it.md) · [Bahasa Indonesia](id.md)
 
-# Attack on Titan · 3DS Emulator Patches
+# Attack on Titan · 3DS Patches
 
 Graphics, text, dialogue and frame rate. Choose your game and check the edition before downloading.
 

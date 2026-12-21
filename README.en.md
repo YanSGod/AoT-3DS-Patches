@@ -1,6 +1,6 @@
 # Attack on Titan · 3DS Emulator Patches
 
-[简体中文](README.md)
+[简体中文](README.zh-Hans.md)
 
 ![Wall](docs/wall.svg)
 

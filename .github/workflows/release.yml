@@ -32,4 +32,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          gh release create "$GITHUB_REF_NAME" dist/*.zip dist/SHA256SUMS --verify-tag --prerelease --title "$GITHUB_REF_NAME · 3DS emulator fixes by game / 分游戏修复包" --notes-file RELEASE.md
+          gh release create "$GITHUB_REF_NAME" dist/*.zip dist/SHA256SUMS --verify-tag --prerelease --title "$GITHUB_REF_NAME · Attack on Titan · 3DS Patches" --notes-file RELEASE.md

@@ -1,30 +1,30 @@
-# 进击的巨人 3DS 系列模拟器补丁
+# Attack on Titan · 3DS Emulator Patches
 
-[English](https://github.com/YanSGod/AoT-3DS-Patches/blob/main/README.en.md)
+[简体中文](https://github.com/YanSGod/AoT-3DS-Patches/blob/main/README.zh-Hans.md)
 
-![城墙暮色](https://github.com/YanSGod/AoT-3DS-Patches/blob/main/docs/wall.svg)
+![Wall](https://github.com/YanSGod/AoT-3DS-Patches/blob/main/docs/wall.svg)
 
-[打开补丁下载页](https://yansgod.github.io/AoT-3DS-Patches/?lang=zh-Hans)
+[Choose your game](https://yansgod.github.io/AoT-3DS-Patches/?lang=en)
 
-选择游戏，下载对应的离线工具。
+Choose your game and download the matching offline tool.
 
-| 作品 | 修复内容 | 普通补丁 | 帧率补丁 |
+| Game | Fix | Download | Frame rate |
 |---|---|---|---|
-| 人类最后之翼 | 面部亮块，更新版另修复字间切线 | [下载](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Wings-3DS.zip) | — |
-| 人类最后之翼 CHAIN | 面部亮块、字间切线 | [下载](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Wings-CHAIN-3DS.zip) | [60 帧测试版](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/fps60-beta.2/CHAIN-60FPS.zip) |
-| 未来的坐标 | 黑屏、字间切线 | [下载](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Future-Coordinates-3DS.zip) | [60 帧测试版](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/fps60-beta.2/MNZ-60FPS.zip) |
-| 死地逃生 | 对白缺失、启动时图形地址报错 | [下载](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Escape-from-Certain-Death-3DS.zip) | — |
+| Attack on Titan: The Last Wings of Mankind | Bright facial blocks · text seams on update | [Download](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Wings-3DS.zip) | — |
+| Attack on Titan: The Last Wings of Mankind CHAIN | Bright facial blocks and text seams | [Download](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Wings-CHAIN-3DS.zip) | [60 FPS preview](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/fps60-beta.2/CHAIN-60FPS.zip) |
+| Attack on Titan 2: Future Coordinates | Black screens and text seams | [Download](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Future-Coordinates-3DS.zip) | [60 FPS preview](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/fps60-beta.2/MNZ-60FPS.zip) |
+| Attack on Titan: Escape from Certain Death | Missing voices and startup GPU errors | [Download](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Escape-from-Certain-Death-3DS.zip) | — |
 
-## 怎样选版本？
+## Which package fits?
 
-画面异常选普通补丁，想提高帧率选 60 帧。工具会自动核对程序版本。
+Choose the graphics fix for visual problems or the 60 FPS tool for a higher frame rate. The tool checks program compatibility.
 
-## 死地逃生
+## Attack on Titan: Escape from Certain Death
 
-有背景音乐却没有对白时，日志可能显示 `Failed to decode AAC buffer`。工具会补齐语音帧头。开场出现 `invalid physical address` 时，同一个工具也会调整图形缓冲区。打开包内网页，选择一次游戏文件，再把生成的压缩包解压到 `load/mods/`。生成包含个人游戏语音，请勿分享。
+Music plays but dialogue is missing. The tool adds ADTS headers to address `Failed to decode AAC buffer`. It also adjusts the startup transfer buffer for `invalid physical address` warnings. Open the HTML once and extract the private output into `load/mods/`. Never share the generated voices.
 
-## 五倍分辨率下的字间切线
+## Text at 5× resolution
 
 ![5×](https://github.com/YanSGod/AoT-3DS-Patches/blob/main/docs/glyphs.png)
 
-[常见问题](https://github.com/YanSGod/AoT-3DS-Patches/blob/main/docs/zh-Hans.md#faq) · [兼容性](https://github.com/YanSGod/AoT-3DS-Patches/blob/main/docs/zh-Hans.md#compatibility) · [卸载与恢复](https://github.com/YanSGod/AoT-3DS-Patches/blob/main/docs/zh-Hans.md#recovery) · [故障原理](https://github.com/YanSGod/AoT-3DS-Patches/blob/main/docs/zh-Hans.md#rendering) · [已知问题与后续计划](https://github.com/YanSGod/AoT-3DS-Patches/blob/main/docs/zh-Hans.md#roadmap)
+[FAQ](https://github.com/YanSGod/AoT-3DS-Patches/blob/main/docs/en.md#faq) · [Compatibility](https://github.com/YanSGod/AoT-3DS-Patches/blob/main/docs/en.md#compatibility) · [Removing the patch](https://github.com/YanSGod/AoT-3DS-Patches/blob/main/docs/en.md#recovery) · [Rendering issues](https://github.com/YanSGod/AoT-3DS-Patches/blob/main/docs/en.md#rendering) · [Known issues and plans](https://github.com/YanSGod/AoT-3DS-Patches/blob/main/docs/en.md#roadmap)
