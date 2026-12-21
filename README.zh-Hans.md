@@ -15,6 +15,12 @@
 | 未来的坐标 | 黑屏、字间切线 | [下载](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Future-Coordinates-3DS.zip) | [60 帧测试版](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/fps60-beta.2/MNZ-60FPS.zip) |
 | 死地逃生 | 对白缺失、启动时图形地址报错 | [下载](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Escape-from-Certain-Death-3DS.zip) | — |
 
+## 修复前后对比
+
+左侧是原画面，右侧是修复后。第一排看《未来的坐标》的城镇黑屏，下面两排看《人类最后之翼》和 CHAIN 中艾伦嘴角、头发上的亮块。
+
+![Before and after](docs/compare.png)
+
 ## 怎样选版本？
 
 画面异常选普通补丁，想提高帧率选 60 帧。工具会自动核对程序版本。
@@ -22,6 +28,14 @@
 ## 死地逃生
 
 有背景音乐却没有对白时，日志可能显示 `Failed to decode AAC buffer`。工具会补齐语音帧头。开场出现 `invalid physical address` 时，同一个工具也会调整图形缓冲区。打开包内网页，选择一次游戏文件，再把生成的压缩包解压到 `load/mods/`。生成包含个人游戏语音，请勿分享。
+
+| Citra 2104 · DSP HLE | 修复前 | 修复后 |
+|---|---:|---:|
+| Failed to decode AAC buffer | 541 / 545 | 0 |
+| Invalid physical address | 9 | 0 |
+| AAC Shutdown | 14 | 14 |
+
+[开场回放记录](JFS/README.md) · 关闭警告不等于丢失对白。
 
 ## 五倍分辨率下的字间切线
 

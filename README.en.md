@@ -15,6 +15,12 @@ Choose your game and download the matching offline tool.
 | Attack on Titan 2: Future Coordinates | Black screens and text seams | [Download](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Future-Coordinates-3DS.zip) | [60 FPS preview](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/fps60-beta.2/MNZ-60FPS.zip) |
 | Attack on Titan: Escape from Certain Death | Missing voices and startup GPU errors | [Download](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Escape-from-Certain-Death-3DS.zip) | — |
 
+## Before and after
+
+Original on the left, patched on the right. The top row shows the black city screen in Future Coordinates. In the next two rows, look for bright blocks around Eren’s mouth and hair in The Last Wings of Mankind and CHAIN.
+
+![Before and after](docs/compare.png)
+
 ## Which package fits?
 
 Choose the graphics fix for visual problems or the 60 FPS tool for a higher frame rate. The tool checks program compatibility.
@@ -22,6 +28,14 @@ Choose the graphics fix for visual problems or the 60 FPS tool for a higher fram
 ## Attack on Titan: Escape from Certain Death
 
 Music plays but dialogue is missing. The tool adds ADTS headers to address `Failed to decode AAC buffer`. It also adjusts the startup transfer buffer for `invalid physical address` warnings. Open the HTML once and extract the private output into `load/mods/`. Never share the generated voices.
+
+| Citra 2104 · DSP HLE | Before | After |
+|---|---:|---:|
+| Failed to decode AAC buffer | 541 / 545 | 0 |
+| Invalid physical address | 9 | 0 |
+| AAC Shutdown | 14 | 14 |
+
+[Opening replay logs](JFS/README.md) · Shutdown warnings count decoder requests, not lost dialogue.
 
 ## Text at 5× resolution
 

@@ -33,6 +33,24 @@ article .action,article .optional .action{background:url(site-menus.png) var(--c
 #games button i{flex:none;white-space:nowrap}#games button{min-width:0}
 @media(max-width:760px){#games{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#games button i{display:none}#games button{padding:12px}figure div{padding-bottom:204px}figure{background-size:auto 184px}}
 @media(max-width:400px){figure div{padding-bottom:176px}figure{background-size:auto 154px}}
+
+.proof{margin:12px 0 20px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:3px;text-decoration:none}
+.pair span{display:block;font-size:14px;font-weight:700;color:#f1d6a4}
+.pair span:last-child{color:#bbdfc1}
+.pair i{display:block;background:url(base-comparison.png) left top/300% 200%;aspect-ratio:348/240;margin-top:6px}
+.pair span:last-child i{background-position-x:right}
+body[data-game="1"] .pair i{background-position-y:bottom}
+body[data-game="2"] .pair i{background-image:url(compare.png);background-size:200% 300%;aspect-ratio:400/240}
+.proof p,.detail p{font-size:15px;color:#e5dcca;margin:10px 0}
+.proof table{border-collapse:collapse;width:100%}.proof td,.proof th{padding:12px 7px;border-color:#ffffff35}.proof td:first-child,.proof th:first-child{width:50%}
+.proof td:last-child{color:#bbdfc1;font-weight:bold}
+.detail{border-top:1px solid #ffffff38;margin-top:24px;padding-top:16px}.detail h3{font-size:20px;margin:0 0 10px}
+.detail img{width:100%;display:block}
+.dls{display:flex;gap:12px;flex-wrap:wrap}
+.dls .action+.action{border:1px solid #fff4}
+#games{align-self:start;position:sticky;top:12px}
+@media(max-width:760px){#games{position:static}.proof td:first-child{font-size:12px}.dls .action{width:100%}}
 </style>
 <header><b id="brand"></b><select id="lang" aria-label="Language"></select></header>
 <figure><div><h1></h1><p></p></div></figure>
@@ -73,11 +91,19 @@ function show(){
  })
  const name=current===3?voice:p.project[2]
  const link=(url,title)=>'<a class="action" href="'+url+'">↓　'+title+'</a>'
- $('article').innerHTML='<h2>'+g.title+'</h2><p>'+g.description+'</p>'+link(g.url,download+' · '+name)+
- (current===3?'<p>'+install+'</p>':'')+
- (g.fps?'<div class="optional">'+link(g.fps,download+' · '+preview)+'</div>':'')
+ const labels={en:['Before','After'],'zh-Hans':['修复前','修复后'],'zh-Hant':['修正前','修正後'],ja:['適用前','適用後'],ko:['적용 전','적용 후'],fr:['Avant','Après'],es:['Antes','Después'],de:['Vorher','Nachher'],it:['Prima','Dopo'],'pt-BR':['Antes','Depois'],id:['Sebelum','Sesudah']}
+ const [before,after]=labels[k]||labels.en
+ const zh=k==='zh-Hans'
+ const explain=zh?['看艾伦的嘴角和刘海。逆光下的矩形亮块减轻，背景光晕保留。','看艾伦的嘴角和刘海。逆光下的矩形亮块减轻，背景光晕保留。','进入城镇后画面几乎全黑。修复后可以看到角色和街道。','开场有音乐却听不到角色说话。整合包同时处理语音解码失败和启动时的 GPU 地址错误。']:k==='en'?['Look at the mouth and hairline. Bright rectangles fade while the backlight remains.','Look at the mouth and hairline. Bright rectangles fade while the backlight remains.','The city appears almost black. The patch brings the street and playable character back into view.','Music plays but characters are silent. One download addresses voice decoding and startup GPU address errors.']:null
+ const picture=current===2?'compare.png':'base-comparison.png'
+ const gallery='<a class="pair" href="'+picture+'" target="_blank" rel="noopener"><span>'+before+'<i></i></span><span>'+after+'<i></i></span></a>'
+ const logs='<table><thead><tr><th>Citra 2104 · DSP HLE</th><th>'+before+'</th><th>'+after+'</th></tr></thead><tbody><tr><td>Failed to decode AAC buffer</td><td>541 / 545</td><td>0</td></tr><tr><td>Invalid physical address</td><td>9</td><td>0</td></tr><tr><td>AAC Shutdown</td><td>14</td><td>14</td></tr></tbody></table>'
+ const note=zh?'两次开场回放的日志计数。14 条为解码器关闭警告，不代表漏掉了 14 句对白。':k==='en'?'Log counts from two opening replays. The 14 shutdown warnings count decoder requests, not missing lines.':''
+ $('article').innerHTML='<h2>'+g.title+'</h2><div class="proof"><p>'+(explain?explain[current]:g.description)+'</p>'+(current===3?logs+'<p>'+note+'</p>':gallery)+'</div><div class="dls">'+link(g.url,download+' · '+name)+(g.fps?link(g.fps,download+' · '+preview):'')+'</div>'+
+ (current===3?'<p>'+install+'</p>':'')+(g.fps?'<p>30 → 60 FPS · '+p.project[3]+'</p>':'')+
+ (current<3?'<div class="detail"><h3>'+g.description+' · 5×</h3><p>'+p.caption+'</p><a href="glyphs.png" target="_blank" rel="noopener"><img loading="lazy" src="glyphs.png" alt="'+p.caption+'"></a></div>':'')
  $('#manual').hidden=current===3;$('#manual summary').textContent=guide
- $('#guide').innerHTML=current===3?'<p>'+install+'</p>':'<p>'+t[4]+'</p>'+(g.fps?'<p>'+p.project[3]+'</p>':'')+'<p>'+t[3]+'</p><img src="glyphs.png" alt="'+p.caption+'"><p>'+p.caption+'</p><img src="compare.png" alt="'+t[8]+'"><p>'+t[8]+'</p><p>'+t[7]+'</p><code>load/mods/&lt;Title ID&gt;/code.ips</code>'+p.nav+p.body
+ $('#guide').innerHTML=current===3?'<p>'+install+'</p>':'<p>'+t[4]+'</p>'+(g.fps?'<p>'+p.project[3]+'</p>':'')+'<p>'+t[3]+'</p><p>'+t[7]+'</p><code>load/mods/&lt;Title ID&gt;/code.ips</code>'+p.nav+p.body
  $('footer').innerHTML='<a href="'+root+'">GitHub ↗</a><a href="'+root+'/releases">'+release+'</a><a href="'+root+'/issues/new/choose">'+feedback+'</a>'
 }
 function update(){
