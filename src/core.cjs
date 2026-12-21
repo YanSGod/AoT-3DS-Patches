@@ -12,6 +12,26 @@ function jump(from,to){
  new DataView(b.buffer).setUint32(0,0xea000000|(n&0xffffff),true)
  return b
 }
+// A glyph at texture column zero has no transparent texel to its left.
+// Shift both 32x32 tile writers right one texel. The normal text path
+// subtracts 1.0 (s19) from the quad X (s17), including on cache hits.
+// UXTB with ROR 8 frees one instruction by extracting green in one step.
+function glyphEdits(profile,end,code){
+ const layout=profile.glyphs[end]
+ if(!layout)return []
+ const [draw,fill]=layout
+ const mnz=profile.id==='coordinates'
+ const sites=[
+  [draw,mnz?0xe1a01800:0xe1a03800,mnz?'7014efe6':'7034efe6'],
+  [draw+8,mnz?0xe1a01c21:0xe1a03c23,'e98a78ee'],
+  [fill,0xe1a02003,'0120a0e3'],
+  [fill+96,0xe1a02003,'0120a0e3']
+ ]
+ return sites.map(([at,before,after])=>{
+  if(at<0||at+4>end||u32(code,at)!==before)fail()
+  return [at,bytesOf(after)]
+ })
+}
 function editsFor(profile,end,code,external){
  const hook=profile.sites[end]
  if(!Number.isInteger(hook)||hook<0||hook+4>end||u32(code,hook)!==profile.instruction)fail()
@@ -20,7 +40,7 @@ function editsFor(profile,end,code,external){
  if((end&4095)+data.length>4096||end+data.length>code.length||
     code.subarray(end,end+data.length).some(x=>x!==0))fail()
  data.set(jump(end+ret,hook+4),ret)
- return [[hook,jump(hook,end)],[end,data]]
+ return [[hook,jump(hook,end)],...glyphEdits(profile,end,code),[end,data]]
 }
 function makeIPS(edits){
  const parts=['PATCH']

@@ -36,6 +36,14 @@ test('manual selection writes only a new ROM and the intended IPS for all six la
   image.write('.code',e)
   image.writeUInt32LE(length,e+12)
   image.writeUInt32LE(p.instruction,start+hook)
+  const layout=p.glyphs[end]
+  assert.equal(Boolean(layout),i!==0||j!==0)
+  if(layout){
+   const [draw,fill]=layout
+   image.writeUInt32LE(i===2?0xe1a01800:0xe1a03800,start+draw)
+   image.writeUInt32LE(i===2?0xe1a01c21:0xe1a03c23,start+draw+8)
+   for(const at of [fill,fill+96])image.writeUInt32LE(0xe1a02003,start+at)
+  }
   image.fill(123,start+length)
   const original=new Blob([image])
   const {blob,ips}=await patch(original,p)
@@ -44,6 +52,22 @@ test('manual selection writes only a new ROM and the intended IPS for all six la
   assert(actual.subarray(-32).equals(image.subarray(-32)))
   assert(Buffer.from(await original.arrayBuffer()).equals(image))
   assert(Buffer.from(await ips.arrayBuffer()).equals(fs.readFileSync('patches/'+entry.file)))
+  if(layout){
+   const [draw,fill]=layout
+   const expected=[[draw,i===2?0xe6ef1470:0xe6ef3470],[draw+8,0xee788ae9],[fill,0xe3a02001],[fill+96,0xe3a02001]]
+   const bytes=Buffer.from(await ips.arrayBuffer())
+   for(const [at,word] of expected){
+    assert.equal(actual.readUInt32LE(start+at),word)
+    const rec=Buffer.alloc(9)
+    rec.writeUIntBE(at,0,3)
+    rec.writeUInt16BE(4,3)
+    rec.writeUInt32LE(word,5)
+    assert(bytes.includes(rec))
+    image[start+at]^=1
+    await assert.rejects(patch(new Blob([image]),p),/version/)
+    image[start+at]^=1
+   }
+  }
   const target=i=>i+8+((actual.readUInt32LE(i)<<8)>>6)
   assert.equal(target(start+hook),start+end)
   assert.equal(target(start+end+p.romReturn),start+hook+4)
@@ -92,7 +116,7 @@ test('three games and six IPS downloads in every locale',()=>{
  assert.deepEqual(Object.keys(names).sort(),Object.keys(dict).sort())
  assert.deepEqual(games.map(g=>g.key),['wings','chain','coordinates'])
  assert.deepEqual(games.map(g=>g.patches.map(p=>p.label)),games.map(()=>['base','update']))
- assert(read('docs/index.html').includes('YanSGod/AoT-3DS-Rendering-Fix/releases/download/'))
+ assert(read('docs/index.html').includes('YanSGod/AoT-3DS-Rendering-Fix/raw/refs/heads/main/Patcher.html'))
  for(const [code,t] of Object.entries(names)){
   const md=read('docs/'+code+'.md')
   assert.equal(t.chain,t.wings+' CHAIN')
@@ -118,7 +142,8 @@ test('all localized help links, sections and supported methods',()=>{
  const root=fs.readFileSync('README.md','utf8')
  for(const k of Object.keys(dict)){
   const md=fs.readFileSync('docs/'+k+'.md','utf8')
-  const {headings,sections}=help[k]
+  const {headings,sections,sampling}=help[k]
+  assert(sampling && md.includes(sampling) && web.includes(sampling))
   assert.deepEqual(sections.map(x=>x.length),[3,2,2,2,2])
   for(const [i,id] of ['faq','compatibility','recovery','rendering','roadmap'].entries()){
    assert(md.includes('](#'+id+')')&&md.includes('<a name="'+id+'"></a>'))

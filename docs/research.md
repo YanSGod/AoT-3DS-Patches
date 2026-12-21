@@ -45,3 +45,21 @@ The first two base games were rebuilt locally from extracted Japanese assets and
 The unupdated Future Coordinates image ran for 90 seconds at 3× with the embedded fix and no IPS. The city and character appeared. The log showed 364 observed auxiliary-to-main transitions with no missing depth restoration. Updated ROM outputs matched the previously tested copies byte for byte. A separately installed update was not tested.
 
 [Citra Vulkan experiments and build instructions](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/tree/main/emulator)
+
+## Glyph sampling
+
+At increased internal resolution, the first column of a glyph can form a sharp edge against the preceding glyph. The regular text renderer now leaves one transparent texel at the left of its 32 × 32 tile, both in the cache and in the temporary allocation. Drawing the quad one pixel to the left keeps the pen position, advance, baseline and glyph bitmap unchanged. The separate icon path is unaffected. Texture text and other renderers are outside this fix.
+
+The offline tool checks both color extraction instructions and both tile offsets. A rotated UXTB selects the same green byte and frees an instruction for subtracting 1.0 from the quad position. IPS files require an exact build match.
+
+| Layout | Draw offset | Cache fill | Temporary fill |
+|---|---:|---:|---:|
+| First game, update | 0x1FE7F0 | 0x1FEB8C | 0x1FEBEC |
+| CHAIN, base | 0x1FBFD0 | 0x1FC36C | 0x1FC3CC |
+| CHAIN, update | 0x1FBF18 | 0x1FC2B4 | 0x1FC314 |
+| Future Coordinates, base | 0x75AA4 | 0x75E44 | 0x75EA4 |
+| Future Coordinates, update | 0x75DEC | 0x7618C | 0x761EC |
+
+Offsets are relative to decompressed .code. The second draw edit is eight bytes after the first. The first game's base renderer was unavailable for verification, so its patch is unchanged.
+
+Windows Citra Nightly 2104, OpenGL, 5× internal resolution. We applied the combined IPS records to the Japanese update executables in isolated tests with localized resources. The mean absolute green-channel difference across glyph boundaries fell from 35.05 to 11.51 in the CHAIN startup prompt and from 47.32 to 12.65 in the Future Coordinates save message. Separate CHAIN tests with Japanese font data and mixed Latin, digit and kana samples confirmed that the effect depends on edge coverage. Letters with generous side bearings can look unchanged. The other three layouts have static checks only. No hardware or Android tests.

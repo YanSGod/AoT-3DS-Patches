@@ -29,7 +29,8 @@
         "Strong backlight can still look hazy. Unrecognized emulators may keep the original rendering path. Later missions are unverified.",
         "Next tests cover Android IPS loading, desktop Azahar, OpenGL and later missions. Report the exact scene, emulator build, GPU, resolution and method. Do not attach games or saves."
       ]
-    ]
+    ],
+    "sampling": "High-resolution text fix for CHAIN and Future Coordinates (base and update), and The Last Wings of Mankind (update only). It reduces seams between glyphs across languages. Use one combined IPS."
   },
   "zh-Hans": {
     "headings": [
@@ -61,7 +62,8 @@
         "强逆光下仍可能有雾感。修正版 ROM 遇到无法识别的模拟器，会沿用原来的绘制方式。",
         "后续计划测试安卓 IPS 加载、电脑版 Azahar、OpenGL 和更多任务。反馈时请注明场景、模拟器版本、显卡、分辨率和补丁类型。请勿上传游戏或存档。"
       ]
-    ]
+    ],
+    "sampling": "高分辨率下的字间切线修复适用于 CHAIN 和《未来的坐标》的本体及更新版，以及初代的更新版。各语言共用此修复。只加载一份合并 IPS。"
   },
   "zh-Hant": {
     "headings": [
@@ -93,7 +95,8 @@
         "強烈逆光下仍可能有霧感。修正版 ROM 無法辨識模擬器時會沿用原繪製方式。後續任務尚未全面驗證。",
         "接下來測試 Android 載入 IPS、電腦版 Azahar、OpenGL 和後續任務。回報請附場景、模擬器版本、顯示卡、解析度及修補方式，勿上傳遊戲或存檔。"
       ]
-    ]
+    ],
+    "sampling": "高解析度下的字間切線修正適用於 CHAIN 和《未來的座標》的本體及更新版，以及初代的更新版。各語言共用此修正。只載入一份整合 IPS。"
   },
   "ja": {
     "headings": [
@@ -125,7 +128,8 @@
         "強い逆光ではかすみが残ります。未認識のエミュレーターでは元の描画に戻ります。後半の任務は未確認です。",
         "今後は Android の IPS 読み込み、PC 版 Azahar、OpenGL、後半の任務を検証します。報告には場面、エミュレーターの版、GPU、解像度、適用方法を記し、ゲームやセーブは添付しないでください。"
       ]
-    ]
+    ],
+    "sampling": "高解像度で文字の境目に線が出る現象を各言語で軽減します。対象は CHAIN と『未来の座標』の本体・更新版、および初代の更新版です。統合 IPS を 1 つだけ使用してください。"
   },
   "ko": {
     "headings": [
@@ -157,7 +161,8 @@
         "강한 역광에서 안개가 남을 수 있습니다. 미인식 환경에서는 원래 렌더링을 유지합니다. 후반 임무는 미검증입니다.",
         "Android IPS 로딩, PC Azahar, OpenGL, 후반 임무를 테스트할 예정입니다. 장면, 버전, GPU, 해상도, 적용 방식을 알려 주세요. 게임 및 저장 파일은 첨부하지 마세요."
       ]
-    ]
+    ],
+    "sampling": "고해상도에서 글자 사이에 생기는 선을 줄입니다. 모든 언어에 적용되며 CHAIN과 미래의 좌표는 본편과 업데이트판, 초대작은 업데이트판만 지원합니다. 통합 IPS 하나만 사용하세요."
   },
   "es": {
     "headings": [
@@ -189,7 +194,8 @@
         "Puede quedar neblina a contraluz. En emuladores no reconocidos se mantiene el renderizado original. Faltan pruebas en misiones posteriores.",
         "Probaremos IPS en Android, Azahar para PC, OpenGL y más misiones. Indica escena, versión del emulador, GPU, resolución y método. No adjuntes juegos ni partidas."
       ]
-    ]
+    ],
+    "sampling": "La corrección de las líneas entre caracteres a alta resolución funciona en todos los idiomas. Cubre CHAIN y Future Coordinates (juego base y actualización) y la primera entrega (solo actualización). Usa un único IPS combinado."
   },
   "pt-BR": {
     "headings": [
@@ -221,7 +227,8 @@
         "Pode haver névoa contra a luz. Emuladores não reconhecidos mantêm a renderização original. Missões posteriores ainda sem validação.",
         "Vamos testar IPS no Android, Azahar no PC, OpenGL e outras missões. Informe cena, versão do emulador, GPU, resolução e método. Não envie jogos nem saves."
       ]
-    ]
+    ],
+    "sampling": "A correção das linhas entre caracteres em alta resolução vale para todos os idiomas. Abrange CHAIN e Future Coordinates (jogo base e atualização) e o primeiro jogo (somente atualização). Use um único IPS combinado."
   },
   "fr": {
     "headings": [
@@ -253,7 +260,8 @@
         "Un voile reste possible à contre-jour. Les émulateurs non reconnus conservent le rendu initial. Les missions suivantes restent à vérifier.",
         "Prochains essais sur Android avec IPS, Azahar sur PC, OpenGL et les missions suivantes. Précisez scène, version, GPU, résolution et méthode sans joindre de jeu ni de sauvegarde."
       ]
-    ]
+    ],
+    "sampling": "La correction des traits entre les caractères en haute résolution concerne toutes les langues. Elle couvre CHAIN et Future Coordinates (jeu de base et mise à jour) et le premier jeu (mise à jour uniquement). Utilisez un seul IPS combiné."
   },
   "de": {
     "headings": [
@@ -285,7 +293,8 @@
         "Bei Gegenlicht bleibt eventuell ein Schleier. Unbekannte Emulatoren behalten die ursprüngliche Darstellung. Spätere Missionen sind ungeprüft.",
         "Geplant sind Tests mit Android und IPS, Azahar am PC, OpenGL und späteren Missionen. Szene, Version, GPU, Auflösung und Methode melden. Keine Spiele oder Spielstände anhängen."
       ]
-    ]
+    ],
+    "sampling": "Die Korrektur für Linien zwischen Zeichen bei hoher Auflösung gilt für alle Sprachen. Sie unterstützt CHAIN und Future Coordinates (Grundspiel und Update) sowie den ersten Teil (nur Update). Verwende nur eine kombinierte IPS-Datei."
   },
   "it": {
     "headings": [
@@ -317,7 +326,8 @@
         "Può restare foschia in controluce. Gli emulatori non riconosciuti mantengono la resa originale. Missioni successive da verificare.",
         "Proveremo IPS su Android, Azahar su PC, OpenGL e altre missioni. Indica scena, versione, GPU, risoluzione e metodo senza allegare giochi o salvataggi."
       ]
-    ]
+    ],
+    "sampling": "La correzione delle linee tra caratteri ad alta risoluzione vale per tutte le lingue. Copre CHAIN e Future Coordinates (gioco base e aggiornamento) e il primo titolo (solo aggiornamento). Usa un unico IPS combinato."
   },
   "id": {
     "headings": [
@@ -349,6 +359,7 @@
         "Kabut bisa tersisa saat menghadap cahaya. Emulator yang tidak dikenali memakai tampilan asli. Misi berikutnya belum diuji.",
         "Pengujian berikutnya mencakup IPS di Android, Azahar di PC, OpenGL dan misi lanjutan. Laporkan adegan, versi, GPU, resolusi dan metode tanpa mengirim gim atau simpanan."
       ]
-    ]
+    ],
+    "sampling": "Perbaikan garis antarhuruf pada resolusi tinggi berlaku untuk semua bahasa. Dukungan mencakup CHAIN dan Future Coordinates (gim dasar dan pembaruan) serta gim pertama (hanya pembaruan). Gunakan satu IPS gabungan."
   }
 }

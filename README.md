@@ -1,8 +1,18 @@
 # Attack on Titan · 3DS rendering fixes
 
-**[Escape from Certain Death · 绝境逢生](JFS/README.md)** — [Standalone experimental IPS](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/raw/refs/heads/main/JFS/code.ips) for startup GPU address warnings. Use this separate download for Title ID `00040000001AE100`. It is outside the v0.2.0-beta downloads below.
+**[Escape from Certain Death · 绝境逢生](JFS/README.md)** — [Standalone experimental IPS](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/raw/refs/heads/main/JFS/code.ips) for startup GPU address warnings. Use this separate download for Title ID `00040000001AE100`. It remains separate from the three-game patches.
 
-## Three-game bundle · v0.2.0-beta
+## Three-game patches · main
+
+[Download the current Patcher.html](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/raw/refs/heads/main/Patcher.html) · [Combined IPS files](#combined-ips-files)
+
+The current patches retain the original graphics fixes and reduce vertical seams between letters, digits, kana and kanji at high internal resolutions. This applies to CHAIN and Future Coordinates (base and update), plus the first game (update only). The first game’s base IPS retains its original rendering fix. Font files and character spacing stay unchanged.
+
+Use one combined patch on an unpatched copy. If your ROM already has an embedded rendering fix, start again from your clean backup. [Test coverage and implementation](docs/research.md#glyph-sampling)
+
+## Previous release · v0.2.0-beta
+
+The archived downloads below predate the text fix.
 
 The bundle fixes the black screen in *Future Coordinates* and the bright blocks on Eren’s face in *The Last Wings of Mankind* and *CHAIN*.
 
@@ -10,7 +20,7 @@ The bundle fixes the black screen in *Future Coordinates* and the bright blocks 
 
 [English](docs/en.md) · [简体中文](docs/zh-Hans.md) · [繁體中文](docs/zh-Hant.md) · [日本語](docs/ja.md) · [한국어](docs/ko.md) · [Español](docs/es.md) · [Português (Brasil)](docs/pt-BR.md) · [Français](docs/fr.md) · [Deutsch](docs/de.md) · [Italiano](docs/it.md) · [Bahasa Indonesia](docs/id.md)
 
-**Emulators only.** Tested in the opening scenes on Windows with Citra Nightly 2104 diagnostic builds and Vulkan. Android, Azahar, MMJ and OpenGL are unverified. Do not install on a 3DS.
+**Emulators only.** The original graphics fixes were tested in opening scenes on Windows with Citra Nightly 2104 diagnostic builds and Vulkan. The new text checks used OpenGL on the CHAIN and Future Coordinates update programs. Android, Azahar and MMJ remain unverified. Do not install on a 3DS.
 
 ![Black screen in the top row and bright facial artifacts in the two lower rows](docs/compare.png)
 
@@ -22,13 +32,13 @@ Left to right — original rendering and patched rendering. Top to bottom — *F
 
 For the Japanese 3DS version (00040000001AE100). Changes one startup display transfer buffer allocation and its release. Tested on Citra Nightly 2104. This targets invalid GPU address reports only. The v0.2.0 patcher and ZIP do not include it.
 
-## Patcher.html · three-game bundle
+## Using Patcher.html
 
 1. Back up your save and leave 2 GB free. Open the downloaded HTML file in a browser.
 2. Select your game and open a decrypted, uncompressed `.3ds` or `.cci` file in a current desktop browser.
 3. Save **either** a patched copy **or** `code.ips`. Start the copy without IPS or a save state. To undo, open the original. For IPS, follow the steps below.
 
-## IPS · three-game bundle
+## Combined IPS files
 
 If a separate update is installed, it can override the program inside the ROM. Use the **Update** IPS for that program instead of exporting from the base game. A translation that changes only text or textures can use the same IPS. If it also changes the executable, compatibility is unverified. Use one patch at a time.
 

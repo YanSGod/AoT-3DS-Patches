@@ -6,7 +6,9 @@
 
 > [Escape from Certain Death · Experimental IPS for startup GPU address warnings. Separate from Patcher.html and the ZIP.](../JFS/README.md) · `00040000001AE100`
 
-## v0.2.0-beta
+## main
+
+High-resolution text fix for CHAIN and Future Coordinates (base and update), and The Last Wings of Mankind (update only). It reduces seams between glyphs across languages. Use one combined IPS.
 
 **For emulators only. Do not install on a 3DS.**
 

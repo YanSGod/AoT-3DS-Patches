@@ -6,7 +6,9 @@
 
 > [Escape from Certain Death · IPS eksperimental untuk peringatan alamat GPU saat memulai gim. Unduh terpisah dari Patcher.html dan ZIP.](../JFS/README.md) · `00040000001AE100`
 
-## v0.2.0-beta
+## main
+
+Perbaikan garis antarhuruf pada resolusi tinggi berlaku untuk semua bahasa. Dukungan mencakup CHAIN dan Future Coordinates (gim dasar dan pembaruan) serta gim pertama (hanya pembaruan). Gunakan satu IPS gabungan.
 
 **Khusus emulator. Jangan pasang di konsol 3DS.**
 

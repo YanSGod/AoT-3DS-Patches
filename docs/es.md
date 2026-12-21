@@ -6,7 +6,9 @@
 
 > [Escape from Certain Death · IPS experimental para los avisos de dirección de GPU al iniciar. Se descarga aparte de Patcher.html y del ZIP.](../JFS/README.md) · `00040000001AE100`
 
-## v0.2.0-beta
+## main
+
+La corrección de las líneas entre caracteres a alta resolución funciona en todos los idiomas. Cubre CHAIN y Future Coordinates (juego base y actualización) y la primera entrega (solo actualización). Usa un único IPS combinado.
 
 **Solo para emuladores. No lo instales en una consola 3DS.**
 

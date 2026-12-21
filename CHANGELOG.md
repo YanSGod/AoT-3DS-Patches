@@ -1,3 +1,8 @@
+# Unreleased · high-resolution text
+
+- Reduced seams between glyphs on both CHAIN and Future Coordinates layouts and on the first game’s update. The original base game retains the earlier graphics fix only.
+- Updated the offline patcher and five combined IPS files. The patcher checks all four text instructions before writing. The v0.2.0-beta release and standalone JFS patch are unchanged.
+
 # Standalone experimental patch · JFS 0.1
 
 - [Escape from Certain Death](JFS/README.md) — use a graphics allocation for a startup display transfer. Distributed separately. The v0.2.0-beta downloads are unchanged.
