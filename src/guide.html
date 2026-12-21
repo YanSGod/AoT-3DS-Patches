@@ -10,12 +10,14 @@ section{border-top:1px solid #43665d;margin:2em 0;scroll-margin-top:1em}table{wi
 <noscript><a href="https://github.com/YanSGod/AoT-3DS-Rendering-Fix#readme">English · GitHub</a></noscript>
 <div id="topics"></div>
 <p><a href="https://github.com/YanSGod/AoT-3DS-Rendering-Fix/tree/main/JFS" data-i="1"></a> <code>00040000001AE100</code></p>
-<h2>main</h2>
+<h2>5× · Citra</h2>
 <aside data-i="2"></aside>
 <article><ul id="titles"></ul>
 <p data-i="3"></p>
 <a class="cta" data-i="4" href="https://github.com/YanSGod/AoT-3DS-Rendering-Fix/raw/refs/heads/main/Patcher.html"></a>
 </article>
+<a href="glyphs.png"><img src="glyphs.png" alt="5× · Citra"></a>
+<p id="glyph-caption"></p>
 <nav><b>IPS</b><a data-i="5" href="#compatibility"></a></nav>
 <p data-i="6"></p><code>load/mods/&lt;Title ID&gt;/code.ips</code>
 <ul id="ips"></ul><p data-i="7"></p>
@@ -34,6 +36,8 @@ menu.value=chooseLanguage([selected,...(navigator.languages||[]),navigator.langu
 function display(){
  const [name,...labels]=translations[menu.value];
  document.documentElement.lang=menu.value;
+ document.getElementById('glyph-caption').textContent=helpPages[menu.value].caption;
+ document.querySelector('img[src="glyphs.png"]').alt=helpPages[menu.value].caption;
  document.getElementById("topics").innerHTML=helpPages[menu.value].nav;
  document.getElementById("help").innerHTML=helpPages[menu.value].body;
  const titles=names[menu.value];

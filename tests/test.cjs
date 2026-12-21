@@ -144,6 +144,10 @@ test('all localized help links, sections and supported methods',()=>{
   const md=fs.readFileSync('docs/'+k+'.md','utf8')
   const {headings,sections,sampling}=help[k]
   assert(sampling && md.includes(sampling) && web.includes(sampling))
+  const caption=help[k].caption
+  assert(caption && md.includes(caption) && web.includes(caption))
+  assert(md.includes('](glyphs.png)') && web.includes('src="glyphs.png"'))
+  assert(root.includes('](docs/glyphs.png)') && fs.existsSync('docs/glyphs.png'))
   assert.deepEqual(sections.map(x=>x.length),[3,2,2,2,2])
   for(const [i,id] of ['faq','compatibility','recovery','rendering','roadmap'].entries()){
    assert(md.includes('](#'+id+')')&&md.includes('<a name="'+id+'"></a>'))

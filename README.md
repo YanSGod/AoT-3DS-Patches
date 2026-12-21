@@ -1,30 +1,38 @@
 # Attack on Titan · 3DS rendering fixes
 
-**[Escape from Certain Death · 绝境逢生](JFS/README.md)** — [Standalone experimental IPS](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/raw/refs/heads/main/JFS/code.ips) for startup GPU address warnings. Use this separate download for Title ID `00040000001AE100`. It remains separate from the three-game patches.
+Emulator patches for the Japanese 3DS games. Fixes include black screens in *Future Coordinates*, bright blocks on faces in *Wings* and *CHAIN*, and vertical lines between characters at high internal resolutions.
 
-## Three-game patches · main
-
-[Download the current Patcher.html](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/raw/refs/heads/main/Patcher.html) · [Combined IPS files](#combined-ips-files)
-
-The current patches retain the original graphics fixes and reduce vertical seams between letters, digits, kana and kanji at high internal resolutions. This applies to CHAIN and Future Coordinates (base and update), plus the first game (update only). The first game’s base IPS retains its original rendering fix. Font files and character spacing stay unchanged.
-
-Use one combined patch on an unpatched copy. If your ROM already has an embedded rendering fix, start again from your clean backup. [Test coverage and implementation](docs/research.md#glyph-sampling)
-
-## Previous release · v0.2.0-beta
-
-The archived downloads below predate the text fix.
-
-The bundle fixes the black screen in *Future Coordinates* and the bright blocks on Eren’s face in *The Last Wings of Mankind* and *CHAIN*.
-
-[Download Patcher.html](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.2.0-beta/Patcher.html) · [Download ZIP with IPS patches](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.2.0-beta/AoT-IPS.zip) · [Guide in your language](https://yansgod.github.io/AoT-3DS-Rendering-Fix/)
+**[Download the latest Patcher.html](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/raw/refs/heads/main/Patcher.html)** · [Combined IPS files](#combined-ips-files) · [Installation guide](https://yansgod.github.io/AoT-3DS-Rendering-Fix/) · [Separate experimental patch for Escape from Certain Death](JFS/README.md)
 
 [English](docs/en.md) · [简体中文](docs/zh-Hans.md) · [繁體中文](docs/zh-Hant.md) · [日本語](docs/ja.md) · [한국어](docs/ko.md) · [Español](docs/es.md) · [Português (Brasil)](docs/pt-BR.md) · [Français](docs/fr.md) · [Deutsch](docs/de.md) · [Italiano](docs/it.md) · [Bahasa Indonesia](docs/id.md)
 
-**Emulators only.** The original graphics fixes were tested in opening scenes on Windows with Citra Nightly 2104 diagnostic builds and Vulkan. The new text checks used OpenGL on the CHAIN and Future Coordinates update programs. Android, Azahar and MMJ remain unverified. Do not install on a 3DS.
+**For emulators only. Do not install on a 3DS.**
+
+## New · Smoother text at high resolutions
+
+At 5× internal resolution, a thin vertical line can appear where one character ends and the next begins. The fix gives each glyph a transparent edge for filtering and compensates for it when drawing. The original font, weight, spacing and text position stay the same.
+
+![Before and after the fix at 5× in Citra. Arrows mark seams between Japanese characters, Latin letters, digits and Chinese characters.](docs/glyphs.png)
+
+Compare the edges above the arrows, especially between 拔 and 出 in the bottom row. Both columns use the same internal resolution. The middle row uses a test string. The effect is most visible where strokes reach the edge of a character. Text baked into images is unaffected.
+
+| Game | Base game | Update |
+|---|---|---|
+| The Last Wings of Mankind | Original graphics fix only | Graphics + text |
+| The Last Wings of Mankind CHAIN | Graphics + text | Graphics + text |
+| Future Coordinates | Graphics + text | Graphics + text |
+
+The current **main** downloads combine both fixes where supported. Apply one matching patch to an unpatched copy. If your ROM already has an embedded rendering fix, start from a clean backup. The [v0.2.0-beta archive](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/tag/v0.2.0-beta) predates the text fix.
+
+Tested on Windows with Citra Nightly 2104 and OpenGL using the CHAIN and Future Coordinates update programs. Three other text layouts passed static checks. [Measurements and test coverage](docs/research.md#glyph-sampling)
+
+## Black screens and facial artifacts
 
 ![Black screen in the top row and bright facial artifacts in the two lower rows](docs/compare.png)
 
 Left to right — original rendering and patched rendering. Top to bottom — *Future Coordinates*, *The Last Wings of Mankind*, *CHAIN*.
+
+Opening scenes tested on Windows with Citra Nightly 2104 diagnostic builds and Vulkan. Android, Azahar and MMJ remain unverified.
 
 ## Escape from Certain Death · 绝境逢生 (experimental)
 

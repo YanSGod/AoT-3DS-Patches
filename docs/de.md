@@ -6,11 +6,15 @@
 
 > [Escape from Certain Death · Experimenteller IPS-Patch für GPU-Adresswarnungen beim Start. Separater Download außerhalb von Patcher.html und ZIP.](../JFS/README.md) · `00040000001AE100`
 
-## main
+**Nur für Emulatoren. Nicht auf einem 3DS installieren.**
+
+## 5× · Citra
 
 Die Korrektur für Linien zwischen Zeichen bei hoher Auflösung gilt für alle Sprachen. Sie unterstützt CHAIN und Future Coordinates (Grundspiel und Update) sowie den ersten Teil (nur Update). Verwende nur eine kombinierte IPS-Datei.
 
-**Nur für Emulatoren. Nicht auf einem 3DS installieren.**
+![5× · Citra](glyphs.png)
+
+Beide Bilder zeigen die fünffache interne Auflösung. Vergleiche die Kanten über den Pfeilen vor der Korrektur (links) und danach (rechts). Schrift und Zeichenabstand bleiben gleich.
 
 - **Attack on Titan: The Last Wings of Mankind** · `00040000000DF800`
 - **Attack on Titan: The Last Wings of Mankind CHAIN** · `0004000000134500`

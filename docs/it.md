@@ -6,11 +6,15 @@
 
 > [Escape from Certain Death · IPS sperimentale per gli avvisi sugli indirizzi GPU all’avvio. Download separato da Patcher.html e dallo ZIP.](../JFS/README.md) · `00040000001AE100`
 
-## main
+**Solo per emulatori. Non installare sulla console 3DS.**
+
+## 5× · Citra
 
 La correzione delle linee tra caratteri ad alta risoluzione vale per tutte le lingue. Copre CHAIN e Future Coordinates (gioco base e aggiornamento) e il primo titolo (solo aggiornamento). Usa un unico IPS combinato.
 
-**Solo per emulatori. Non installare sulla console 3DS.**
+![5× · Citra](glyphs.png)
+
+Entrambe le immagini usano una risoluzione interna di 5×. Confronta i bordi sopra le frecce prima (a sinistra) e dopo (a destra). Il carattere e la spaziatura restano invariati.
 
 - **Shingeki no Kyojin: Jinrui Saigo no Tsubasa** · `00040000000DF800`
 - **Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN** · `0004000000134500`

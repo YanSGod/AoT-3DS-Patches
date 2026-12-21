@@ -6,11 +6,15 @@
 
 > [Escape from Certain Death · IPS expérimental pour les alertes d’adresse GPU au démarrage. Téléchargement séparé du ZIP et de Patcher.html.](../JFS/README.md) · `00040000001AE100`
 
-## main
+**Réservé aux émulateurs. Ne pas installer sur une console 3DS.**
+
+## 5× · Citra
 
 La correction des traits entre les caractères en haute résolution concerne toutes les langues. Elle couvre CHAIN et Future Coordinates (jeu de base et mise à jour) et le premier jeu (mise à jour uniquement). Utilisez un seul IPS combiné.
 
-**Réservé aux émulateurs. Ne pas installer sur une console 3DS.**
+![5× · Citra](glyphs.png)
+
+Les deux images utilisent une résolution interne de 5×. Comparez les bords au-dessus des flèches avant (à gauche) et après (à droite). La police et l’espacement restent identiques.
 
 - **Attack on Titan : The Last Wings of Mankind** · `00040000000DF800`
 - **Attack on Titan : The Last Wings of Mankind CHAIN** · `0004000000134500`

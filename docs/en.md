@@ -6,11 +6,15 @@
 
 > [Escape from Certain Death · Experimental IPS for startup GPU address warnings. Separate from Patcher.html and the ZIP.](../JFS/README.md) · `00040000001AE100`
 
-## main
+**For emulators only. Do not install on a 3DS.**
+
+## 5× · Citra
 
 High-resolution text fix for CHAIN and Future Coordinates (base and update), and The Last Wings of Mankind (update only). It reduces seams between glyphs across languages. Use one combined IPS.
 
-**For emulators only. Do not install on a 3DS.**
+![5× · Citra](glyphs.png)
+
+At 5× internal resolution, compare the edges above the arrows. The left side shows the original rendering and the right side shows the fix. Font and spacing are unchanged.
 
 - **Attack on Titan: The Last Wings of Mankind** · `00040000000DF800`
 - **Attack on Titan: The Last Wings of Mankind CHAIN** · `0004000000134500`

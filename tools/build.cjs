@@ -29,14 +29,14 @@ function support(k){
   md.push('<a name="'+ids[i]+'"></a>\n\n## '+h+'\n\n'+parts.join('\n')+(link?'\n\n['+link[0]+']('+link[1]+')':''))
   html.push('<section id="'+ids[i]+'"><h2>'+esc(h)+'</h2>'+lines.map((line,j)=>'<p>'+esc(line)+'</p>'+(i===1&&j===0?table:'')).join('')+(link?'<a href="'+link[1]+'">'+link[0]+'</a>':'')+'</section>')
  })
- pages[k]={nav:htmlNav,body:html.join('')}
+ pages[k]={caption:help[k].caption,nav:htmlNav,body:html.join('')}
  return {nav:mdNav,body:md.join('\n\n')}
 }
 const jfs=require('../src/jfs.json')
 const nav=Object.entries(dict).map(([k,v])=>'['+v[0]+']('+k+'.md)').join(' · ')
 for(const [k,v] of Object.entries(dict)){
  const info=support(k)
- const body=[nav,'# '+v[1],info.nav,'> ['+jfs[k]+'](../JFS/README.md) · `00040000001AE100`','## main',help[k].sampling,'**'+v[3]+'**',editions.map(p=>'- **'+names[k][p.key]+'** · `'+p.tid+'`').join('\n'),
+ const body=[nav,'# '+v[1],info.nav,'> ['+jfs[k]+'](../JFS/README.md) · `00040000001AE100`','**'+v[3]+'**','## 5× · Citra',help[k].sampling,'![5× · Citra](glyphs.png)',help[k].caption,editions.map(p=>'- **'+names[k][p.key]+'** · `'+p.tid+'`').join('\n'),
  require('../src/guide.json')[k][2].replace('Patcher.html','[Patcher.html](../Patcher.html)'),
  '## IPS',require('../src/guide.json')[k][3],'`load/mods/<Title ID>/code.ips`',editions.map(p=>'- '+names[k][p.key]+' · '+p.patches.map(x=>'['+(x.label?names[k][x.label]:'IPS')+'](../patches/'+x.file+')').join(' / ')).join('\n'),info.body]
  fs.writeFileSync('docs/'+k+'.md',body.join('\n\n')+'\n')
