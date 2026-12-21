@@ -1,0 +1,28 @@
+name: 60 FPS preview
+on:
+  push:
+    tags: ['fps60-beta.*']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test tests/test.cjs tests/jfs.cjs tests/fps60.cjs
+      - run: python3 FPS60/build.py && cd dist && sha256sum -c SHA256SUMS
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 FPS60/build.py
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/CHAIN-60FPS.zip dist/MNZ-60FPS.zip dist/SHA256SUMS --verify-tag --prerelease --title "60 FPS · CHAIN / 未来的坐标 · Citra Beta" --notes-file FPS60/README.md

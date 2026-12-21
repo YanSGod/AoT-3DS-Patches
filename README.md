@@ -9,6 +9,10 @@
 | Future Coordinates · 未来的坐标 | Black screens + text seams · 黑屏、字间切线 | [Coordinates ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Future-Coordinates-3DS.zip) |
 | 死地逃生 · JFS | Missing dialogue + startup GPU errors · 对白缺失、开场 GPU 报错 | [Escape ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Escape-from-Certain-Death-3DS.zip) |
 
+**[60 FPS · CHAIN / 未来的坐标](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/tag/fps60-beta.1)** · [兼容性与测试说明 / Preview notes](FPS60/README.md)
+
+仅支持指定的中文公开测试版，已含渲染修复。无需重复应用上表补丁。For the listed Chinese test builds only. Emulator preview, no hardware support.
+
 Extract the ZIP and open **START.md**. Japanese releases, emulator only. Back up saves first. No games or voice data included.
 
 解压后先看 **START.md**。仅供模拟器使用，安装前请备份存档。初代和 CHAIN 请按游戏标题区分。已有旧补丁时，先移出旧文件，避免重复加载。
