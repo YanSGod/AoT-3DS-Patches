@@ -9,13 +9,13 @@ const html=read('index.html').replace('__NAMES__',JSON.stringify(names)).replace
 fs.writeFileSync('Patcher.html',html)
 const help=require('../src/help.json')
 const ids=['faq','compatibility','recovery','rendering','roadmap']
-const root='https://github.com/YanSGod/AoT-3DS-Rendering-Fix'
+const root='https://github.com/YanSGod/AoT-3DS-Patches'
 const pages={}
 function support(k){
  const {headings,sections}=help[k]
  const matrix=editions.map(g=>[names[k][g.key],g.tid,g.patches.map(x=>names[k][x.label]).join(' / ')])
  const rows=[['3DS','Title ID','IPS'],...matrix]
- const links=[null,null,null,['research.md',root+'/blob/main/docs/research.md'],['GitHub Issues',root+'/issues/new/choose']]
+ const links=[null,null,null,['research.md',root+'/blob/main/docs/research.md'],[require('../src/navigation.json')[k][4],root+'/issues/new/choose']]
  const esc=x=>x.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
  const table='<table>'+rows.map((row,i)=>{const tag=i?'td':'th';return '<tr>'+row.map(x=>'<'+tag+'>'+esc(x)+'</'+tag+'>').join('')+'</tr>'}).join('')+'</table>'
  const mdTable=rows.map(row=>'| '+row.join(' | ')+' |').toSpliced(1,0,'|---|---|---|').join('\n')
@@ -41,7 +41,7 @@ function downloads(k){
  const all=[...editions,{key:'jfs',tid:'00040000001AE100'}]
  return all.map(({key,tid})=>({
   title:names[k][key]||jfs,tid,
-  fps:fpsFiles[key]?root+'/releases/download/fps60-beta.1/'+fpsFiles[key]+'-60FPS.zip':null,
+  fps:fpsFiles[key]?root+'/releases/download/fps60-beta.2/'+fpsFiles[key]+'-60FPS.zip':null,
   description:key==='jfs'?voice:(key==='coordinates'?black:face)+' · '+text+(key==='wings'?' ('+names[k].update+')':''),
   url:root+'/releases/download/'+release.version+'/'+release.assets[key],
   file:key==='jfs'?'JFS.html':'Patcher.html'
@@ -54,7 +54,8 @@ for(const [k,v] of Object.entries(dict)){
  const [heading,intro,graphics,limit]=project[k]
  pages[k].project=project[k]
  pages[k].choose=copy[k][0]
- const body=[nav,'# '+heading,intro,'## '+copy[k][0],'**'+v[3]+'**',pages[k].downloads.map(x=>'- ['+x.title+' ↓ ZIP]('+x.url+') · `'+x.tid+'` · '+x.description+' → `'+x.file+'`'+(x.fps?' · [60 FPS β ↓ ZIP]('+x.fps+')':'')).join('\n'),'**[60 FPS β](../FPS60/README.md)** · '+limit,'[JFS.html · '+copy[k][4]+' · EN / 中文](../JFS/README.md)','## '+graphics+' · Patcher.html',info.nav,'## 5× · Citra',help[k].sampling,'![5× · Citra](glyphs.png)',help[k].caption,editions.map(p=>'- **'+names[k][p.key]+'** · `'+p.tid+'`').join('\n'),
+ pages[k].ui=require('../src/navigation.json')[k]
+ const body=[nav,'# '+heading,intro,'## '+copy[k][0],'**'+v[3]+'**',pages[k].downloads.map(x=>'- ['+x.title+' ↓ ZIP]('+x.url+') · `'+x.tid+'` · '+x.description+(x.fps?' · [60 FPS β ↓ ZIP]('+x.fps+')':'')).join('\n'),'**[60 FPS β](../FPS60/README.md)** · '+limit,'['+copy[k][4]+' · '+pages[k].ui[2]+'](../JFS/README.md)','## '+graphics+' · Patcher.html',info.nav,'## 5× · Citra',help[k].sampling,'![5× · Citra](glyphs.png)',help[k].caption,editions.map(p=>'- **'+names[k][p.key]+'** · `'+p.tid+'`').join('\n'),
  require('../src/guide.json')[k][2].replace('Patcher.html','[Patcher.html](../Patcher.html)'),
  '## IPS',require('../src/guide.json')[k][3],'`load/mods/<Title ID>/code.ips`',editions.map(p=>'- '+names[k][p.key]+' · '+p.patches.map(x=>'['+(x.label?names[k][x.label]:'IPS')+'](../patches/'+x.file+')').join(' / ')).join('\n'),info.body]
  fs.writeFileSync('docs/'+k+'.md',body.join('\n\n')+'\n')

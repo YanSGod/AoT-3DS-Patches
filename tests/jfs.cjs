@@ -44,7 +44,7 @@ test('every guide has one download per game, including one combined JFS tool',()
  const release=require('../src/release.json')
  const page=fs.readFileSync('docs/index.html','utf8')
  const pages=JSON.parse(page.match(/const helpPages=(.*);/)[1])
- const base='https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/'+release.version+'/'
+ const base='https://github.com/YanSGod/AoT-3DS-Patches/releases/download/'+release.version+'/'
  const expected=Object.values(release.assets).map(name=>base+name)
  assert.equal(new Set(expected).size,4)
  for(const [k,{downloads}] of Object.entries(pages)){

@@ -19,7 +19,8 @@ async function apply60(file,profile){
  if(ascii(hdr,256,4)!=='NCCH'||!(hdr[0x18f]&4)||(hdr[0x20d]&1)||
     hdr[0x18e]!==0||u32(hdr,0x1a8)!==1||!(u32(hdr,0x574)&0x40000))fail()
  const end=u32(hdr,0x218)
- if(end!==profile.end || new DataView(hdr.buffer).getBigUint64(0x118,true)!==BigInt('0x'+profile.tid))fail()
+ const layout=profile.layouts[end]
+ if(!layout || new DataView(hdr.buffer).getBigUint64(0x118,true)!==BigInt('0x'+profile.tid))fail()
  const ex=part+u32(hdr,0x1a0)*512,exSize=u32(hdr,0x1a4)*512
  if(ex<part+0xa00||ex+exSize>file.size)fail()
  const table=await read(ex,512)
@@ -32,9 +33,9 @@ async function apply60(file,profile){
  const start=ex+512+u32(table,slot*16+8),len=u32(table,slot*16+12)
  if(len<end||len>32*1024*1024||start+len>ex+exSize)fail()
  const code=await read(start,len)
- const hash=Array.from(await digest(code),x=>x.toString(16).padStart(2,'0')).join('')
- if(hash!==profile.sha || u32(code,profile.site)!==0x0a00000d)fail()
- code.set(bytesOf('00f020e3'),profile.site)
+ const hash=Array.from(await digest(code.subarray(layout.site-296,layout.site+176)),x=>x.toString(16).padStart(2,'0')).join('')
+ if(hash!==layout.sha || u32(code,layout.site)!==0x0a00000d)fail()
+ code.set(bytesOf('00f020e3'),layout.site)
  // Rebuild ExeFS metadata for the new copy. The original file stays unchanged.
  table.set(await digest(code),480-slot*32)
  const sum=await digest(table)

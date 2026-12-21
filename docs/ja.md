@@ -8,14 +8,14 @@
 
 **エミュレーター専用です。3DS 実機では使用しないでください。**
 
-- [進撃の巨人 ～人類最後の翼～ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Wings-3DS.zip) · `00040000000DF800` · 顔の光る斑点 · 文字間の縦線 (更新後) → `Patcher.html`
-- [進撃の巨人 ～人類最後の翼～ CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Wings-CHAIN-3DS.zip) · `0004000000134500` · 顔の光る斑点 · 文字間の縦線 → `Patcher.html` · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/fps60-beta.1/CHAIN-60FPS.zip)
-- [進撃の巨人２～未来の座標～ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Future-Coordinates-3DS.zip) · `00040000001AA200` · 画面の暗転 · 文字間の縦線 → `Patcher.html` · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/fps60-beta.1/MNZ-60FPS.zip)
-- [死地からの脱出 ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · 音声抜けと起動時の GPU エラー → `JFS.html`
+- [進撃の巨人 ～人類最後の翼～ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Wings-3DS.zip) · `00040000000DF800` · 顔の光る斑点 · 文字間の縦線 (更新後)
+- [進撃の巨人 ～人類最後の翼～ CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Wings-CHAIN-3DS.zip) · `0004000000134500` · 顔の光る斑点 · 文字間の縦線 · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/fps60-beta.2/CHAIN-60FPS.zip)
+- [進撃の巨人２～未来の座標～ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Future-Coordinates-3DS.zip) · `00040000001AA200` · 画面の暗転 · 文字間の縦線 · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/fps60-beta.2/MNZ-60FPS.zip)
+- [死地からの脱出 ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · 音声抜けと起動時の GPU エラー
 
-**[60 FPS β](../FPS60/README.md)** · 描画修正済みの指定中国語テスト版専用。速度は 100% に設定してください。
+**[60 FPS β](../FPS60/README.md)** · 速度は 100% に設定してください。
 
-[JFS.html · 死地からの脱出 · EN / 中文](../JFS/README.md)
+[死地からの脱出 · 使い方](../JFS/README.md)
 
 ## 描画と文字 · Patcher.html
 
@@ -81,7 +81,7 @@
 - 初代と CHAIN では光彩の縮小時に不適切なフィルターが使われ、エレンの顔に明るいブロックが重なります。線形補間で光彩を残します。
 - 『未来の座標』では補助描画に前の深度バッファが残り、場面が隠れることがあります。補助描画で深度の割り当てを解除し、主描画で戻します。
 
-[research.md](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/blob/main/docs/research.md)
+[research.md](https://github.com/YanSGod/AoT-3DS-Patches/blob/main/docs/research.md)
 
 <a name="roadmap"></a>
 
@@ -90,4 +90,4 @@
 - 強い逆光ではかすみが残ります。未認識のエミュレーターでは元の描画に戻ります。後半の任務は未確認です。
 - 今後は Android の IPS 読み込み、PC 版 Azahar、OpenGL、後半の任務を検証します。報告には場面、エミュレーターの版、GPU、解像度、適用方法を記し、ゲームやセーブは添付しないでください。
 
-[GitHub Issues](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/issues/new/choose)
+[不具合報告](https://github.com/YanSGod/AoT-3DS-Patches/issues/new/choose)

@@ -8,14 +8,14 @@
 
 **僅供模擬器使用，請勿安裝至 3DS 主機。**
 
-- [進擊的巨人 ～人類最後之翼～ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Wings-3DS.zip) · `00040000000DF800` · 臉部亮塊 · 字間切線 (更新版) → `Patcher.html`
-- [進擊的巨人 ～人類最後之翼～ CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Wings-CHAIN-3DS.zip) · `0004000000134500` · 臉部亮塊 · 字間切線 → `Patcher.html` · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/fps60-beta.1/CHAIN-60FPS.zip)
-- [進擊的巨人 2 ～未來的座標～ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Future-Coordinates-3DS.zip) · `00040000001AA200` · 黑畫面 · 字間切線 → `Patcher.html` · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/fps60-beta.1/MNZ-60FPS.zip)
-- [死地逃生 ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · 音樂正常但沒有對白 · 開場 GPU 位址錯誤 → `JFS.html`
+- [進擊的巨人 ～人類最後之翼～ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Wings-3DS.zip) · `00040000000DF800` · 臉部亮塊 · 字間切線 (更新版)
+- [進擊的巨人 ～人類最後之翼～ CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Wings-CHAIN-3DS.zip) · `0004000000134500` · 臉部亮塊 · 字間切線 · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/fps60-beta.2/CHAIN-60FPS.zip)
+- [進擊的巨人 2 ～未來的座標～ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Future-Coordinates-3DS.zip) · `00040000001AA200` · 黑畫面 · 字間切線 · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/fps60-beta.2/MNZ-60FPS.zip)
+- [死地逃生 ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · 音樂正常但沒有對白 · 開場 GPU 位址錯誤
 
-**[60 FPS β](../FPS60/README.md)** · 僅限指定的中文公開測試版，已含畫面修復。模擬速度維持 100%，無需疊加。
+**[60 FPS β](../FPS60/README.md)** · 模擬速度維持 100%。
 
-[JFS.html · 死地逃生 · EN / 中文](../JFS/README.md)
+[死地逃生 · 使用指南](../JFS/README.md)
 
 ## 畫面與文字 · Patcher.html
 
@@ -81,7 +81,7 @@
 - 初代與 CHAIN 縮小光暈貼圖時選錯了濾鏡，亮塊疊回畫面後遮住艾連的臉與頭髮。線性取樣能保留光暈。
 - 《未來的座標》的輔助繪製可能沿用先前的深度緩衝，遮住場景。修補程式在輔助繪製時解除深度綁定，回到主畫面時恢復。
 
-[research.md](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/blob/main/docs/research.md)
+[research.md](https://github.com/YanSGod/AoT-3DS-Patches/blob/main/docs/research.md)
 
 <a name="roadmap"></a>
 
@@ -90,4 +90,4 @@
 - 強烈逆光下仍可能有霧感。修正版 ROM 無法辨識模擬器時會沿用原繪製方式。後續任務尚未全面驗證。
 - 接下來測試 Android 載入 IPS、電腦版 Azahar、OpenGL 和後續任務。回報請附場景、模擬器版本、顯示卡、解析度及修補方式，勿上傳遊戲或存檔。
 
-[GitHub Issues](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/issues/new/choose)
+[回報問題](https://github.com/YanSGod/AoT-3DS-Patches/issues/new/choose)

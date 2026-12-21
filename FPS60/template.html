@@ -9,7 +9,7 @@ h1{font-size:clamp(24px,5vw,34px);line-height:1.4}p,li{color:#c6d4d1}section{pad
 </style>
 <header>3DS　/　__ID__　/　60 FPS</header>
 <h1>__TITLE__</h1>
-<p>适用于本工程的公开测试版。将目标帧率从 30 提高到 60，保留原有的时间步长计算和渲染补丁。</p>
+<p>将目标帧率从 30 提高到 60，保留原有计时逻辑。</p>
 <section><input type="file" accept=".3ds,.cci" id="file" hidden><button id="choose">选择游戏文件</button>
 <output id="status" aria-live="polite">请使用电脑浏览器打开，预留一个游戏副本的空间。</output>
 <a id="save" hidden>另存 60 帧副本</a>
@@ -17,7 +17,7 @@ h1{font-size:clamp(24px,5vw,34px);line-height:1.4}p,li{color:#c6d4d1}section{pad
 <ol><li>先备份存档。关闭游戏，移出冲突的 code.ips 和 ExeFS 覆盖。</li>
 <li>启动新副本，模拟速度保持 100%，不要读旧即时存档。</li>
 <li>要恢复 30 帧，重新打开原文件即可。性能不足时帧率可能下降。</li></ol>
-<p>已检查任务计时，尚未覆盖全部动作、剧情及联机。请勿分享生成的游戏副本。</p>
+<p></p>
 <script>
 const profile=__PROFILE__
 __CORE__
@@ -38,7 +38,7 @@ file.onchange=async()=>{
   save.download=profile.key+'-60FPS.'+(/\.cci$/i.test(input.name)?'cci':'3ds')
   save.hidden=false
   msg.textContent='已核对程序与修改位置，可以保存副本。'
- }catch(e){msg.textContent='版本不符或文件无法读取。请使用本作匹配的未改帧率公开测试版。'}
+ }catch(e){msg.textContent='无法匹配程序，请选择尚未修改帧率的游戏文件。'}
  finally{button.disabled=false;file.value=''}
 }
 </script></html>

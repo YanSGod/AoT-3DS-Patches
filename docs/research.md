@@ -44,7 +44,7 @@ The first two base games were rebuilt locally from extracted Japanese assets and
 
 The unupdated Future Coordinates image ran for 90 seconds at 3× with the embedded fix and no IPS. The city and character appeared. The log showed 364 observed auxiliary-to-main transitions with no missing depth restoration. Updated ROM outputs matched the previously tested copies byte for byte. A separately installed update was not tested.
 
-[Citra Vulkan experiments and build instructions](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/tree/main/emulator)
+[Citra Vulkan experiments and build instructions](https://github.com/YanSGod/AoT-3DS-Patches/tree/main/emulator)
 
 ## Glyph sampling
 

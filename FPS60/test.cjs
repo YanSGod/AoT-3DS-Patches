@@ -10,18 +10,19 @@ async function test(){
  const read=async (f,i,n)=>Buffer.from(await f.slice(i,i+n).arrayBuffer())
  const part=(await read(file,288,4)).readUInt32LE()*512
  const ex=part+(await read(file,part+416,4)).readUInt32LE()*512
+ const site=p.layouts[(await read(file,part+0x218,4)).readUInt32LE()].site
  const table=await read(result,ex,512)
  const start=ex+512+table.readUInt32LE(8),len=table.readUInt32LE(12)
  const code=await read(result,start,len)
  const old=await read(file,start,len)
- assert.equal(old.readUInt32LE(p.site),0x0a00000d)
- old.writeUInt32LE(0xe320f000,p.site)
+ assert.equal(old.readUInt32LE(site),0x0a00000d)
+ old.writeUInt32LE(0xe320f000,site)
  assert.deepEqual(code,old)
  assert.deepEqual(hash(code),table.subarray(480))
  for(const x of [0x11c0,part+448])assert.deepEqual(hash(table),await read(result,x,32))
  for(let i=0;i<result.size;i+=8388608){
   const expected=await read(file,i,8388608)
-  for(const [addr,b] of [[0x11c0,hash(table)],[part+448,hash(table)],[ex+480,hash(code)],[start+p.site,Buffer.from('00f020e3','hex')]])
+  for(const [addr,b] of [[0x11c0,hash(table)],[part+448,hash(table)],[ex+480,hash(code)],[start+site,Buffer.from('00f020e3','hex')]])
    if(addr>=i && addr<i+expected.length)b.copy(expected,addr-i)
   assert(expected.equals(await read(result,i,8388608)))
  }

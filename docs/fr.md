@@ -8,14 +8,14 @@ Graphismes, texte, voix et fluidité. Vérifiez le jeu et sa version.
 
 **Réservé aux émulateurs. Ne pas installer sur une console 3DS.**
 
-- [Attack on Titan : The Last Wings of Mankind ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Wings-3DS.zip) · `00040000000DF800` · Taches lumineuses sur le visage · Traits entre les lettres (Mise à jour) → `Patcher.html`
-- [Attack on Titan : The Last Wings of Mankind CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Wings-CHAIN-3DS.zip) · `0004000000134500` · Taches lumineuses sur le visage · Traits entre les lettres → `Patcher.html` · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/fps60-beta.1/CHAIN-60FPS.zip)
-- [Attack on Titan 2 : Future Coordinates ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Future-Coordinates-3DS.zip) · `00040000001AA200` · Écran noir · Traits entre les lettres → `Patcher.html` · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/fps60-beta.1/MNZ-60FPS.zip)
-- [Escape from Certain Death ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · Voix et alertes GPU au démarrage → `JFS.html`
+- [Attack on Titan : The Last Wings of Mankind ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Wings-3DS.zip) · `00040000000DF800` · Taches lumineuses sur le visage · Traits entre les lettres (Mise à jour)
+- [Attack on Titan : The Last Wings of Mankind CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Wings-CHAIN-3DS.zip) · `0004000000134500` · Taches lumineuses sur le visage · Traits entre les lettres · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/fps60-beta.2/CHAIN-60FPS.zip)
+- [Attack on Titan 2 : Future Coordinates ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Future-Coordinates-3DS.zip) · `00040000001AA200` · Écran noir · Traits entre les lettres · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/fps60-beta.2/MNZ-60FPS.zip)
+- [Escape from Certain Death ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · Voix et alertes GPU au démarrage
 
-**[60 FPS β](../FPS60/README.md)** · Réservé aux versions de test chinoises indiquées, déjà corrigées. Vitesse à 100 %.
+**[60 FPS β](../FPS60/README.md)** · Vitesse à 100 %.
 
-[JFS.html · Escape from Certain Death · EN / 中文](../JFS/README.md)
+[Escape from Certain Death · Guide](../JFS/README.md)
 
 ## Graphismes et texte · Patcher.html
 
@@ -81,7 +81,7 @@ Fermez l’émulateur et placez un IPS nommé code.ips dans le dossier utilisate
 - Dans le premier jeu et CHAIN, le filtre de réduction du halo crée des blocs sur le visage d’Eren. Le filtrage linéaire préserve le halo.
 - Dans la suite, un ancien tampon de profondeur peut masquer la scène. Le correctif le détache pour la passe auxiliaire et le rétablit pour la passe principale.
 
-[research.md](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/blob/main/docs/research.md)
+[research.md](https://github.com/YanSGod/AoT-3DS-Patches/blob/main/docs/research.md)
 
 <a name="roadmap"></a>
 
@@ -90,4 +90,4 @@ Fermez l’émulateur et placez un IPS nommé code.ips dans le dossier utilisate
 - Un voile reste possible à contre-jour. Les émulateurs non reconnus conservent le rendu initial. Les missions suivantes restent à vérifier.
 - Prochains essais sur Android avec IPS, Azahar sur PC, OpenGL et les missions suivantes. Précisez scène, version, GPU, résolution et méthode sans joindre de jeu ni de sauvegarde.
 
-[GitHub Issues](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/issues/new/choose)
+[Signaler un problème](https://github.com/YanSGod/AoT-3DS-Patches/issues/new/choose)

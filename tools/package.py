@@ -68,7 +68,7 @@ Emulators only. Back up saves and mods. Use ips/Update.ips for a matching instal
 
 Alternatively open Patcher.html on desktop, select an unpatched, decrypted, uncompressed .3ds or .cci and save a new copy (2 GB free). Run the new copy without IPS or a separate update. Reopen the original to undo.
 
-https://yansgod.github.io/AoT-3DS-Rendering-Fix/
+https://yansgod.github.io/AoT-3DS-Patches/
 """
     files['START.md'] = notes.encode()
     package(key, files)

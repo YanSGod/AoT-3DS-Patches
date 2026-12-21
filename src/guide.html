@@ -1,90 +1,63 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AoT 3DS · Emulator patches</title>
+<html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>进击的巨人 3DS 系列补丁</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;padding:4vh 5vw;max-width:920px;background:#0e1b1b;color:#e7f6f2;font:17px/1.65 system-ui,sans-serif}header,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header b{letter-spacing:2px}a,header b{color:#b5efbf}select,code{color:#d0ece4;background:#18322f;padding:10px;border:1px solid #43665d;border-radius:7px}h1{line-height:1.15;font-size:clamp(30px,6vw,52px);margin:1em 0 .45em}article{margin:22px 0;padding:20px;background:#162c29;border-radius:14px}aside{color:#ffdda0}code{display:block;overflow-wrap:anywhere}img{width:100%;border-radius:10px}p{color:#c5d8d1}.cta{display:inline-block;background:#b5efbf;color:#10251e;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:700}footer{margin:32px 0}
-section{border-top:1px solid #43665d;margin:2em 0;scroll-margin-top:1em}table{width:100%;border-collapse:collapse;font-size:.9em}th,td{text-align:left;padding:.5em;border-bottom:1px solid #43665d;overflow-wrap:anywhere}#topics{margin-bottom:1.5em}#topics nav{justify-content:flex-start}section p{overflow-wrap:anywhere}@media(max-width:540px){table{table-layout:fixed}th:first-child{width:40%}}
-#downloads{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin:22px 0}#downloads article{display:flex;flex-direction:column;gap:9px;min-width:0;margin:0;border:1px solid #395850}#downloads div{display:flex;flex-wrap:wrap;gap:10px}#downloads a{font-size:.9rem;font-weight:700;border-bottom:1px solid currentColor;text-decoration:none}#downloads a+a,#fps-note a{color:#ffcf8b}#fps-note{border-left:3px solid #ffcf8b;padding-left:16px}#intro{font-size:1.1rem}#downloads strong{font-size:1.14rem;line-height:1.35;color:#fff}#downloads small{font:14px monospace;color:#b1c9bf}#downloads span{color:#d5e3de;margin-bottom:auto}#downloads b{margin-top:6px}summary{cursor:pointer}h1{margin-top:.65em}body{overflow-wrap:anywhere}
+*{box-sizing:border-box}body{margin:0;background:#f5f0e6;color:#1d2c2c;font:16px/1.65 system-ui,sans-serif;overflow-wrap:anywhere}header,main,footer{max-width:1140px;margin:auto;padding:0 26px}header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{padding-block:15px}header b{letter-spacing:.09em}header b:before{content:'◈';margin-right:10px;color:#af3927}a{color:#903321;text-underline-offset:4px}select,button{font:inherit;color:inherit;cursor:pointer}select{padding:5px 12px;border:1px solid #baae98;background:none}figure{margin:0;background:#17252a url(wall.svg) center center/cover no-repeat;color:#fff5dc}figure div{max-width:1140px;margin:auto;padding:52px 26px}h1,h2,h3{font-family:Georgia,"Songti SC","SimSun",serif;line-height:1.25}h1{font-size:clamp(36px,4.1vw,62px);margin:0 0 14px;max-width:58%;text-shadow:0 1px 6px #122}figure p{max-width:48%;margin:0;color:#eee3cf}main{padding-block:32px}.line{border-bottom:2px solid #273533;padding-bottom:15px;margin-bottom:23px}.line h2{margin:0;font-size:24px}.line span{font-size:14px;color:#863b2a}.desk{display:grid;grid-template-columns:34% 1fr;gap:4%}button{display:flex;text-align:left;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid #cec5b4;padding:20px 14px;gap:16px;font-weight:650}button i{font:italic 20px Georgia;color:#a33d2b}button[aria-pressed=true]{background:#1b3031;color:#fff4db;border-left:5px solid #c84930}button[aria-pressed=true] i{color:#f5c186}button:hover{box-shadow:inset 0 0 0 2px #bd5b40}article{min-width:0}article small{font:14px monospace;letter-spacing:.09em;color:#775643}article h2{margin:.4em 0;font-size:clamp(24px,3vw,37px)}article p{margin:10px 0 16px}.action{display:inline-flex;gap:14px;align-items:center;background:#a73523;color:white;text-decoration:none;padding:10px 20px;font-weight:650}.action:hover{background:#702217}.optional{margin-top:24px;border-top:1px solid #baae98;padding-top:16px}.optional .action{background:#233b3b}details{border-top:1px solid #baae98;margin-top:24px;padding:16px 0}summary{cursor:pointer;font-weight:700}img{max-width:100%}nav{display:flex;gap:14px;flex-wrap:wrap}section{margin-top:32px}table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:.9em}th,td{text-align:left;padding:7px;border-bottom:1px solid #cec5b4}footer{padding-block:22px;border-top:2px solid #273533}#manual{padding-top:20px}#manual summary{font-size:20px}#manual h2{font-size:23px}code{white-space:normal}
+@media(max-width:760px){.desk{display:block}#games{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:22px}button{font-size:14px;padding:9px;gap:6px;background:#e9e1d1}button i{font-size:15px}figure div{padding:28px 20px 90px;background:linear-gradient(#142328ed,#17252aa6 64%,transparent)}figure{background-position:75% center}figure p,h1{max-width:100%}header,main,footer{padding-inline:16px}header b{font-size:14px}select{max-width:48%}.line{gap:5px}article h2{font-size:24px}}
 </style>
-<header><b>AoT　/　3DS</b><select id="language" aria-label="Language"></select></header>
-<h1 data-i="0">Emulator patches</h1>
-<noscript><a href="https://github.com/YanSGod/AoT-3DS-Rendering-Fix#readme">English · GitHub</a></noscript>
-<p id="intro"></p><aside data-i="1"></aside>
-<h2 id="choose"></h2><div id="downloads"></div>
-<p id="fps-note"><a href="https://github.com/YanSGod/AoT-3DS-Rendering-Fix/tree/main/FPS60">60 FPS β ↗</a>　<span></span></p>
-<a href="https://github.com/YanSGod/AoT-3DS-Rendering-Fix/tree/main/JFS">JFS.html · 死地逃生 · EN / 中文 ↗</a>
-<h2><span id="graphics"></span> · Patcher.html</h2>
-<div id="topics"></div>
-<h2>5× · Citra</h2>
-<aside data-i="2"></aside>
-<details><summary>Patcher.html · IPS</summary><article><ul id="titles"></ul>
-<p data-i="3"></p>
-<a class="cta" data-i="4" href="https://github.com/YanSGod/AoT-3DS-Rendering-Fix/raw/refs/heads/main/Patcher.html"></a>
-</article>
-
-<nav><b>IPS</b><a data-i="5" href="#compatibility"></a></nav>
-<p data-i="6"></p><code>load/mods/&lt;Title ID&gt;/code.ips</code>
-<ul id="ips"></ul><p data-i="7"></p>
-</details>
-<a href="glyphs.png"><img src="glyphs.png" alt="5× · Citra"></a>
-<p id="glyph-caption"></p>
-<img src="compare.png" alt="Future Coordinates · The Last Wings of Mankind · CHAIN">
-<div id="help"></div>
-<footer><nav><a href="https://github.com/YanSGod/AoT-3DS-Rendering-Fix">GitHub</a><a href="https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/tag/__VERSION__">__VERSION__</a><a href="https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/tag/fps60-beta.1">60 FPS β</a></nav></footer>
+<header><b id="brand"></b><select id="lang" aria-label="Language"></select></header>
+<figure><div><h1></h1><p></p></div></figure>
+<main><div class="line"><h2></h2><span></span></div>
+<noscript><a href="https://github.com/YanSGod/AoT-3DS-Patches">GitHub</a></noscript>
+<div class="desk"><div id="games"></div><article aria-live="polite"></article></div>
+<details id="manual"><summary></summary><div id="guide"></div></details>
+</main><footer></footer>
 <script>
 __LOCALE__
 const helpPages=__HELP__;
-const names=__NAMES__,editions=__EDITIONS__;
 const translations=__GUIDE__;
-const menu=document.getElementById('language');
-for(const [key,row] of Object.entries(translations))menu.add(new Option(row[0],key));
-const selected=new URLSearchParams(location.search).get('lang');
-menu.value=chooseLanguage([selected,...(navigator.languages||[]),navigator.language],Object.keys(translations));
-function display(){
- const [name,...labels]=translations[menu.value];
- document.documentElement.lang=menu.value;
- document.getElementById('glyph-caption').textContent=helpPages[menu.value].caption;
- document.querySelector('img[src="glyphs.png"]').alt=helpPages[menu.value].caption;
- document.getElementById("topics").innerHTML=helpPages[menu.value].nav;
- document.getElementById("help").innerHTML=helpPages[menu.value].body;
- const cards=document.getElementById('downloads');
- cards.replaceChildren();
- for(const game of helpPages[menu.value].downloads){
-  const card=document.createElement('article');
-  for(const [tag,value] of [['small',game.tid],['strong',game.title],['span',game.description]]){
-   const el=document.createElement(tag);el.textContent=value;card.append(el);
-  }
-  const row=document.createElement('div');
-  for(const [href,text] of [[game.url,'↓ '+game.file+' · ZIP'],[game.fps,'↓ 60 FPS β · 中文版']]){
-   if(!href)continue;
-   const a=document.createElement('a');a.href=href;a.textContent=text;a.setAttribute('aria-label',game.title+' '+text);row.append(a);
-  }
-  card.append(row);cards.append(card);
- }
- const [,intro,graphics,limit]=helpPages[menu.value].project;
- document.getElementById('intro').textContent=intro;
- document.getElementById('graphics').textContent=graphics;
- document.querySelector('#fps-note span').textContent=limit;
- document.getElementById('choose').textContent=helpPages[menu.value].choose;
- const titles=names[menu.value];
- const games=document.getElementById('titles'),links=document.getElementById('ips');
- games.replaceChildren();links.replaceChildren();
- for(const p of editions){
-  const name=titles[p.key];
-  const item=document.createElement('li');item.textContent=name;games.append(item);
-  const li=document.createElement('li');
-  li.append(name,document.createElement('br'),p.tid);
-  for(const patch of p.patches){
-   const a=document.createElement('a');
-   a.href='https://github.com/YanSGod/AoT-3DS-Rendering-Fix/raw/refs/heads/main/patches/'+patch.file;
-   a.textContent=patch.label?titles[patch.label]:'IPS';
-   li.append(' · ',a);
-  }
-  links.append(li);
- }
- document.title=labels[0];
- document.querySelectorAll('[data-i]').forEach(el=>el.textContent=labels[+el.dataset.i]);
+const root='https://github.com/YanSGod/AoT-3DS-Patches'
+const $=s=>document.querySelector(s)
+const params=new URLSearchParams(location.search),menu=$('#lang')
+for(const [k,v] of Object.entries(translations))menu.add(new Option(v[0],k))
+menu.value=chooseLanguage([params.get('lang'),...(navigator.languages||[]),navigator.language],Object.keys(translations))
+let current=Math.max(0,['wings','chain','coordinates','jfs'].indexOf(params.get('game')))
+function show(){
+ const k=menu.value,p=helpPages[k],t=translations[k],g=p.downloads[current]
+ const [brand,download,guide,release,feedback,install,voice,preview]=p.ui
+ document.documentElement.lang=k
+ document.title=p.project[0]
+ $('#brand').textContent=brand
+ $('h1').textContent=p.project[0]
+ $('figure p').textContent=p.project[1]
+ $('.line h2').textContent=p.choose
+ $('.line span').textContent=''
+ $('#games').replaceChildren()
+ p.downloads.forEach((game,i)=>{
+  const b=document.createElement('button')
+  b.innerHTML='<i>0'+(i+1)+'</i>'
+  b.append(game.title)
+  b.setAttribute('aria-pressed',i===current)
+  b.onclick=()=>{current=i;update();$('#games').children[i].focus({preventScroll:true})}
+  $('#games').append(b)
+ })
+ const name=current===3?voice:p.project[2]
+ const link=(url,title)=>'<a class="action" href="'+url+'">↓　'+title+'</a>'
+ $('article').innerHTML='<small>'+g.tid+'</small><h2>'+g.title+'</h2><p>'+g.description+'</p>'+link(g.url,download+' · '+name)+
+ '<p>'+ (current===3?install:t[4])+'</p>'+
+ (current===3?'<a href="'+root+'/tree/main/JFS">'+guide+' ↗</a>':'')+
+ (g.fps?'<div class="optional"><b>'+preview+'</b><p>'+p.project[3]+'</p>'+link(g.fps,download+' · '+preview)+'</div>':'')
+ $('#manual summary').textContent=p.project[2]+' · '+guide
+ $('#guide').innerHTML='<p>'+t[3]+'</p><img src="glyphs.png" alt="'+p.caption+'"><p>'+p.caption+'</p><img src="compare.png" alt="'+t[8]+'"><p>'+t[8]+'</p><p>'+t[7]+'</p><code>load/mods/&lt;Title ID&gt;/code.ips</code>'+p.nav+p.body
+ $('footer').innerHTML='<a href="'+root+'">GitHub ↗</a><a href="'+root+'/releases">'+release+'</a><a href="'+root+'/issues/new/choose">'+feedback+'</a>'
 }
-menu.onchange=()=>{display();history.replaceState(null,'','?lang='+menu.value+location.hash)};
-display();
+function update(){
+ params.set('lang',menu.value);params.set('game',['wings','chain','coordinates','jfs'][current])
+ history.replaceState(null,'','?'+params+location.hash);show()
+}
+menu.onchange=update
+show()
+if(['#faq','#recovery','#compatibility','#rendering','#roadmap'].includes(location.hash)){
+ $('#manual').open=true;$(location.hash).scrollIntoView()
+}
 </script></html>

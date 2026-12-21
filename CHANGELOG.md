@@ -1,6 +1,6 @@
 # v0.3.1-beta
 
-- Updated the Chinese title for JFS to **死地逃生** and explained the missing dialogue and startup GPU warnings. Existing mods need no reinstall.
+- Updated the Chinese title for Attack on Titan: Escape from Certain Death and explained the missing dialogue and startup GPU warnings. Existing mods need no reinstall.
 
 # v0.3.0-beta
 
@@ -17,4 +17,4 @@ All three games now support the Japanese base game and one update. Open **Patche
 
 Tested on Windows with Citra and Vulkan. Android is unverified. Do not install on a 3DS.
 
-[Installation guide](https://yansgod.github.io/AoT-3DS-Rendering-Fix/) · [Compatibility](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/blob/main/docs/en.md#compatibility) · [Known issues and planned tests](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/blob/main/docs/en.md#roadmap)
+[Installation guide](https://yansgod.github.io/AoT-3DS-Patches/) · [Compatibility](https://github.com/YanSGod/AoT-3DS-Patches/blob/main/docs/en.md#compatibility) · [Known issues and planned tests](https://github.com/YanSGod/AoT-3DS-Patches/blob/main/docs/en.md#roadmap)

@@ -23,10 +23,10 @@ for profile in profiles:
     page = read('template.html').replace('__CORE__', read('apply.cjs'))
     page = page.replace('__TITLE__', profile['title']).replace('__ID__', profile['tid'])
     page = page.replace('__PROFILE__', json.dumps(profile, ensure_ascii=False))
-    if profile['sha'] not in page or len(page) > 20000:
+    if any(item['sha'] not in page for item in profile['layouts'].values()) or len(page) > 20000:
         raise ValueError(key)
     names = {key+'-60FPS.html':page.encode(), 'README.md':read('README.md').encode(),
-             'LICENSE':read('../LICENSE').encode()}
+             'README.en.md':read('README.en.md').encode(), 'LICENSE':read('../LICENSE').encode()}
     path = out / (key+'-60FPS.zip')
     with zipfile.ZipFile(path, 'x') as archive:
         for name, data in names.items():

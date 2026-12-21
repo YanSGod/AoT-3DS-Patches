@@ -1,0 +1,112 @@
+{
+  "en": [
+    "Attack on Titan",
+    "Download",
+    "Guide",
+    "Releases",
+    "Report a problem",
+    "Open the HTML on desktop, select your game and extract the generated ZIP into load/mods/.",
+    "Voices and GPU",
+    "60 FPS preview"
+  ],
+  "zh-Hans": [
+    "进击的巨人",
+    "下载",
+    "使用指南",
+    "历史版本",
+    "反馈问题",
+    "用电脑浏览器打开包内网页，选择游戏文件，把生成的压缩包解压到模拟器用户目录下的 load/mods/。",
+    "语音与图形修复",
+    "60 帧测试版"
+  ],
+  "zh-Hant": [
+    "進擊的巨人",
+    "下載",
+    "使用指南",
+    "歷史版本",
+    "回報問題",
+    "在電腦瀏覽器開啟工具，選擇遊戲檔案，將產生的壓縮檔解壓至 load/mods/。",
+    "語音與圖形修復",
+    "60 幀測試版"
+  ],
+  "ja": [
+    "進撃の巨人",
+    "ダウンロード",
+    "使い方",
+    "リリース",
+    "不具合報告",
+    "パソコンで HTML を開き、ゲームを選び、生成した ZIP を load/mods/ に展開します。",
+    "音声と GPU",
+    "60 FPS 試験版"
+  ],
+  "ko": [
+    "진격의 거인",
+    "다운로드",
+    "사용법",
+    "버전",
+    "문제 신고",
+    "PC에서 HTML을 열고 게임을 선택한 뒤 생성한 ZIP을 load/mods/에 풉니다.",
+    "음성과 GPU",
+    "60 FPS 시험판"
+  ],
+  "es": [
+    "Attack on Titan",
+    "Descargar",
+    "Guía",
+    "Versiones",
+    "Informar de un error",
+    "Abre el HTML, elige el juego y extrae el ZIP generado en load/mods/.",
+    "Voces y GPU",
+    "60 FPS beta"
+  ],
+  "pt-BR": [
+    "Attack on Titan",
+    "Baixar",
+    "Guia",
+    "Versões",
+    "Relatar erro",
+    "Abra o HTML, selecione o jogo e extraia o ZIP em load/mods/.",
+    "Vozes e GPU",
+    "60 FPS beta"
+  ],
+  "fr": [
+    "Attack on Titan",
+    "Télécharger",
+    "Guide",
+    "Versions",
+    "Signaler un problème",
+    "Ouvrez le HTML, choisissez le jeu et décompressez le ZIP dans load/mods/.",
+    "Voix et GPU",
+    "60 FPS bêta"
+  ],
+  "de": [
+    "Attack on Titan",
+    "Herunterladen",
+    "Anleitung",
+    "Versionen",
+    "Fehler melden",
+    "HTML öffnen, Spiel wählen und ZIP nach load/mods/ entpacken.",
+    "Stimmen und GPU",
+    "60 FPS Beta"
+  ],
+  "it": [
+    "Attack on Titan",
+    "Scarica",
+    "Guida",
+    "Versioni",
+    "Segnala un errore",
+    "Apri il file HTML, scegli il gioco ed estrai lo ZIP in load/mods/.",
+    "Voci e GPU",
+    "60 FPS beta"
+  ],
+  "id": [
+    "Attack on Titan",
+    "Unduh",
+    "Panduan",
+    "Rilis",
+    "Laporkan masalah",
+    "Buka HTML, pilih gim, lalu ekstrak ZIP ke load/mods/.",
+    "Suara dan GPU",
+    "60 FPS beta"
+  ]
+}

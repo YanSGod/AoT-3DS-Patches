@@ -116,7 +116,7 @@ test('three games and six IPS downloads in every locale',()=>{
  assert.deepEqual(Object.keys(names).sort(),Object.keys(dict).sort())
  assert.deepEqual(games.map(g=>g.key),['wings','chain','coordinates'])
  assert.deepEqual(games.map(g=>g.patches.map(p=>p.label)),games.map(()=>['base','update']))
- assert(read('docs/index.html').includes('YanSGod/AoT-3DS-Rendering-Fix/raw/refs/heads/main/Patcher.html'))
+ assert(read('docs/index.html').includes('YanSGod/AoT-3DS-Patches/releases/download/'))
  for(const [code,t] of Object.entries(names)){
   const md=read('docs/'+code+'.md')
   assert.equal(t.chain,t.wings+' CHAIN')
@@ -128,7 +128,7 @@ test('three games and six IPS downloads in every locale',()=>{
 
    assert(read('docs/index.html').includes(t[g.key])&&read('Patcher.html').includes(t[g.key]))
    for(const {file,label} of g.patches){
-    assert(read('README.md').includes('](patches/'+file+')'))
+    assert(md.includes('](../patches/'+file+')'))
     assert(md.includes('['+(label?t[label]:'IPS')+'](../patches/'+file+')'))
     assert.equal(read('patches/'+file).slice(0,5),'PATCH')
    }
@@ -152,7 +152,7 @@ test('all localized help links, sections and supported methods',()=>{
   for(const [i,id] of ['faq','compatibility','recovery','rendering','roadmap'].entries()){
    assert(md.includes('](#'+id+')')&&md.includes('<a name="'+id+'"></a>'))
    assert(md.includes('## '+headings[i])&&web.includes(headings[i]))
-   if(k==='en'||k==='zh-Hans')assert(root.includes('docs/'+k+'.md#'+id))
+   if(k==='en'||k==='zh-Hans')assert(fs.readFileSync(k==='en'?'README.en.md':'README.md','utf8').includes('docs/'+k+'.md#'+id))
   }
   for(const p of profiles)assert.equal(md.split('| '+p.tid+' | ').length,2)
   assert(!/sha-?256/i.test(md+web+root))
@@ -162,12 +162,16 @@ test('all localized help links, sections and supported methods',()=>{
 test('guide labels and download links in every language',()=>{
  const fs=require('node:fs')
  const page=fs.readFileSync('docs/index.html','utf8')
- const slots=[...page.matchAll(/data-i="(\d+)"/g)].map(m=>Number(m[1]))
  const data=JSON.parse(page.match(/const translations=(.*);/)[1])
+ const pages=JSON.parse(page.match(/const helpPages=(.*);/)[1])
  for(const k of Object.keys(dict)){
-  assert.deepEqual(slots,data[k].slice(1).map((_,i)=>i))
-  assert(data[k].every(Boolean))
-  const md=fs.readFileSync('docs/'+k+'.md','utf8')
-  assert.equal(md.split('[Patcher.html](../Patcher.html)').length,2)
+  assert.equal(pages[k].ui.length,8)
+  assert(pages[k].ui.every(Boolean)&&data[k].every(Boolean))
+  assert.equal(pages[k].downloads.length,4)
+  assert(readGuide(k).includes('[Patcher.html](../Patcher.html)'))
  }
+ function readGuide(k){return fs.readFileSync('docs/'+k+'.md','utf8')}
+ assert.equal(pages.en.downloads[3].title,'Attack on Titan: Escape from Certain Death')
+ assert.equal(pages['zh-Hans'].downloads[3].title,'死地逃生')
+ assert(!/[一-鿿]/.test(fs.readFileSync('README.en.md','utf8').split('\n').slice(4).join('')))
 })

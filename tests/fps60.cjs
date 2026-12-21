@@ -3,7 +3,8 @@ const assert=require('node:assert/strict')
 const {apply60}=require('../FPS60/apply.cjs')
 const profiles=require('../FPS60/profiles.json')
 const hash=b=>require('node:crypto').createHash('sha256').update(b).digest()
-for(const p of profiles)test(p.key+' validates program and modifies only the wait and metadata',async()=>{
+for(const profile of profiles)for(const [end,layout] of Object.entries(profile.layouts))test(profile.key+end+' validates program and modifies only the wait and metadata',async()=>{
+ const p={...profile,end:Number(end),site:layout.site}
  const part=0x4000,ex=part+0x1000,start=ex+512
  const bytes=Buffer.alloc(start+p.end+512)
  bytes.write('NCSD',256)
@@ -22,10 +23,10 @@ for(const p of profiles)test(p.key+' validates program and modifies only the wai
  const code=bytes.subarray(start,start+p.end)
  code.writeUInt32LE(0x0a00000d,p.site)
  const input=new Blob([bytes])
- const demo={...p,sha:hash(code).toString('hex')}
+ const demo={...p,layouts:{[end]:{site:p.site,sha:hash(code.subarray(p.site-296,p.site+176)).toString('hex')}}}
  await assert.rejects(apply60(input,p))
  await assert.rejects(apply60(input,{...demo,tid:'0'}))
- await assert.rejects(apply60(input,{...demo,site:p.site+4}))
+ await assert.rejects(apply60(input,{...demo,layouts:{[end]:{...demo.layouts[end],site:p.site+4}}}))
  const out=await apply60(input,demo)
  await assert.rejects(apply60(out,demo))
  code.writeUInt32LE(0xe320f000,p.site)

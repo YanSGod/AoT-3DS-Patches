@@ -8,14 +8,14 @@ Grafis, teks, suara, dan laju bingkai. Periksa gim dan versinya.
 
 **Khusus emulator. Jangan pasang di konsol 3DS.**
 
-- [Shingeki no Kyojin: Jinrui Saigo no Tsubasa ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Wings-3DS.zip) · `00040000000DF800` · Bercak terang pada wajah · Garis antarkarakter (Pembaruan) → `Patcher.html`
-- [Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Wings-CHAIN-3DS.zip) · `0004000000134500` · Bercak terang pada wajah · Garis antarkarakter → `Patcher.html` · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/fps60-beta.1/CHAIN-60FPS.zip)
-- [Attack on Titan 2: Future Coordinates ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Future-Coordinates-3DS.zip) · `00040000001AA200` · Layar hitam · Garis antarkarakter → `Patcher.html` · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/fps60-beta.1/MNZ-60FPS.zip)
-- [Escape from Certain Death ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · Dialog dan peringatan GPU saat mulai → `JFS.html`
+- [Shingeki no Kyojin: Jinrui Saigo no Tsubasa ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Wings-3DS.zip) · `00040000000DF800` · Bercak terang pada wajah · Garis antarkarakter (Pembaruan)
+- [Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Wings-CHAIN-3DS.zip) · `0004000000134500` · Bercak terang pada wajah · Garis antarkarakter · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/fps60-beta.2/CHAIN-60FPS.zip)
+- [Attack on Titan 2: Future Coordinates ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Future-Coordinates-3DS.zip) · `00040000001AA200` · Layar hitam · Garis antarkarakter · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/fps60-beta.2/MNZ-60FPS.zip)
+- [Escape from Certain Death ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · Dialog dan peringatan GPU saat mulai
 
-**[60 FPS β](../FPS60/README.md)** · Khusus versi uji bahasa Mandarin yang tercantum dengan perbaikan grafis bawaan. Gunakan kecepatan 100%.
+**[60 FPS β](../FPS60/README.md)** · Kecepatan 100%.
 
-[JFS.html · Escape from Certain Death · EN / 中文](../JFS/README.md)
+[Escape from Certain Death · Panduan](../JFS/README.md)
 
 ## Grafis dan teks · Patcher.html
 
@@ -81,7 +81,7 @@ Tutup emulator dan simpan satu IPS sebagai code.ips di folder pengguna. Jangan g
 - Pada gim pertama dan CHAIN, filter pengecilan cahaya menghasilkan blok terang di wajah Eren. Filter linear mempertahankan efek cahaya.
 - Dalam sekuelnya, buffer kedalaman lama dapat menutupi adegan. Tambalan melepas ikatannya pada tahap tambahan dan memulihkannya pada tahap utama.
 
-[research.md](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/blob/main/docs/research.md)
+[research.md](https://github.com/YanSGod/AoT-3DS-Patches/blob/main/docs/research.md)
 
 <a name="roadmap"></a>
 
@@ -90,4 +90,4 @@ Tutup emulator dan simpan satu IPS sebagai code.ips di folder pengguna. Jangan g
 - Kabut bisa tersisa saat menghadap cahaya. Emulator yang tidak dikenali memakai tampilan asli. Misi berikutnya belum diuji.
 - Pengujian berikutnya mencakup IPS di Android, Azahar di PC, OpenGL dan misi lanjutan. Laporkan adegan, versi, GPU, resolusi dan metode tanpa mengirim gim atau simpanan.
 
-[GitHub Issues](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/issues/new/choose)
+[Laporkan masalah](https://github.com/YanSGod/AoT-3DS-Patches/issues/new/choose)
