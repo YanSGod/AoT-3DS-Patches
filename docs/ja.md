@@ -1,13 +1,13 @@
 [English](en.md) · [简体中文](zh-Hans.md) · [繁體中文](zh-Hant.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Português (Brasil)](pt-BR.md) · [Français](fr.md) · [Deutsch](de.md) · [Italiano](it.md) · [Bahasa Indonesia](id.md)
 
-# ゲームを選択 · v0.3.0-beta
+# ゲームを選択 · v0.3.1-beta
 
 **エミュレーター専用です。3DS 実機では使用しないでください。**
 
-- [進撃の巨人 ～人類最後の翼～ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.0-beta/Wings-3DS.zip) · `00040000000DF800` · 顔の光る斑点 · 文字間の縦線 (更新後) → `Patcher.html`
-- [進撃の巨人 ～人類最後の翼～ CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.0-beta/Wings-CHAIN-3DS.zip) · `0004000000134500` · 顔の光る斑点 · 文字間の縦線 → `Patcher.html`
-- [進撃の巨人２～未来の座標～ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.0-beta/Future-Coordinates-3DS.zip) · `00040000001AA200` · 画面の暗転 · 文字間の縦線 → `Patcher.html`
-- [死地からの脱出 ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.0-beta/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · 音声抜けと起動時の GPU エラー → `JFS.html`
+- [進撃の巨人 ～人類最後の翼～ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Wings-3DS.zip) · `00040000000DF800` · 顔の光る斑点 · 文字間の縦線 (更新後) → `Patcher.html`
+- [進撃の巨人 ～人類最後の翼～ CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Wings-CHAIN-3DS.zip) · `0004000000134500` · 顔の光る斑点 · 文字間の縦線 → `Patcher.html`
+- [進撃の巨人２～未来の座標～ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Future-Coordinates-3DS.zip) · `00040000001AA200` · 画面の暗転 · 文字間の縦線 → `Patcher.html`
+- [死地からの脱出 ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · 音声抜けと起動時の GPU エラー → `JFS.html`
 
 [JFS.html · 死地からの脱出 · EN / 中文](../JFS/README.md)
 

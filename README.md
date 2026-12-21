@@ -1,13 +1,13 @@
 # Attack on Titan · 3DS emulator fixes
 
-**Choose your game · 按游戏选一个包**　[v0.3.0-beta](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/tag/v0.3.0-beta) · [Installation guide / 安装指南](https://yansgod.github.io/AoT-3DS-Rendering-Fix/)
+**Choose your game · 按游戏选一个包**　[v0.3.1-beta](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/tag/v0.3.1-beta) · [Installation guide / 安装指南](https://yansgod.github.io/AoT-3DS-Rendering-Fix/)
 
 | Game · 作品 | Fixes · 修复内容 | Download · 下载 |
 |---|---|---|
-| The Last Wings of Mankind · 人类最后之翼 | Facial artifacts · 面部亮块。Text seams on Update only · 更新版另含字间切线修复 | [Wings ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.0-beta/Wings-3DS.zip) |
-| The Last Wings of Mankind CHAIN · 人类最后之翼 CHAIN | Facial artifacts + text seams · 面部亮块、字间切线 | [CHAIN ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.0-beta/Wings-CHAIN-3DS.zip) |
-| Future Coordinates · 未来的坐标 | Black screens + text seams · 黑屏、字间切线 | [Coordinates ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.0-beta/Future-Coordinates-3DS.zip) |
-| Escape from Certain Death · 绝境逢生 | Missing dialogue + startup GPU errors · 对白缺失、开场 GPU 报错 | [Escape ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.0-beta/Escape-from-Certain-Death-3DS.zip) |
+| The Last Wings of Mankind · 人类最后之翼 | Facial artifacts · 面部亮块。Text seams on Update only · 更新版另含字间切线修复 | [Wings ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Wings-3DS.zip) |
+| The Last Wings of Mankind CHAIN · 人类最后之翼 CHAIN | Facial artifacts + text seams · 面部亮块、字间切线 | [CHAIN ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Wings-CHAIN-3DS.zip) |
+| Future Coordinates · 未来的坐标 | Black screens + text seams · 黑屏、字间切线 | [Coordinates ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Future-Coordinates-3DS.zip) |
+| 死地逃生 · JFS | Missing dialogue + startup GPU errors · 对白缺失、开场 GPU 报错 | [Escape ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Escape-from-Certain-Death-3DS.zip) |
 
 Extract the ZIP and open **START.md**. Japanese releases, emulator only. Back up saves first. No games or voice data included.
 
@@ -31,7 +31,7 @@ Compare the edges above the arrows, especially between 拔 and 出 in the bottom
 | The Last Wings of Mankind CHAIN | Graphics + text | Graphics + text |
 | Future Coordinates | Graphics + text | Graphics + text |
 
-The **v0.3.0-beta** downloads combine both fixes where supported. Apply one matching patch to an unpatched copy. If your ROM already has an embedded rendering fix, start from a clean backup. The [v0.2.0-beta archive](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/tag/v0.2.0-beta) predates the text fix.
+The **v0.3.1-beta** downloads combine both fixes where supported. Apply one matching patch to an unpatched copy. If your ROM already has an embedded rendering fix, start from a clean backup. The [v0.2.0-beta archive](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/tag/v0.2.0-beta) predates the text fix.
 
 Tested on Windows with Citra Nightly 2104 and OpenGL using the CHAIN and Future Coordinates update programs. Three other text layouts passed static checks. [Measurements and test coverage](docs/research.md#glyph-sampling)
 
@@ -43,13 +43,21 @@ Left to right — original rendering and patched rendering. Top to bottom — *F
 
 Opening scenes tested on Windows with Citra Nightly 2104 diagnostic builds and Vulkan. Android, Azahar and MMJ remain unverified.
 
-## Escape from Certain Death · 绝境逢生
+## 死地逃生
+
+**有背景音乐，却听不到角色对白。** 在 Citra 2104 的 DSP HLE 模式下，解码器无法直接识别部分游戏语音帧，日志中会出现 `Failed to decode AAC buffer`。工具为语音补齐 ADTS 帧头，保留原始音频数据，音乐不变。
+
+**开场日志连续报 GPU 地址错误。** 游戏启动时把一块画面数据传到普通堆内存，Citra 无法映射目标地址，连续记录 `invalid physical address`。补丁调整这块缓冲区的分配和释放，保留画面传输。尚无证据表明这组报错会导致闪退。
+
+**Music plays but dialogue is missing.** Citra 2104 with DSP HLE can fail to decode the voice frames. The tool adds ADTS headers without re-encoding the voices or changing the music.
+
+**The startup log reports invalid GPU addresses.** Citra cannot map the destination of an opening display transfer. The patch changes how the game allocates and frees that buffer. The transfer still runs. These warnings have not been linked to a confirmed crash.
 
 **[Installation and replay results / 安装与回放对照](JFS/README.md)**
 
-Open **JFS.html** on desktop and select your game once. It checks the executable and original voices, then builds a single private mod ZIP. The opening replay showed zero AAC decode failures and zero invalid GPU addresses. Unsupported AAC requests remain. Full-game sync is unverified.
+Open **JFS.html** on desktop and select your game once. It checks the executable and original voices, then builds a single private mod ZIP. The opening replay showed zero AAC decode failures and zero invalid GPU addresses. Both configurations logged 14 AAC shutdown warnings. Full-game sync is unverified.
 
-在电脑上打开 **JFS.html**，选一次完整游戏文件。将生成包里的游戏编号文件夹放进模拟器用户目录的 `load/mods/`，语音和 GPU 修复一起加载。生成包含个人游戏语音，请勿分享。
+在电脑上打开 **JFS.html**，选一次完整游戏文件。将生成包里的游戏编号文件夹放进模拟器用户目录的 `load/mods/`，语音和 GPU 修复一起加载。生成的 ZIP 含有游戏语音，请勿分享。
 
 ## Wings · CHAIN · Future Coordinates — Patcher.html
 

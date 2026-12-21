@@ -5,23 +5,23 @@
     "Black screens",
     "Text seams",
     "Escape from Certain Death",
-    "Dialogue + startup GPU warnings"
+    "Music plays without voices · Invalid GPU addresses at startup"
   ],
   "zh-Hans": [
     "选择你的游戏",
     "面部亮块",
     "黑屏",
     "字间切线",
-    "绝境逢生",
-    "对白缺失与开场 GPU 报错"
+    "死地逃生",
+    "音乐正常但没有对白 · 开场 GPU 地址报错"
   ],
   "zh-Hant": [
     "選擇你的遊戲",
     "臉部亮塊",
     "黑畫面",
     "字間切線",
-    "絕境逢生",
-    "對白缺失與開場 GPU 錯誤"
+    "死地逃生",
+    "音樂正常但沒有對白 · 開場 GPU 位址錯誤"
   ],
   "ja": [
     "ゲームを選択",

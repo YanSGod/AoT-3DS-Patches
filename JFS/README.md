@@ -1,8 +1,16 @@
-# 绝境逢生 · Escape from Certain Death
+# 进击的巨人 ～死地逃生～
 
-**00040000001AE100 · v0.3.0-beta · 实验版 / Experimental**
+**00040000001AE100 · v0.3.1-beta · 实验版 / Experimental**
 
-听得到音乐却没有对白，或开场日志出现 GPU 无效地址报错时，使用同一个工具。仅限支持 IPS 和 LayeredFS 的模拟器。
+## 这个补丁解决什么问题？
+
+**有背景音乐，却听不到角色对白。** 在 Citra 2104 的 DSP HLE 模式下，解码器无法直接识别部分游戏语音帧，日志中会出现 `Failed to decode AAC buffer`。工具为语音补齐 ADTS 帧头，保留原始音频数据，音乐不变。
+
+**开场日志连续报 GPU 地址错误。** 游戏启动时把一块画面数据传到普通堆内存，Citra 无法映射目标地址，连续记录 `invalid physical address`。补丁调整这块缓冲区的分配和释放，保留画面传输。尚无证据表明这组报错会导致闪退。
+
+## 安装与撤销
+
+两项修复一起安装。仅限支持 IPS 和 LayeredFS 的模拟器。
 
 1. 在电脑浏览器打开发行包里的 **JFS.html**。选择自己的完整、已解密日版或匹配汉化版（.3ds / .cci / .app）。预留约 1 GB 可用内存。文件在本机处理。
 2. 保存生成的 **JFS-00040000001AE100.zip**。程序或语音版本不匹配时会停止，不会只生成一半补丁。请保留原件，勿分享含语音的输出包。
@@ -15,7 +23,11 @@ load/mods/00040000001AE100/
 └── romfs/Sound/data/VOICE.g1l
 ```
 
-## English
+## English · Escape from Certain Death
+
+**Music plays but dialogue is missing.** Citra 2104 with DSP HLE can fail to decode the voice frames. The tool adds ADTS headers without re-encoding the voices or changing the music.
+
+**The startup log reports invalid GPU addresses.** Citra cannot map the destination of an opening display transfer. The patch changes how the game allocates and frees that buffer. The transfer still runs. These warnings have not been linked to a confirmed crash.
 
 For missing voices with working music or startup GPU address warnings, use **JFS.html** once. A desktop browser with about 1 GB of free memory and an emulator supporting IPS and LayeredFS are required.
 

@@ -1,3 +1,7 @@
+# v0.3.1-beta
+
+- Updated the Chinese title for JFS to **死地逃生** and explained the missing dialogue and startup GPU warnings. Existing mods need no reinstall.
+
 # v0.3.0-beta
 
 - Four per-game ZIPs with offline tools, installation and rollback instructions.
