@@ -1,18 +1,19 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AoT 3DS · Rendering fixes</title>
+<title>AoT 3DS · Emulator patches</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;padding:4vh 5vw;max-width:920px;background:#0e1b1b;color:#e7f6f2;font:17px/1.65 system-ui,sans-serif}header,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header b{letter-spacing:2px}a,header b{color:#b5efbf}select,code{color:#d0ece4;background:#18322f;padding:10px;border:1px solid #43665d;border-radius:7px}h1{line-height:1.15;font-size:clamp(30px,6vw,52px);margin:1em 0 .45em}article{margin:22px 0;padding:20px;background:#162c29;border-radius:14px}aside{color:#ffdda0}code{display:block;overflow-wrap:anywhere}img{width:100%;border-radius:10px}p{color:#c5d8d1}.cta{display:inline-block;background:#b5efbf;color:#10251e;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:700}footer{margin:32px 0}
 section{border-top:1px solid #43665d;margin:2em 0;scroll-margin-top:1em}table{width:100%;border-collapse:collapse;font-size:.9em}th,td{text-align:left;padding:.5em;border-bottom:1px solid #43665d;overflow-wrap:anywhere}#topics{margin-bottom:1.5em}#topics nav{justify-content:flex-start}section p{overflow-wrap:anywhere}@media(max-width:540px){table{table-layout:fixed}th:first-child{width:40%}}
-#downloads{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin:22px 0}#downloads a{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:12px;border:1px solid #395850;background:#162c29;text-decoration:none}#downloads a:is(:hover,:focus-visible){border-color:#b5efbf;background:#203d37}#downloads strong{font-size:1.14rem;line-height:1.35;color:#fff}#downloads small{font:14px monospace;color:#b1c9bf}#downloads span{color:#d5e3de;margin-bottom:auto}#downloads b{margin-top:6px}summary{cursor:pointer}h1{margin-top:.65em}
+#downloads{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin:22px 0}#downloads article{display:flex;flex-direction:column;gap:9px;min-width:0;margin:0;border:1px solid #395850}#downloads div{display:flex;flex-wrap:wrap;gap:10px}#downloads a{font-size:.9rem;font-weight:700;border-bottom:1px solid currentColor;text-decoration:none}#downloads a+a,#fps-note a{color:#ffcf8b}#fps-note{border-left:3px solid #ffcf8b;padding-left:16px}#intro{font-size:1.1rem}#downloads strong{font-size:1.14rem;line-height:1.35;color:#fff}#downloads small{font:14px monospace;color:#b1c9bf}#downloads span{color:#d5e3de;margin-bottom:auto}#downloads b{margin-top:6px}summary{cursor:pointer}h1{margin-top:.65em}body{overflow-wrap:anywhere}
 </style>
-<header><b>AoT / 3DS · __VERSION__</b><select id="language" aria-label="Language"></select></header>
-<h1 data-i="0">Rendering fixes</h1>
+<header><b>AoT　/　3DS</b><select id="language" aria-label="Language"></select></header>
+<h1 data-i="0">Emulator patches</h1>
 <noscript><a href="https://github.com/YanSGod/AoT-3DS-Rendering-Fix#readme">English · GitHub</a></noscript>
-<aside data-i="1"></aside>
-<div id="downloads"></div>
+<p id="intro"></p><aside data-i="1"></aside>
+<h2 id="choose"></h2><div id="downloads"></div>
+<p id="fps-note"><a href="https://github.com/YanSGod/AoT-3DS-Rendering-Fix/tree/main/FPS60">60 FPS β ↗</a>　<span></span></p>
 <a href="https://github.com/YanSGod/AoT-3DS-Rendering-Fix/tree/main/JFS">JFS.html · 死地逃生 · EN / 中文 ↗</a>
-<h2>Patcher.html · Wings / CHAIN / Future Coordinates</h2>
+<h2><span id="graphics"></span> · Patcher.html</h2>
 <div id="topics"></div>
 <h2>5× · Citra</h2>
 <aside data-i="2"></aside>
@@ -29,7 +30,7 @@ section{border-top:1px solid #43665d;margin:2em 0;scroll-margin-top:1em}table{wi
 <p id="glyph-caption"></p>
 <img src="compare.png" alt="Future Coordinates · The Last Wings of Mankind · CHAIN">
 <div id="help"></div>
-<footer><nav><a href="https://github.com/YanSGod/AoT-3DS-Rendering-Fix">GitHub</a><a href="https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/tag/__VERSION__">__VERSION__</a></nav></footer>
+<footer><nav><a href="https://github.com/YanSGod/AoT-3DS-Rendering-Fix">GitHub</a><a href="https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/tag/__VERSION__">__VERSION__</a><a href="https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/tag/fps60-beta.1">60 FPS β</a></nav></footer>
 <script>
 __LOCALE__
 const helpPages=__HELP__;
@@ -49,12 +50,22 @@ function display(){
  const cards=document.getElementById('downloads');
  cards.replaceChildren();
  for(const game of helpPages[menu.value].downloads){
-  const a=document.createElement('a');a.href=game.url;
-  for(const [tag,value] of [['small',game.tid],['strong',game.title],['span',game.description],['b','↓ ZIP  ·  '+game.file]]){
-   const el=document.createElement(tag);el.textContent=value;a.append(el);
+  const card=document.createElement('article');
+  for(const [tag,value] of [['small',game.tid],['strong',game.title],['span',game.description]]){
+   const el=document.createElement(tag);el.textContent=value;card.append(el);
   }
-  cards.append(a);
+  const row=document.createElement('div');
+  for(const [href,text] of [[game.url,'↓ '+game.file+' · ZIP'],[game.fps,'↓ 60 FPS β · 中文版']]){
+   if(!href)continue;
+   const a=document.createElement('a');a.href=href;a.textContent=text;a.setAttribute('aria-label',game.title+' '+text);row.append(a);
+  }
+  card.append(row);cards.append(card);
  }
+ const [,intro,graphics,limit]=helpPages[menu.value].project;
+ document.getElementById('intro').textContent=intro;
+ document.getElementById('graphics').textContent=graphics;
+ document.querySelector('#fps-note span').textContent=limit;
+ document.getElementById('choose').textContent=helpPages[menu.value].choose;
  const titles=names[menu.value];
  const games=document.getElementById('titles'),links=document.getElementById('ips');
  games.replaceChildren();links.replaceChildren();
@@ -71,7 +82,7 @@ function display(){
   }
   links.append(li);
  }
- document.title='AoT 3DS · '+labels[0];
+ document.title=labels[0];
  document.querySelectorAll('[data-i]').forEach(el=>el.textContent=labels[+el.dataset.i]);
 }
 menu.onchange=()=>{display();history.replaceState(null,'','?lang='+menu.value+location.hash)};

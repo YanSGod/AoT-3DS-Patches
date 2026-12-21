@@ -1,17 +1,23 @@
 [English](en.md) · [简体中文](zh-Hans.md) · [繁體中文](zh-Hant.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Português (Brasil)](pt-BR.md) · [Français](fr.md) · [Deutsch](de.md) · [Italiano](it.md) · [Bahasa Indonesia](id.md)
 
-# 게임 선택 · v0.3.1-beta
+# Attack on Titan · 3DS 에뮬레이터 패치
+
+그래픽, 글자, 음성 및 프레임 속도 패치입니다. 게임과 버전을 확인하세요.
+
+## 게임 선택
 
 **에뮬레이터 전용이며 3DS 실기에서는 사용하지 마세요.**
 
 - [진격의 거인 ~인류 최후의 날개~ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Wings-3DS.zip) · `00040000000DF800` · 얼굴의 밝은 얼룩 · 글자 사이 세로줄 (업데이트 후) → `Patcher.html`
-- [진격의 거인 ~인류 최후의 날개~ CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Wings-CHAIN-3DS.zip) · `0004000000134500` · 얼굴의 밝은 얼룩 · 글자 사이 세로줄 → `Patcher.html`
-- [진격의 거인 2 ~미래의 좌표~ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Future-Coordinates-3DS.zip) · `00040000001AA200` · 검은 화면 · 글자 사이 세로줄 → `Patcher.html`
+- [진격의 거인 ~인류 최후의 날개~ CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Wings-CHAIN-3DS.zip) · `0004000000134500` · 얼굴의 밝은 얼룩 · 글자 사이 세로줄 → `Patcher.html` · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/fps60-beta.1/CHAIN-60FPS.zip)
+- [진격의 거인 2 ~미래의 좌표~ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Future-Coordinates-3DS.zip) · `00040000001AA200` · 검은 화면 · 글자 사이 세로줄 → `Patcher.html` · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/fps60-beta.1/MNZ-60FPS.zip)
 - [Escape from Certain Death ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · 대사 누락 및 시작 시 GPU 오류 → `JFS.html`
+
+**[60 FPS β](../FPS60/README.md)** · 그래픽 수정이 포함된 지정 중국어 테스트판 전용입니다. 속도는 100%로 설정하세요.
 
 [JFS.html · Escape from Certain Death · EN / 中文](../JFS/README.md)
 
-## Patcher.html
+## 그래픽 및 글자 · Patcher.html
 
 [자주 묻는 질문과 해결 방법](#faq) · [호환성 목록](#compatibility) · [제거 및 복구](#recovery) · [렌더링 오류 원인](#rendering) · [알려진 문제와 개발 계획](#roadmap)
 

@@ -34,11 +34,14 @@ function support(k){
 }
 const copy=require('../src/jfs.json')
 const release=require('../src/release.json')
+const project=require('../src/project.json')
+const fpsFiles={chain:'CHAIN',coordinates:'MNZ'}
 function downloads(k){
  const [title,face,black,text,jfs,voice]=copy[k]
  const all=[...editions,{key:'jfs',tid:'00040000001AE100'}]
  return all.map(({key,tid})=>({
   title:names[k][key]||jfs,tid,
+  fps:fpsFiles[key]?root+'/releases/download/fps60-beta.1/'+fpsFiles[key]+'-60FPS.zip':null,
   description:key==='jfs'?voice:(key==='coordinates'?black:face)+' · '+text+(key==='wings'?' ('+names[k].update+')':''),
   url:root+'/releases/download/'+release.version+'/'+release.assets[key],
   file:key==='jfs'?'JFS.html':'Patcher.html'
@@ -48,7 +51,10 @@ const nav=Object.entries(dict).map(([k,v])=>'['+v[0]+']('+k+'.md)').join(' · ')
 for(const [k,v] of Object.entries(dict)){
  const info=support(k)
  pages[k].downloads=downloads(k)
- const body=[nav,'# '+copy[k][0]+' · '+release.version,'**'+v[3]+'**',pages[k].downloads.map(x=>'- ['+x.title+' ↓ ZIP]('+x.url+') · `'+x.tid+'` · '+x.description+' → `'+x.file+'`').join('\n'),'[JFS.html · '+copy[k][4]+' · EN / 中文](../JFS/README.md)','## Patcher.html',info.nav,'## 5× · Citra',help[k].sampling,'![5× · Citra](glyphs.png)',help[k].caption,editions.map(p=>'- **'+names[k][p.key]+'** · `'+p.tid+'`').join('\n'),
+ const [heading,intro,graphics,limit]=project[k]
+ pages[k].project=project[k]
+ pages[k].choose=copy[k][0]
+ const body=[nav,'# '+heading,intro,'## '+copy[k][0],'**'+v[3]+'**',pages[k].downloads.map(x=>'- ['+x.title+' ↓ ZIP]('+x.url+') · `'+x.tid+'` · '+x.description+' → `'+x.file+'`'+(x.fps?' · [60 FPS β ↓ ZIP]('+x.fps+')':'')).join('\n'),'**[60 FPS β](../FPS60/README.md)** · '+limit,'[JFS.html · '+copy[k][4]+' · EN / 中文](../JFS/README.md)','## '+graphics+' · Patcher.html',info.nav,'## 5× · Citra',help[k].sampling,'![5× · Citra](glyphs.png)',help[k].caption,editions.map(p=>'- **'+names[k][p.key]+'** · `'+p.tid+'`').join('\n'),
  require('../src/guide.json')[k][2].replace('Patcher.html','[Patcher.html](../Patcher.html)'),
  '## IPS',require('../src/guide.json')[k][3],'`load/mods/<Title ID>/code.ips`',editions.map(p=>'- '+names[k][p.key]+' · '+p.patches.map(x=>'['+(x.label?names[k][x.label]:'IPS')+'](../patches/'+x.file+')').join(' / ')).join('\n'),info.body]
  fs.writeFileSync('docs/'+k+'.md',body.join('\n\n')+'\n')
@@ -58,6 +64,6 @@ const texts={}
 for(const [k,v] of Object.entries(dict)){
  const g=labels[k]
  if(g.length!==6 || !g.every(Boolean))throw Error(k)
- texts[k]=[v[0],copy[k][0],v[3],help[k].sampling,g[2],g[1],g[5],g[3],g[4]]
+ texts[k]=[v[0],project[k][0],v[3],help[k].sampling,g[2],g[1],g[5],g[3],g[4]]
 }
 fs.writeFileSync('docs/index.html',read('guide.html').replaceAll('__VERSION__',release.version).replace('__HELP__',()=>JSON.stringify(pages)).replace('__NAMES__',JSON.stringify(names)).replace('__EDITIONS__',JSON.stringify(editions)).replace('__LOCALE__',()=>read('locale.cjs')).replace('__GUIDE__',JSON.stringify(texts)))

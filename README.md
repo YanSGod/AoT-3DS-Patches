@@ -1,27 +1,32 @@
-# Attack on Titan · 3DS emulator fixes
+# Attack on Titan · 3DS Emulator Patches
+## 进击的巨人 3DS 系列模拟器补丁
 
-**Choose your game · 按游戏选一个包**　[v0.3.1-beta](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/tag/v0.3.1-beta) · [Installation guide / 安装指南](https://yansgod.github.io/AoT-3DS-Rendering-Fix/)
+选择游戏，再根据版本下载。日版画面与文字修复、中文测试版 60 帧工具及《死地逃生》的语音与 GPU 整合补丁均可离线使用。
 
-| Game · 作品 | Fixes · 修复内容 | Download · 下载 |
-|---|---|---|
-| The Last Wings of Mankind · 人类最后之翼 | Facial artifacts · 面部亮块。Text seams on Update only · 更新版另含字间切线修复 | [Wings ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Wings-3DS.zip) |
-| The Last Wings of Mankind CHAIN · 人类最后之翼 CHAIN | Facial artifacts + text seams · 面部亮块、字间切线 | [CHAIN ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Wings-CHAIN-3DS.zip) |
-| Future Coordinates · 未来的坐标 | Black screens + text seams · 黑屏、字间切线 | [Coordinates ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Future-Coordinates-3DS.zip) |
-| 死地逃生 · JFS | Missing dialogue + startup GPU errors · 对白缺失、开场 GPU 报错 | [Escape ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Escape-from-Certain-Death-3DS.zip) |
+Choose your game and edition. Offline tools for graphics, text, dialogue and frame rate. **Emulators only.** Back up saves first.
 
-**[60 FPS · CHAIN / 未来的坐标](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/tag/fps60-beta.1)** · [兼容性与测试说明 / Preview notes](FPS60/README.md)
+[安装指南 / Guide](https://yansgod.github.io/AoT-3DS-Rendering-Fix/) · [发行记录 / Releases](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/)
 
-仅支持指定的中文公开测试版，已含渲染修复。无需重复应用上表补丁。For the listed Chinese test builds only. Emulator preview, no hardware support.
+| 游戏 · Game | 解决的问题 · Symptoms | 修复工具 · Fixes | 中文测试版 · 60 FPS β |
+|---|---|---|---|
+| The Last Wings of Mankind · 人类最后之翼 | Facial artifacts · 面部亮块。Text seams on Update only · 更新版另含字间切线修复 | [Wings ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Wings-3DS.zip) | — |
+| The Last Wings of Mankind CHAIN · 人类最后之翼 CHAIN | Facial artifacts + text seams · 面部亮块、字间切线 | [CHAIN ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Wings-CHAIN-3DS.zip) | [↓ CHAIN 60 FPS](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/fps60-beta.1/CHAIN-60FPS.zip) |
+| Future Coordinates · 未来的坐标 | Black screens + text seams · 黑屏、字间切线 | [Coordinates ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Future-Coordinates-3DS.zip) | [↓ MNZ 60 FPS](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/fps60-beta.1/MNZ-60FPS.zip) |
+| 死地逃生 · JFS | Missing dialogue + startup GPU errors · 对白缺失、开场 GPU 报错 | [Escape ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Escape-from-Certain-Death-3DS.zip) | — |
 
-Extract the ZIP and open **START.md**. Japanese releases, emulator only. Back up saves first. No games or voice data included.
+**[60 FPS β · 适用版本与实测 / Compatibility](FPS60/README.md)**
 
-解压后先看 **START.md**。仅供模拟器使用，安装前请备份存档。初代和 CHAIN 请按游戏标题区分。已有旧补丁时，先移出旧文件，避免重复加载。
+仅限指定的 CHAIN 和《未来的坐标》中文公开测试版，已含画面修复。只用 60 帧工具，模拟速度保持 100%。For the two supported Chinese builds, use the FPS tool alone at 100% speed.
+
+**[画面与语音修复 / Game fixes](RELEASE.md)**
+
+普通修复包解压后看 START.md。60 帧包请看 README.md。Read START.md for regular fixes or README.md for 60 FPS. No games or voices are included.
 
 [English](docs/en.md) · [简体中文](docs/zh-Hans.md) · [繁體中文](docs/zh-Hant.md) · [日本語](docs/ja.md) · [한국어](docs/ko.md) · [Español](docs/es.md) · [Português (Brasil)](docs/pt-BR.md) · [Français](docs/fr.md) · [Deutsch](docs/de.md) · [Italiano](docs/it.md) · [Bahasa Indonesia](docs/id.md)
 
 **For emulators only. Do not install on a 3DS.**
 
-## New · Smoother text at high resolutions
+## Smoother text at high resolutions
 
 At 5× internal resolution, a thin vertical line can appear where one character ends and the next begins. The fix gives each glyph a transparent edge for filtering and compensates for it when drawing. The original font, weight, spacing and text position stay the same.
 

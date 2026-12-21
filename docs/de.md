@@ -1,17 +1,23 @@
 [English](en.md) · [简体中文](zh-Hans.md) · [繁體中文](zh-Hant.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Português (Brasil)](pt-BR.md) · [Français](fr.md) · [Deutsch](de.md) · [Italiano](it.md) · [Bahasa Indonesia](id.md)
 
-# Spiel auswählen · v0.3.1-beta
+# Attack on Titan · Patches für 3DS-Emulatoren
+
+Grafik, Text, Sprachausgabe und Bildrate. Spiel und Version prüfen.
+
+## Spiel auswählen
 
 **Nur für Emulatoren. Nicht auf einem 3DS installieren.**
 
 - [Attack on Titan: The Last Wings of Mankind ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Wings-3DS.zip) · `00040000000DF800` · Helle Flecken im Gesicht · Linien zwischen Zeichen (Update) → `Patcher.html`
-- [Attack on Titan: The Last Wings of Mankind CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Wings-CHAIN-3DS.zip) · `0004000000134500` · Helle Flecken im Gesicht · Linien zwischen Zeichen → `Patcher.html`
-- [Attack on Titan 2: Future Coordinates ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Future-Coordinates-3DS.zip) · `00040000001AA200` · Schwarzer Bildschirm · Linien zwischen Zeichen → `Patcher.html`
+- [Attack on Titan: The Last Wings of Mankind CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Wings-CHAIN-3DS.zip) · `0004000000134500` · Helle Flecken im Gesicht · Linien zwischen Zeichen → `Patcher.html` · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/fps60-beta.1/CHAIN-60FPS.zip)
+- [Attack on Titan 2: Future Coordinates ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Future-Coordinates-3DS.zip) · `00040000001AA200` · Schwarzer Bildschirm · Linien zwischen Zeichen → `Patcher.html` · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/fps60-beta.1/MNZ-60FPS.zip)
 - [Escape from Certain Death ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · Sprachausgabe und GPU-Warnungen beim Start → `JFS.html`
+
+**[60 FPS β](../FPS60/README.md)** · Nur für die angegebenen chinesischen Testversionen mit Grafikkorrekturen. Geschwindigkeit auf 100 % stellen.
 
 [JFS.html · Escape from Certain Death · EN / 中文](../JFS/README.md)
 
-## Patcher.html
+## Grafik und Text · Patcher.html
 
 [Häufige Fragen und Fehlerbehebung](#faq) · [Kompatibilität](#compatibility) · [Entfernen und Wiederherstellen](#recovery) · [Ursachen der Grafikfehler](#rendering) · [Bekannte Probleme und Ausblick](#roadmap)
 

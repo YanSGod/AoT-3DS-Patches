@@ -1,17 +1,23 @@
 [English](en.md) · [简体中文](zh-Hans.md) · [繁體中文](zh-Hant.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Português (Brasil)](pt-BR.md) · [Français](fr.md) · [Deutsch](de.md) · [Italiano](it.md) · [Bahasa Indonesia](id.md)
 
-# 选择你的游戏 · v0.3.1-beta
+# 进击的巨人 3DS 系列模拟器补丁
+
+按游戏选择画面、文字、语音或帧率补丁，下载前请核对版本。
+
+## 选择你的游戏
 
 **仅供模拟器使用，请勿安装到 3DS 实机。**
 
 - [进击的巨人 ～人类最后之翼～ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Wings-3DS.zip) · `00040000000DF800` · 面部亮块 · 字间切线 (更新版) → `Patcher.html`
-- [进击的巨人 ～人类最后之翼～ CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Wings-CHAIN-3DS.zip) · `0004000000134500` · 面部亮块 · 字间切线 → `Patcher.html`
-- [进击的巨人 2 ～未来的坐标～ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Future-Coordinates-3DS.zip) · `00040000001AA200` · 黑屏 · 字间切线 → `Patcher.html`
+- [进击的巨人 ～人类最后之翼～ CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Wings-CHAIN-3DS.zip) · `0004000000134500` · 面部亮块 · 字间切线 → `Patcher.html` · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/fps60-beta.1/CHAIN-60FPS.zip)
+- [进击的巨人 2 ～未来的坐标～ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Future-Coordinates-3DS.zip) · `00040000001AA200` · 黑屏 · 字间切线 → `Patcher.html` · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/fps60-beta.1/MNZ-60FPS.zip)
 - [死地逃生 ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · 音乐正常但没有对白 · 开场 GPU 地址报错 → `JFS.html`
+
+**[60 FPS β](../FPS60/README.md)** · 仅限指定的中文公开测试版，已含画面修复。模拟速度保持 100%，无需叠加。
 
 [JFS.html · 死地逃生 · EN / 中文](../JFS/README.md)
 
-## Patcher.html
+## 画面与文字 · Patcher.html
 
 [常见问题](#faq) · [兼容性](#compatibility) · [卸载与恢复](#recovery) · [故障原理](#rendering) · [已知问题与后续计划](#roadmap)
 

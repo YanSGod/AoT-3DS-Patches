@@ -1,17 +1,23 @@
 [English](en.md) · [简体中文](zh-Hans.md) · [繁體中文](zh-Hant.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Português (Brasil)](pt-BR.md) · [Français](fr.md) · [Deutsch](de.md) · [Italiano](it.md) · [Bahasa Indonesia](id.md)
 
-# ゲームを選択 · v0.3.1-beta
+# 進撃の巨人 3DS エミュレーター用パッチ
+
+描画・文字・音声・フレームレート。ゲームとバージョンを確認してください。
+
+## ゲームを選択
 
 **エミュレーター専用です。3DS 実機では使用しないでください。**
 
 - [進撃の巨人 ～人類最後の翼～ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Wings-3DS.zip) · `00040000000DF800` · 顔の光る斑点 · 文字間の縦線 (更新後) → `Patcher.html`
-- [進撃の巨人 ～人類最後の翼～ CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Wings-CHAIN-3DS.zip) · `0004000000134500` · 顔の光る斑点 · 文字間の縦線 → `Patcher.html`
-- [進撃の巨人２～未来の座標～ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Future-Coordinates-3DS.zip) · `00040000001AA200` · 画面の暗転 · 文字間の縦線 → `Patcher.html`
+- [進撃の巨人 ～人類最後の翼～ CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Wings-CHAIN-3DS.zip) · `0004000000134500` · 顔の光る斑点 · 文字間の縦線 → `Patcher.html` · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/fps60-beta.1/CHAIN-60FPS.zip)
+- [進撃の巨人２～未来の座標～ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Future-Coordinates-3DS.zip) · `00040000001AA200` · 画面の暗転 · 文字間の縦線 → `Patcher.html` · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/fps60-beta.1/MNZ-60FPS.zip)
 - [死地からの脱出 ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · 音声抜けと起動時の GPU エラー → `JFS.html`
+
+**[60 FPS β](../FPS60/README.md)** · 描画修正済みの指定中国語テスト版専用。速度は 100% に設定してください。
 
 [JFS.html · 死地からの脱出 · EN / 中文](../JFS/README.md)
 
-## Patcher.html
+## 描画と文字 · Patcher.html
 
 [よくある質問と対処法](#faq) · [対応一覧](#compatibility) · [削除と復元](#recovery) · [描画不具合の原因](#rendering) · [既知の問題と今後の予定](#roadmap)
 

@@ -1,17 +1,23 @@
 [English](en.md) · [简体中文](zh-Hans.md) · [繁體中文](zh-Hant.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Português (Brasil)](pt-BR.md) · [Français](fr.md) · [Deutsch](de.md) · [Italiano](it.md) · [Bahasa Indonesia](id.md)
 
-# 選擇你的遊戲 · v0.3.1-beta
+# 進擊的巨人 3DS 系列模擬器補丁
+
+依遊戲選擇畫面、文字、語音或幀率補丁，下載前請核對版本。
+
+## 選擇你的遊戲
 
 **僅供模擬器使用，請勿安裝至 3DS 主機。**
 
 - [進擊的巨人 ～人類最後之翼～ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Wings-3DS.zip) · `00040000000DF800` · 臉部亮塊 · 字間切線 (更新版) → `Patcher.html`
-- [進擊的巨人 ～人類最後之翼～ CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Wings-CHAIN-3DS.zip) · `0004000000134500` · 臉部亮塊 · 字間切線 → `Patcher.html`
-- [進擊的巨人 2 ～未來的座標～ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Future-Coordinates-3DS.zip) · `00040000001AA200` · 黑畫面 · 字間切線 → `Patcher.html`
+- [進擊的巨人 ～人類最後之翼～ CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Wings-CHAIN-3DS.zip) · `0004000000134500` · 臉部亮塊 · 字間切線 → `Patcher.html` · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/fps60-beta.1/CHAIN-60FPS.zip)
+- [進擊的巨人 2 ～未來的座標～ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Future-Coordinates-3DS.zip) · `00040000001AA200` · 黑畫面 · 字間切線 → `Patcher.html` · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/fps60-beta.1/MNZ-60FPS.zip)
 - [死地逃生 ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · 音樂正常但沒有對白 · 開場 GPU 位址錯誤 → `JFS.html`
+
+**[60 FPS β](../FPS60/README.md)** · 僅限指定的中文公開測試版，已含畫面修復。模擬速度維持 100%，無需疊加。
 
 [JFS.html · 死地逃生 · EN / 中文](../JFS/README.md)
 
-## Patcher.html
+## 畫面與文字 · Patcher.html
 
 [常見問題與疑難排解](#faq) · [各版本相容性列表](#compatibility) · [移除與還原教學](#recovery) · [畫面異常的成因](#rendering) · [已知問題與開發計畫](#roadmap)
 

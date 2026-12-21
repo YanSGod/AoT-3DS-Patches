@@ -1,17 +1,23 @@
 [English](en.md) · [简体中文](zh-Hans.md) · [繁體中文](zh-Hant.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Português (Brasil)](pt-BR.md) · [Français](fr.md) · [Deutsch](de.md) · [Italiano](it.md) · [Bahasa Indonesia](id.md)
 
-# Escolha o jogo · v0.3.1-beta
+# Attack on Titan · Patches para emuladores de 3DS
+
+Gráficos, texto, vozes e taxa de quadros. Confira o jogo e a versão.
+
+## Escolha o jogo
 
 **Uso exclusivo em emuladores. Não instale no console 3DS.**
 
 - [Attack on Titan: Last Wings of Humanity ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Wings-3DS.zip) · `00040000000DF800` · Manchas no rosto · Linhas entre letras (Atualização) → `Patcher.html`
-- [Attack on Titan: Last Wings of Humanity CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Wings-CHAIN-3DS.zip) · `0004000000134500` · Manchas no rosto · Linhas entre letras → `Patcher.html`
-- [Attack on Titan 2: Future Coordinates ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Future-Coordinates-3DS.zip) · `00040000001AA200` · Tela preta · Linhas entre letras → `Patcher.html`
+- [Attack on Titan: Last Wings of Humanity CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Wings-CHAIN-3DS.zip) · `0004000000134500` · Manchas no rosto · Linhas entre letras → `Patcher.html` · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/fps60-beta.1/CHAIN-60FPS.zip)
+- [Attack on Titan 2: Future Coordinates ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Future-Coordinates-3DS.zip) · `00040000001AA200` · Tela preta · Linhas entre letras → `Patcher.html` · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/fps60-beta.1/MNZ-60FPS.zip)
 - [Escape from Certain Death ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.1-beta/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · Vozes e avisos de GPU ao iniciar → `JFS.html`
+
+**[60 FPS β](../FPS60/README.md)** · Apenas para as versões de teste em chinês indicadas, já com correções gráficas. Use velocidade de 100%.
 
 [JFS.html · Escape from Certain Death · EN / 中文](../JFS/README.md)
 
-## Patcher.html
+## Gráficos e texto · Patcher.html
 
 [Perguntas e soluções](#faq) · [Compatibilidade](#compatibility) · [Remoção e restauração](#recovery) · [Causas das falhas gráficas](#rendering) · [Problemas conhecidos e planos](#roadmap)
 

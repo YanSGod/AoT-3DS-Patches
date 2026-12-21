@@ -35,3 +35,18 @@ for(const p of profiles)test(p.key+' validates program and modifies only the wai
  digest.copy(bytes,part+448)
  assert(bytes.equals(Buffer.from(await out.arrayBuffer())))
 })
+
+test('only CHAIN and Coordinates offer the FPS preview in every language',()=>{
+ const fs=require('node:fs')
+ const pages=JSON.parse(fs.readFileSync('docs/index.html','utf8').match(/const helpPages=(.*);/)[1])
+ for(const [k,info] of Object.entries(pages)){
+  const md=fs.readFileSync('docs/'+k+'.md','utf8')
+  assert(md.includes(info.project[0])&&md.includes(info.project[3]))
+  const fps=info.downloads.filter(x=>x.fps)
+  assert.deepEqual(fps.map(x=>x.tid),profiles.map(p=>p.tid))
+  fps.forEach((x,i)=>{
+   assert(x.fps.endsWith('/'+profiles[i].key+'-60FPS.zip'))
+   assert(md.includes(x.fps)&&fs.readFileSync('README.md','utf8').includes(x.fps))
+  })
+ }
+})
