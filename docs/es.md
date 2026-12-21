@@ -1,12 +1,19 @@
 [English](en.md) · [简体中文](zh-Hans.md) · [繁體中文](zh-Hant.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Português (Brasil)](pt-BR.md) · [Français](fr.md) · [Deutsch](de.md) · [Italiano](it.md) · [Bahasa Indonesia](id.md)
 
-# Parcheador de ROM sin conexión
-
-[Preguntas y soluciones](#faq) · [Compatibilidad](#compatibility) · [Desinstalación y recuperación](#recovery) · [Causas gráficas](#rendering) · [Problemas conocidos y próximos pasos](#roadmap)
-
-> [Escape from Certain Death · IPS experimental para los avisos de dirección de GPU al iniciar. Se descarga aparte de Patcher.html y del ZIP.](../JFS/README.md) · `00040000001AE100`
+# Elige tu juego · v0.3.0-beta
 
 **Solo para emuladores. No lo instales en una consola 3DS.**
+
+- [Shingeki no Kyojin: Jinrui Saigo no Tsubasa ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.0-beta/Wings-3DS.zip) · `00040000000DF800` · Brillos en la cara · Líneas entre letras (Actualización) → `Patcher.html`
+- [Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.0-beta/Wings-CHAIN-3DS.zip) · `0004000000134500` · Brillos en la cara · Líneas entre letras → `Patcher.html`
+- [Attack on Titan 2: Future Coordinates ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.0-beta/Future-Coordinates-3DS.zip) · `00040000001AA200` · Pantalla negra · Líneas entre letras → `Patcher.html`
+- [Escape from Certain Death ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.0-beta/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · Voces y avisos de GPU al iniciar → `JFS.html`
+
+[JFS.html · Escape from Certain Death · EN / 中文](../JFS/README.md)
+
+## Patcher.html
+
+[Preguntas y soluciones](#faq) · [Compatibilidad](#compatibility) · [Desinstalación y recuperación](#recovery) · [Causas gráficas](#rendering) · [Problemas conocidos y próximos pasos](#roadmap)
 
 ## 5× · Citra
 

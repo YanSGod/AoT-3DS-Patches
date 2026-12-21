@@ -1,11 +1,8 @@
-# Unreleased · high-resolution text
+# v0.3.0-beta
 
-- Reduced seams between glyphs on both CHAIN and Future Coordinates layouts and on the first game’s update. The original base game retains the earlier graphics fix only.
-- Updated the offline patcher and five combined IPS files. The patcher checks all four text instructions before writing. The v0.2.0-beta release and standalone JFS patch are unchanged.
-
-# Standalone experimental patch · JFS 0.1
-
-- [Escape from Certain Death](JFS/README.md) — use a graphics allocation for a startup display transfer. Distributed separately. The v0.2.0-beta downloads are unchanged.
+- Four per-game ZIPs with offline tools, installation and rollback instructions.
+- Escape from Certain Death now combines the dialogue and startup GPU fixes in one locally generated mod. [Test results](JFS/README.md).
+- Wings and CHAIN retain the facial artifact fix. Future Coordinates retains the black screen fix. Five program layouts now include text seam reduction. Wings base remains graphics-only.
 
 # v0.2.0-beta
 

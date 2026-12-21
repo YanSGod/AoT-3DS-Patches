@@ -1,8 +1,17 @@
-# Attack on Titan · 3DS rendering fixes
+# Attack on Titan · 3DS emulator fixes
 
-Emulator patches for the Japanese 3DS games. Fixes include black screens in *Future Coordinates*, bright blocks on faces in *Wings* and *CHAIN*, and vertical lines between characters at high internal resolutions.
+**Choose your game · 按游戏选一个包**　[v0.3.0-beta](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/tag/v0.3.0-beta) · [Installation guide / 安装指南](https://yansgod.github.io/AoT-3DS-Rendering-Fix/)
 
-**[Download the latest Patcher.html](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/raw/refs/heads/main/Patcher.html)** · [Combined IPS files](#combined-ips-files) · [Installation guide](https://yansgod.github.io/AoT-3DS-Rendering-Fix/) · [Separate experimental patch for Escape from Certain Death](JFS/README.md)
+| Game · 作品 | Fixes · 修复内容 | Download · 下载 |
+|---|---|---|
+| The Last Wings of Mankind · 人类最后之翼 | Facial artifacts · 面部亮块。Text seams on Update only · 更新版另含字间切线修复 | [Wings ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.0-beta/Wings-3DS.zip) |
+| The Last Wings of Mankind CHAIN · 人类最后之翼 CHAIN | Facial artifacts + text seams · 面部亮块、字间切线 | [CHAIN ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.0-beta/Wings-CHAIN-3DS.zip) |
+| Future Coordinates · 未来的坐标 | Black screens + text seams · 黑屏、字间切线 | [Coordinates ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.0-beta/Future-Coordinates-3DS.zip) |
+| Escape from Certain Death · 绝境逢生 | Missing dialogue + startup GPU errors · 对白缺失、开场 GPU 报错 | [Escape ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.0-beta/Escape-from-Certain-Death-3DS.zip) |
+
+Extract the ZIP and open **START.md**. Japanese releases, emulator only. Back up saves first. No games or voice data included.
+
+解压后先看 **START.md**。仅供模拟器使用，安装前请备份存档。初代和 CHAIN 请按游戏标题区分。已有旧补丁时，先移出旧文件，避免重复加载。
 
 [English](docs/en.md) · [简体中文](docs/zh-Hans.md) · [繁體中文](docs/zh-Hant.md) · [日本語](docs/ja.md) · [한국어](docs/ko.md) · [Español](docs/es.md) · [Português (Brasil)](docs/pt-BR.md) · [Français](docs/fr.md) · [Deutsch](docs/de.md) · [Italiano](docs/it.md) · [Bahasa Indonesia](docs/id.md)
 
@@ -22,7 +31,7 @@ Compare the edges above the arrows, especially between 拔 and 出 in the bottom
 | The Last Wings of Mankind CHAIN | Graphics + text | Graphics + text |
 | Future Coordinates | Graphics + text | Graphics + text |
 
-The current **main** downloads combine both fixes where supported. Apply one matching patch to an unpatched copy. If your ROM already has an embedded rendering fix, start from a clean backup. The [v0.2.0-beta archive](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/tag/v0.2.0-beta) predates the text fix.
+The **v0.3.0-beta** downloads combine both fixes where supported. Apply one matching patch to an unpatched copy. If your ROM already has an embedded rendering fix, start from a clean backup. The [v0.2.0-beta archive](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/tag/v0.2.0-beta) predates the text fix.
 
 Tested on Windows with Citra Nightly 2104 and OpenGL using the CHAIN and Future Coordinates update programs. Three other text layouts passed static checks. [Measurements and test coverage](docs/research.md#glyph-sampling)
 
@@ -34,16 +43,18 @@ Left to right — original rendering and patched rendering. Top to bottom — *F
 
 Opening scenes tested on Windows with Citra Nightly 2104 diagnostic builds and Vulkan. Android, Azahar and MMJ remain unverified.
 
-## Escape from Certain Death · 绝境逢生 (experimental)
+## Escape from Certain Death · 绝境逢生
 
-[Standalone IPS and test notes / 独立补丁与测试说明](JFS/README.md) · [Download code.ips](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/raw/refs/heads/main/JFS/code.ips)
+**[Installation and replay results / 安装与回放对照](JFS/README.md)**
 
-For the Japanese 3DS version (00040000001AE100). Changes one startup display transfer buffer allocation and its release. Tested on Citra Nightly 2104. This targets invalid GPU address reports only. The v0.2.0 patcher and ZIP do not include it.
+Open **JFS.html** on desktop and select your game once. It checks the executable and original voices, then builds a single private mod ZIP. The opening replay showed zero AAC decode failures and zero invalid GPU addresses. Unsupported AAC requests remain. Full-game sync is unverified.
 
-## Using Patcher.html
+在电脑上打开 **JFS.html**，选一次完整游戏文件。将生成包里的游戏编号文件夹放进模拟器用户目录的 `load/mods/`，语音和 GPU 修复一起加载。生成包含个人游戏语音，请勿分享。
+
+## Wings · CHAIN · Future Coordinates — Patcher.html
 
 1. Back up your save and leave 2 GB free. Open the downloaded HTML file in a browser.
-2. Select your game and open a decrypted, uncompressed `.3ds` or `.cci` file in a current desktop browser.
+2. The ZIP preselects your game. Open a decrypted, uncompressed `.3ds` or `.cci` file in a current desktop browser.
 3. Save **either** a patched copy **or** `code.ips`. Start the copy without IPS or a save state. To undo, open the original. For IPS, follow the steps below.
 
 ## Combined IPS files
@@ -56,7 +67,7 @@ If a separate update is installed, it can override the program inside the ROM. U
 | Attack on Titan: The Last Wings of Mankind CHAIN | `0004000000134500` | [Base game](patches/The-Last-Wings-of-Mankind-CHAIN-Base.ips) / [Update](patches/The-Last-Wings-of-Mankind-CHAIN-Update.ips) |
 | Attack on Titan 2: Future Coordinates | `00040000001AA200` | [Base game](patches/Attack-on-Titan-2-Future-Coordinates-Base.ips) / [Update](patches/Attack-on-Titan-2-Future-Coordinates-Update.ips) |
 
-All three games in the bundle have patches for the Japanese base game and one tested update. [How the layouts differ](docs/research.md#program-layouts)
+All three games above have patches for the Japanese base game and one tested update. [How the layouts differ](docs/research.md#program-layouts)
 
 1. Close the emulator. Rename the matching patch to `code.ips`.
 2. Put it in `load/mods/<Title ID>/` under the emulator’s user folder. Don’t overwrite another patch or combine it with an ExeFS override.
@@ -78,11 +89,14 @@ Node.js 22.17+ or 24+. Run from the repository root.
 
 ```sh
 node tools/build.cjs
-node --test tests/test.cjs
+python JFS/build.py
+node tools/build-jfs.cjs
+node --test tests/test.cjs tests/jfs.cjs
+python tools/package.py
 node tools/patch.cjs wings input.3ds fixed.3ds
 node tools/patch.cjs wings input.3ds code.ips
 ```
 
-For Escape from Certain Death, use [JFS/build.py](JFS/build.py). For the bundle, choose `wings`, `chain` or `coordinates`. The output extension selects ROM or IPS. Existing files are never overwritten.
+The combination tool is built from [JFS](JFS/). For the rendering CLI, choose `wings`, `chain` or `coordinates`. The output extension selects ROM or IPS. Existing files are never overwritten.
 
 [GPL-2.0-or-later](LICENSE). Citra patches retain upstream terms. No games, saves or keys are included.

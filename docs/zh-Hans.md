@@ -1,12 +1,19 @@
 [English](en.md) · [简体中文](zh-Hans.md) · [繁體中文](zh-Hant.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Português (Brasil)](pt-BR.md) · [Français](fr.md) · [Deutsch](de.md) · [Italiano](it.md) · [Bahasa Indonesia](id.md)
 
-# 离线 ROM 补丁工具
-
-[常见问题](#faq) · [兼容性](#compatibility) · [卸载与恢复](#recovery) · [故障原理](#rendering) · [已知问题与后续计划](#roadmap)
-
-> [绝境逢生 · 实验版 IPS 处理启动时的 GPU 地址报错。请单独下载，未收录于 Patcher.html 和 ZIP 合集。](../JFS/README.md) · `00040000001AE100`
+# 选择你的游戏 · v0.3.0-beta
 
 **仅供模拟器使用，请勿安装到 3DS 实机。**
+
+- [进击的巨人 ～人类最后之翼～ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.0-beta/Wings-3DS.zip) · `00040000000DF800` · 面部亮块 · 字间切线 (更新版) → `Patcher.html`
+- [进击的巨人 ～人类最后之翼～ CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.0-beta/Wings-CHAIN-3DS.zip) · `0004000000134500` · 面部亮块 · 字间切线 → `Patcher.html`
+- [进击的巨人 2 ～未来的坐标～ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.0-beta/Future-Coordinates-3DS.zip) · `00040000001AA200` · 黑屏 · 字间切线 → `Patcher.html`
+- [绝境逢生 ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.0-beta/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · 对白缺失与开场 GPU 报错 → `JFS.html`
+
+[JFS.html · 绝境逢生 · EN / 中文](../JFS/README.md)
+
+## Patcher.html
+
+[常见问题](#faq) · [兼容性](#compatibility) · [卸载与恢复](#recovery) · [故障原理](#rendering) · [已知问题与后续计划](#roadmap)
 
 ## 5× · Citra
 

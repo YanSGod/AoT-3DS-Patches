@@ -1,12 +1,19 @@
 [English](en.md) · [简体中文](zh-Hans.md) · [繁體中文](zh-Hant.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Português (Brasil)](pt-BR.md) · [Français](fr.md) · [Deutsch](de.md) · [Italiano](it.md) · [Bahasa Indonesia](id.md)
 
-# 오프라인 ROM 패치 도구
-
-[자주 묻는 질문과 해결 방법](#faq) · [호환성 목록](#compatibility) · [제거 및 복구](#recovery) · [렌더링 오류 원인](#rendering) · [알려진 문제와 개발 계획](#roadmap)
-
-> [Escape from Certain Death · 시작 시 GPU 주소 오류를 완화하는 실험용 IPS입니다. Patcher.html 및 ZIP과 별도로 받으세요.](../JFS/README.md) · `00040000001AE100`
+# 게임 선택 · v0.3.0-beta
 
 **에뮬레이터 전용이며 3DS 실기에서는 사용하지 마세요.**
+
+- [진격의 거인 ~인류 최후의 날개~ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.0-beta/Wings-3DS.zip) · `00040000000DF800` · 얼굴의 밝은 얼룩 · 글자 사이 세로줄 (업데이트 후) → `Patcher.html`
+- [진격의 거인 ~인류 최후의 날개~ CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.0-beta/Wings-CHAIN-3DS.zip) · `0004000000134500` · 얼굴의 밝은 얼룩 · 글자 사이 세로줄 → `Patcher.html`
+- [진격의 거인 2 ~미래의 좌표~ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.0-beta/Future-Coordinates-3DS.zip) · `00040000001AA200` · 검은 화면 · 글자 사이 세로줄 → `Patcher.html`
+- [Escape from Certain Death ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.0-beta/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · 대사 누락 및 시작 시 GPU 오류 → `JFS.html`
+
+[JFS.html · Escape from Certain Death · EN / 中文](../JFS/README.md)
+
+## Patcher.html
+
+[자주 묻는 질문과 해결 방법](#faq) · [호환성 목록](#compatibility) · [제거 및 복구](#recovery) · [렌더링 오류 원인](#rendering) · [알려진 문제와 개발 계획](#roadmap)
 
 ## 5× · Citra
 

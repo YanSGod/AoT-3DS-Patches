@@ -1,13 +1,90 @@
 {
-  "en": "Escape from Certain Death · Experimental IPS for startup GPU address warnings. Separate from Patcher.html and the ZIP.",
-  "zh-Hans": "绝境逢生 · 实验版 IPS 处理启动时的 GPU 地址报错。请单独下载，未收录于 Patcher.html 和 ZIP 合集。",
-  "zh-Hant": "絕境逢生 · 實驗版 IPS 處理啟動時的 GPU 位址錯誤。請單獨下載，未收錄於 Patcher.html 和 ZIP 合集。",
-  "ja": "死地からの脱出 · 起動時の GPU アドレスエラーに対処する試験版 IPS。Patcher.html と ZIP には含まれません。",
-  "ko": "Escape from Certain Death · 시작 시 GPU 주소 오류를 완화하는 실험용 IPS입니다. Patcher.html 및 ZIP과 별도로 받으세요.",
-  "es": "Escape from Certain Death · IPS experimental para los avisos de dirección de GPU al iniciar. Se descarga aparte de Patcher.html y del ZIP.",
-  "pt-BR": "Escape from Certain Death · IPS experimental para avisos de endereço da GPU na inicialização. Disponível separadamente do Patcher.html e do ZIP.",
-  "fr": "Escape from Certain Death · IPS expérimental pour les alertes d’adresse GPU au démarrage. Téléchargement séparé du ZIP et de Patcher.html.",
-  "de": "Escape from Certain Death · Experimenteller IPS-Patch für GPU-Adresswarnungen beim Start. Separater Download außerhalb von Patcher.html und ZIP.",
-  "it": "Escape from Certain Death · IPS sperimentale per gli avvisi sugli indirizzi GPU all’avvio. Download separato da Patcher.html e dallo ZIP.",
-  "id": "Escape from Certain Death · IPS eksperimental untuk peringatan alamat GPU saat memulai gim. Unduh terpisah dari Patcher.html dan ZIP."
+  "en": [
+    "Choose your game",
+    "Bright facial artifacts",
+    "Black screens",
+    "Text seams",
+    "Escape from Certain Death",
+    "Dialogue + startup GPU warnings"
+  ],
+  "zh-Hans": [
+    "选择你的游戏",
+    "面部亮块",
+    "黑屏",
+    "字间切线",
+    "绝境逢生",
+    "对白缺失与开场 GPU 报错"
+  ],
+  "zh-Hant": [
+    "選擇你的遊戲",
+    "臉部亮塊",
+    "黑畫面",
+    "字間切線",
+    "絕境逢生",
+    "對白缺失與開場 GPU 錯誤"
+  ],
+  "ja": [
+    "ゲームを選択",
+    "顔の光る斑点",
+    "画面の暗転",
+    "文字間の縦線",
+    "死地からの脱出",
+    "音声抜けと起動時の GPU エラー"
+  ],
+  "ko": [
+    "게임 선택",
+    "얼굴의 밝은 얼룩",
+    "검은 화면",
+    "글자 사이 세로줄",
+    "Escape from Certain Death",
+    "대사 누락 및 시작 시 GPU 오류"
+  ],
+  "es": [
+    "Elige tu juego",
+    "Brillos en la cara",
+    "Pantalla negra",
+    "Líneas entre letras",
+    "Escape from Certain Death",
+    "Voces y avisos de GPU al iniciar"
+  ],
+  "pt-BR": [
+    "Escolha o jogo",
+    "Manchas no rosto",
+    "Tela preta",
+    "Linhas entre letras",
+    "Escape from Certain Death",
+    "Vozes e avisos de GPU ao iniciar"
+  ],
+  "fr": [
+    "Choisissez votre jeu",
+    "Taches lumineuses sur le visage",
+    "Écran noir",
+    "Traits entre les lettres",
+    "Escape from Certain Death",
+    "Voix et alertes GPU au démarrage"
+  ],
+  "de": [
+    "Spiel auswählen",
+    "Helle Flecken im Gesicht",
+    "Schwarzer Bildschirm",
+    "Linien zwischen Zeichen",
+    "Escape from Certain Death",
+    "Sprachausgabe und GPU-Warnungen beim Start"
+  ],
+  "it": [
+    "Scegli il gioco",
+    "Macchie luminose sul volto",
+    "Schermo nero",
+    "Linee tra i caratteri",
+    "Escape from Certain Death",
+    "Voci e avvisi GPU all’avvio"
+  ],
+  "id": [
+    "Pilih gim",
+    "Bercak terang pada wajah",
+    "Layar hitam",
+    "Garis antarkarakter",
+    "Escape from Certain Death",
+    "Dialog dan peringatan GPU saat mulai"
+  ]
 }

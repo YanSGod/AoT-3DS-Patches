@@ -10,3 +10,5 @@
 user/
 sdmc/
 node_modules/
+dist/
+*.g1l

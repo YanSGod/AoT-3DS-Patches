@@ -1,0 +1,9 @@
+{
+  "version": "v0.3.0-beta",
+  "assets": {
+    "wings": "Wings-3DS.zip",
+    "chain": "Wings-CHAIN-3DS.zip",
+    "coordinates": "Future-Coordinates-3DS.zip",
+    "jfs": "Escape-from-Certain-Death-3DS.zip"
+  }
+}

@@ -1,0 +1,7 @@
+const fs=require('node:fs')
+const read=name=>fs.readFileSync('JFS/'+name,'utf8').replaceAll('\r\n','\n')
+const html=read('template.html')
+ .replace('__VOICE__',()=>read('voice.cjs'))
+ .replace('__COMBO__',()=>read('game.cjs'))
+ .replace('__IPS__',fs.readFileSync('JFS/code.ips').toString('base64'))
+fs.writeFileSync('JFS/JFS.html',html)

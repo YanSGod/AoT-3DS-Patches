@@ -14,8 +14,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: node tools/build.cjs && node --test tests/test.cjs
-      - run: git diff --exit-code -- Patcher.html docs
+      - run: python3 JFS/build.py && node tools/build-jfs.cjs && node tools/build.cjs
+      - run: git diff --exit-code -- Patcher.html JFS docs
+      - run: node --test tests/test.cjs tests/jfs.cjs
+      - run: python3 tools/package.py && cd dist && sha256sum -c SHA256SUMS
   release:
     if: startsWith(github.ref, 'refs/tags/v') && github.event_name == 'push'
     needs: check
@@ -24,17 +26,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Publish allowlisted assets
+      - run: python3 tools/package.py
+      - name: Publish four game packages
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          zip -q -r AoT-IPS.zip patches README.md docs Patcher.html CHANGELOG.md LICENSE
-          sha256sum AoT-IPS.zip Patcher.html > SHA256SUMS
-          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" Patcher.html AoT-IPS.zip SHA256SUMS --clobber
-            gh release edit "$GITHUB_REF_NAME" --notes-file CHANGELOG.md
-            exit 0
-          fi
-          gh release create "$GITHUB_REF_NAME" Patcher.html AoT-IPS.zip SHA256SUMS --verify-tag --prerelease --title "$GITHUB_REF_NAME" --notes-file CHANGELOG.md
-
+          gh release create "$GITHUB_REF_NAME" dist/*.zip dist/SHA256SUMS --verify-tag --prerelease --title "$GITHUB_REF_NAME · 3DS emulator fixes by game / 分游戏修复包" --notes-file RELEASE.md

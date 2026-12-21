@@ -1,12 +1,19 @@
 [English](en.md) · [简体中文](zh-Hans.md) · [繁體中文](zh-Hant.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Português (Brasil)](pt-BR.md) · [Français](fr.md) · [Deutsch](de.md) · [Italiano](it.md) · [Bahasa Indonesia](id.md)
 
-# Pemasang patch ROM luring
-
-[Pertanyaan dan solusi](#faq) · [Kompatibilitas](#compatibility) · [Menghapus dan memulihkan](#recovery) · [Penyebab gangguan grafis](#rendering) · [Masalah dan rencana pengembangan](#roadmap)
-
-> [Escape from Certain Death · IPS eksperimental untuk peringatan alamat GPU saat memulai gim. Unduh terpisah dari Patcher.html dan ZIP.](../JFS/README.md) · `00040000001AE100`
+# Pilih gim · v0.3.0-beta
 
 **Khusus emulator. Jangan pasang di konsol 3DS.**
+
+- [Shingeki no Kyojin: Jinrui Saigo no Tsubasa ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.0-beta/Wings-3DS.zip) · `00040000000DF800` · Bercak terang pada wajah · Garis antarkarakter (Pembaruan) → `Patcher.html`
+- [Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.0-beta/Wings-CHAIN-3DS.zip) · `0004000000134500` · Bercak terang pada wajah · Garis antarkarakter → `Patcher.html`
+- [Attack on Titan 2: Future Coordinates ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.0-beta/Future-Coordinates-3DS.zip) · `00040000001AA200` · Layar hitam · Garis antarkarakter → `Patcher.html`
+- [Escape from Certain Death ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.0-beta/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · Dialog dan peringatan GPU saat mulai → `JFS.html`
+
+[JFS.html · Escape from Certain Death · EN / 中文](../JFS/README.md)
+
+## Patcher.html
+
+[Pertanyaan dan solusi](#faq) · [Kompatibilitas](#compatibility) · [Menghapus dan memulihkan](#recovery) · [Penyebab gangguan grafis](#rendering) · [Masalah dan rencana pengembangan](#roadmap)
 
 ## 5× · Citra
 

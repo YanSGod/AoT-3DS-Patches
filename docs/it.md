@@ -1,12 +1,19 @@
 [English](en.md) · [简体中文](zh-Hans.md) · [繁體中文](zh-Hant.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Português (Brasil)](pt-BR.md) · [Français](fr.md) · [Deutsch](de.md) · [Italiano](it.md) · [Bahasa Indonesia](id.md)
 
-# Patcher ROM offline
-
-[Domande e soluzioni](#faq) · [Compatibilità](#compatibility) · [Rimozione e ripristino](#recovery) · [Cause dei difetti grafici](#rendering) · [Problemi noti e prossimi passi](#roadmap)
-
-> [Escape from Certain Death · IPS sperimentale per gli avvisi sugli indirizzi GPU all’avvio. Download separato da Patcher.html e dallo ZIP.](../JFS/README.md) · `00040000001AE100`
+# Scegli il gioco · v0.3.0-beta
 
 **Solo per emulatori. Non installare sulla console 3DS.**
+
+- [Shingeki no Kyojin: Jinrui Saigo no Tsubasa ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.0-beta/Wings-3DS.zip) · `00040000000DF800` · Macchie luminose sul volto · Linee tra i caratteri (Aggiornamento) → `Patcher.html`
+- [Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.0-beta/Wings-CHAIN-3DS.zip) · `0004000000134500` · Macchie luminose sul volto · Linee tra i caratteri → `Patcher.html`
+- [Shingeki no Kyojin 2: Future Coordinates ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.0-beta/Future-Coordinates-3DS.zip) · `00040000001AA200` · Schermo nero · Linee tra i caratteri → `Patcher.html`
+- [Escape from Certain Death ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.0-beta/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · Voci e avvisi GPU all’avvio → `JFS.html`
+
+[JFS.html · Escape from Certain Death · EN / 中文](../JFS/README.md)
+
+## Patcher.html
+
+[Domande e soluzioni](#faq) · [Compatibilità](#compatibility) · [Rimozione e ripristino](#recovery) · [Cause dei difetti grafici](#rendering) · [Problemi noti e prossimi passi](#roadmap)
 
 ## 5× · Citra
 

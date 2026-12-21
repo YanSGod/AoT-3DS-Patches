@@ -1,36 +1,52 @@
-# 进击的巨人 绝境逢生 · 3DS 显示传输兼容补丁
+# 绝境逢生 · Escape from Certain Death
 
-YanSGod · 实验版 0.1 · 日版 Title ID `00040000001AE100` · Citra Nightly 2104
+**00040000001AE100 · v0.3.0-beta · 实验版 / Experimental**
 
-[下载 code.ips](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/raw/refs/heads/main/JFS/code.ips)（26 字节）。仅处理开场一次 GPU 传输产生的无效地址日志。没有证据证明该日志导致黑屏、闪退或角色失声。没有这些问题的玩家可以保持原设置。
+听得到音乐却没有对白，或开场日志出现 GPU 无效地址报错时，使用同一个工具。仅限支持 IPS 和 LayeredFS 的模拟器。
 
-## English · Escape from Certain Death
+1. 在电脑浏览器打开发行包里的 **JFS.html**。选择自己的完整、已解密日版或匹配汉化版（.3ds / .cci / .app）。预留约 1 GB 可用内存。文件在本机处理。
+2. 保存生成的 **JFS-00040000001AE100.zip**。程序或语音版本不匹配时会停止，不会只生成一半补丁。请保留原件，勿分享含语音的输出包。
+3. 关闭模拟器，备份存档和同名文件。移出旧版补丁及冲突的 ExeFS 覆盖。把生成包里的 **00040000001AE100** 文件夹放进用户目录的 **load/mods/**。已有同名目录时保留无关文件，避免多套一层目录。
+4. 选 DSP HLE，重新启动，别读即时存档。听开场对白并检查日志。要撤销，关闭模拟器，仅移走下列两个文件并恢复备份。
 
-Emulators only. Close Citra, right-click the Japanese game and open its Mods folder. Verify the Title ID above. Place [code.ips](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/raw/refs/heads/main/JFS/code.ips) alongside romfs. Back up any existing patch first. Remove this file to undo. Do not install on hardware.
+```text
+load/mods/00040000001AE100/
+├── code.ips
+└── romfs/Sound/data/VOICE.g1l
+```
 
-A 128×128 startup transfer targeted ordinary heap memory. The patch changes both allocation and release to use the game’s graphics memory path. We observed nine invalid physical address messages before the change and none in a patched opening replay on Citra Nightly 2104 with OpenGL. This does not establish a fix for crashes, missing voices or black screens. Other builds and extended play remain unverified.
+## English
 
-## 安装与撤销
+For missing voices with working music or startup GPU address warnings, use **JFS.html** once. A desktop browser with about 1 GB of free memory and an emulator supporting IPS and LayeredFS are required.
 
-仅供模拟器测试，勿安装到真机。此独立补丁未收录在旧版 Patcher.html 和 ZIP 中。
+1. Open the HTML from the release ZIP. Select your complete decrypted Japanese game or a compatible translation (.3ds / .cci / .app). Both the executable and original voice archive must match. Processing stays local.
+2. Save the generated ZIP privately. It contains audio from your game. Close the emulator and back up saves and conflicting mods. Remove older overrides before installing.
+3. Extract the Title ID folder into the emulator user directory under **load/mods/** as shown above. Preserve unrelated files. Cold boot with DSP HLE and check the opening dialogue and log. To undo, remove only the two added files and restore backups.
 
-1. 关闭游戏。在 Citra 游戏列表右击对应游戏，打开 Mods 目录。核对目录末尾的 Title ID。
-2. 把仓库根目录的 code.ips 直接放进该目录，与 romfs 文件夹同级。如已有同名文件，请先备份并核对冲突，勿覆盖其他补丁。仅在匹配的程序版本上试用。
-3. 启动游戏，确认日志包含 code.ips patching code.bin。对比相同开场的上下屏和日志。撤销时移走本文件，恢复原来的配置。
+## 开场对照 / Opening replay
 
-## 问题与定位
+Citra Nightly 2104 · Windows · Vulkan · DSP HLE · Chinese public test build
+
+| Log event / 日志 | Original / 原样 | Combined / 整合包 |
+|---|---:|---:|
+| Failed to decode AAC buffer | 541 / 545 | 0 |
+| Invalid physical address | 9 | 0 |
+| AAC Shutdown warning (command 2) | 14 | 14 |
+
+Command 2 ends a decoder session. Citra 2104 logs a warning and returns success without resetting FAAD2. This count does not measure missing lines of dialogue. The game still sends the original shutdown requests.
+
+命令 2 用于结束解码会话。Citra 2104 记录警告并返回成功，未重置 FAAD2。这 14 条不能用来推算丢失了多少句对白。补丁保留游戏原有的结束请求。
+
+The replay finished and both files loaded. Log counts can vary between runs. Dialogue quality, full-game sync, other emulators and 3DS hardware remain unverified.
+
+两轮对照均完成开场回放。整合包的 IPS 和语音替换均有加载记录。日志计数随回放可能波动，未逐句听验，也未验证全程同步、其他模拟器或实机。
+
+## 实现记录 / Implementation
+
+The tool rebuilds headers for 709,226 AAC frames across 8,569 KTAC entries, retaining the encoded audio. The embedded IPS changes the allocation and release of a startup transfer buffer. No audio is distributed.
+
+语音处理保留编码数据，补齐 ADTS 帧头并重算偏移。输出归档 257,158,953 字节，写入 ZIP 前再次校验。GPU 修改只针对已定位的开场传输。
 
 在日版启动阶段，GPU 队列第三条命令是 DisplayTransfer，源地址 0x1F5F8000，目标 0x0802C970，输入和输出都是 128×128，标志 0x4400。该版本 GPU::VirtualToPhysicalAddress 无法映射这个普通堆地址，记录 Unknown virtual address 后原值返回。随后出现 0x0802C000 至 0x08034000 九页无效物理地址。日志里的 PC 0x0017D454 是提交系统调用后的状态检查。直接跳过这里会影响其他命令。
 
 在队列写入点 0x001E52A0 比较命令参数并回查调用栈，定位到启动缓冲区的分配与释放。将两处 ARM 指令 mov r1, #0x100 改为 mov r1, #0x104，使用程序已有的另一条分配路径。按解压后 .code 起点计算，偏移为 0x1F8DC 和 0x1FBBC。修改后观测到的目标为 0x30010220，地址由程序分配，未写死。源地址、尺寸、格式和传输操作保留。
-
-## 复现和边界
-
-用 Python 3 运行 `python build.py` 可生成或比对 IPS。运行 `python build.py path/to/decompressed.code` 还会检查两处原始指令。此检查不保证所有版本兼容。补丁 SHA-256 为 `780eca7bff5bb045a3207ec0fa8e79f6e08816903973bdef47424bf213774939`。
-
-日版调试对照验证了传输地址改变。旧汉化测试构建 44894 在 OpenGL、LLE、Cubeb 下挂载补丁完成开场回放，未出现上述九条错误。两项测试条件不同，不能据此断言全游戏兼容。尚未验证真机、其他模拟器、长时间运行或反复释放。反馈请注明版本、图形后端、场景和启用前后的日志片段，去掉姓名与本机路径。
-
-## 如果能听见音乐却没有对白
-
-该问题单独测试。日版和汉化版在 HLE 下均出现 FAAD2 解码失败。可先在音频设置中尝试 DSP LLE，重启后查看 Audio_Emulation 是否实际为 LLE。本仓库不含任何游戏文件、语音数据或汉化文本。
-

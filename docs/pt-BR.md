@@ -1,12 +1,19 @@
 [English](en.md) · [简体中文](zh-Hans.md) · [繁體中文](zh-Hant.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Português (Brasil)](pt-BR.md) · [Français](fr.md) · [Deutsch](de.md) · [Italiano](it.md) · [Bahasa Indonesia](id.md)
 
-# Aplicador de patches offline
-
-[Perguntas e soluções](#faq) · [Compatibilidade](#compatibility) · [Remoção e restauração](#recovery) · [Causas das falhas gráficas](#rendering) · [Problemas conhecidos e planos](#roadmap)
-
-> [Escape from Certain Death · IPS experimental para avisos de endereço da GPU na inicialização. Disponível separadamente do Patcher.html e do ZIP.](../JFS/README.md) · `00040000001AE100`
+# Escolha o jogo · v0.3.0-beta
 
 **Uso exclusivo em emuladores. Não instale no console 3DS.**
+
+- [Attack on Titan: Last Wings of Humanity ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.0-beta/Wings-3DS.zip) · `00040000000DF800` · Manchas no rosto · Linhas entre letras (Atualização) → `Patcher.html`
+- [Attack on Titan: Last Wings of Humanity CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.0-beta/Wings-CHAIN-3DS.zip) · `0004000000134500` · Manchas no rosto · Linhas entre letras → `Patcher.html`
+- [Attack on Titan 2: Future Coordinates ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.0-beta/Future-Coordinates-3DS.zip) · `00040000001AA200` · Tela preta · Linhas entre letras → `Patcher.html`
+- [Escape from Certain Death ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Rendering-Fix/releases/download/v0.3.0-beta/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · Vozes e avisos de GPU ao iniciar → `JFS.html`
+
+[JFS.html · Escape from Certain Death · EN / 中文](../JFS/README.md)
+
+## Patcher.html
+
+[Perguntas e soluções](#faq) · [Compatibilidade](#compatibility) · [Remoção e restauração](#recovery) · [Causas das falhas gráficas](#rendering) · [Problemas conhecidos e planos](#roadmap)
 
 ## 5× · Citra
 

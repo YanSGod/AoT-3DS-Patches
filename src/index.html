@@ -16,6 +16,7 @@
 <script>
 const names=__NAMES__;
 const profiles=__PROFILES__;
+const single=profiles.length===1;
 const strings=__STRINGS__;
 __CORE__
 const el=id=>document.getElementById(id);
@@ -33,7 +34,8 @@ lang.onchange=()=>{
  const selected=games.value
  games.replaceChildren(new Option(t(5),''))
  for(const p of profiles)games.add(new Option(titles[p.id],p.id))
- games.value=selected
+ games.value=single?profiles[0].id:selected
+ if(single){games.disabled=true;file.disabled=false;document.querySelector("h1").textContent=titles[games.value]}
  if(ready)statusBox.textContent='✓ '+titles[ready.id];
  if(current)statusBox.textContent=t(current);
 };
@@ -59,6 +61,6 @@ file.onchange=async()=>{
   save.href=url;save.download=profile.slug+'-fixed.'+(/\.cci$/i.test(input.name)?'cci':'3ds')
   ready=profile;statusBox.textContent="✓ "+names[lang.value][profile.id];save.hidden=false;external.hidden=false
  }catch(e){current=e.message==='version'?7:8;statusBox.textContent=t(current)}
- finally{games.disabled=lang.disabled=file.disabled=false;file.value=''}
+ finally{games.disabled=single;lang.disabled=file.disabled=false;file.value=''}
 }
 </script></html>
