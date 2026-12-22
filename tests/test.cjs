@@ -172,6 +172,6 @@ test('guide labels and download links in every language',()=>{
  }
  function readGuide(k){return fs.readFileSync('docs/'+k+'.md','utf8')}
  assert.equal(pages.en.downloads[3].title,'Attack on Titan: Escape from Certain Death')
- assert.equal(pages['zh-Hans'].downloads[3].title,'死地逃生')
+ assert.equal(pages['zh-Hans'].downloads[3].title,'逃出死地')
  assert(!/[一-鿿]/.test(fs.readFileSync('README.en.md','utf8').split('\n').slice(4).join('')))
 })

@@ -8,7 +8,9 @@
 
 Choose your game and download the matching offline tool.
 
-To edit dialogue, replace text in images or subtitle movies, use [AoT Localization Studio](https://github.com/YanSGod/AoT-3DS-Localization-Tools). Its Japanese location index also covers the first eight JFS episodes.
+To edit dialogue, replace text in images or subtitle movies, use [AoT Localization Studio](https://github.com/YanSGod/AoT-3DS-Localization-Tools). Its Japanese location index also covers the first eight episodes of Escape from Certain Death.
+
+Japanese base game product codes are **BG2J** for The Last Wings of Mankind CHAIN, **AKPJ** for Future Coordinates and **AEVJ** for Escape from Certain Death. CHAIN, MNZ and JFS are legacy project keys. The original Last Wings release has a separate patch.
 
 | Game | Fix | Download | Frame rate |
 |---|---|---|---|

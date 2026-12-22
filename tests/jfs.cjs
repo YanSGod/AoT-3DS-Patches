@@ -60,11 +60,11 @@ test('every guide has one download per game, including one combined JFS tool',()
 })
 
 test('JFS Chinese title and symptom guide stay consistent',()=>{
- for(const k of ['zh-Hans','zh-Hant'])assert.equal(require('../src/jfs.json')[k][4],'死地逃生')
+ for(const k of ['zh-Hans','zh-Hant'])assert.equal(require('../src/jfs.json')[k][4],'逃出死地')
  for(const name of ['README.zh-Hans.md','JFS/README.md','JFS/JFS.html','docs/index.html','docs/zh-Hans.md','docs/zh-Hant.md','.github/ISSUE_TEMPLATE/rendering.md']){
   const doc=fs.readFileSync(name,'utf8')
-  assert(doc.includes('死地逃生'),name)
-  assert.doesNotMatch(doc,/絕境逢生|绝境逢生|绝地逢生/)
+  assert(doc.includes('逃出死地'),name)
+  assert.doesNotMatch(doc,/絕境逢生|绝境逢生|绝地逢生|死地逃生/)
  }
  for(const name of ['README.md','RELEASE.md','JFS/README.md']){
   const doc=fs.readFileSync(name,'utf8')
