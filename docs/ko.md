@@ -15,7 +15,7 @@
 
 **[60 FPS β](../FPS60/README.md)** · 속도는 100%로 설정하세요.
 
-[Escape from Certain Death · 사용법](../JFS/README.md)
+[Escape from Certain Death · 사용법](../AEVJ/README.md)
 
 ## 그래픽 및 글자 · Patcher.html
 

@@ -1,0 +1,7 @@
+const fs=require('node:fs')
+const read=name=>fs.readFileSync('AEVJ/'+name,'utf8').replaceAll('\r\n','\n')
+const html=read('template.html')
+ .replace('__VOICE__',()=>read('voice.cjs'))
+ .replace('__COMBO__',()=>read('game.cjs'))
+ .replace('__IPS__',fs.readFileSync('AEVJ/code.ips').toString('base64'))
+fs.writeFileSync('AEVJ/AEVJ.html',html)

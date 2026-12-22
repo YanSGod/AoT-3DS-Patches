@@ -15,7 +15,7 @@ Graphics, text, dialogue and frame rate. Choose your game and check the edition 
 
 **[60 FPS β](../FPS60/README.md)** · Keep emulator speed at 100%.
 
-[Attack on Titan: Escape from Certain Death · Guide](../JFS/README.md)
+[Attack on Titan: Escape from Certain Death · Guide](../AEVJ/README.md)
 
 ## Graphics & text · Patcher.html
 

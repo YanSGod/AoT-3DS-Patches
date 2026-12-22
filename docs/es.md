@@ -15,7 +15,7 @@ Gráficos, texto, voces y fluidez. Comprueba el juego y la versión.
 
 **[60 FPS β](../FPS60/README.md)** · Velocidad al 100 %.
 
-[Escape from Certain Death · Guía](../JFS/README.md)
+[Escape from Certain Death · Guía](../AEVJ/README.md)
 
 ## Gráficos y texto · Patcher.html
 

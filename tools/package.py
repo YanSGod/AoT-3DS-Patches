@@ -72,7 +72,7 @@ https://yansgod.github.io/AoT-3DS-Patches/
 """
     files['START.md'] = notes.encode()
     package(key, files)
-package('jfs',{'JFS.html':read('JFS/JFS.html').encode(),'START.md':read('JFS/README.md').encode()})
+package('aevj',{'AEVJ.html':read('AEVJ/AEVJ.html').encode(),'START.md':read('AEVJ/README.md').encode()})
 assert len(set(sums))==4
 (out/'SHA256SUMS').write_bytes(('\n'.join(sums)+'\n').encode())
 print(*sums,sep='\n')

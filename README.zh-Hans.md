@@ -10,8 +10,6 @@
 
 需要修改对白、替换文字贴图或制作影片字幕时，可使用 [AoT Localization Studio 翻译器](https://github.com/YanSGod/AoT-3DS-Localization-Tools/blob/main/README.zh-CN.md)。配套的日版定位索引也收录了《逃出死地》前八篇追加剧情。
 
-日版本体产品码为《人类最后之翼 CHAIN》 **BG2J**、《未来的坐标》 **AKPJ**、《逃出死地》 **AEVJ**。旧附件和源码中的 CHAIN、MNZ、JFS 是工程标识。初版《人类最后之翼》与 CHAIN 的补丁分开使用。
-
 | 作品 | 修复内容 | 普通补丁 | 帧率补丁 |
 |---|---|---|---|
 | 人类最后之翼 | 面部亮块，更新版另修复字间切线 | [下载](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Wings-3DS.zip) | — |
@@ -39,7 +37,7 @@
 | Invalid physical address | 9 | 0 |
 | AAC Shutdown | 14 | 14 |
 
-[开场回放记录](JFS/README.md) · 关闭警告不等于丢失对白。
+[开场回放记录](AEVJ/README.md) · 关闭警告不等于丢失对白。
 
 ## 五倍分辨率下的字间切线
 

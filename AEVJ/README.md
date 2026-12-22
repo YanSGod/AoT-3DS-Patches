@@ -12,8 +12,8 @@
 
 两项修复一起安装。仅限支持 IPS 和 LayeredFS 的模拟器。
 
-1. 在电脑浏览器打开发行包里的 **JFS.html**。选择自己的完整、已解密日版或匹配汉化版（.3ds / .cci / .app）。预留约 1 GB 可用内存。文件在本机处理。
-2. 保存生成的 **JFS-00040000001AE100.zip**。程序或语音版本不匹配时会停止，不会只生成一半补丁。请保留原件，勿分享含语音的输出包。
+1. 在电脑浏览器打开压缩包中的 HTML 工具。选择自己的完整、已解密日版或匹配汉化版（.3ds / .cci / .app）。预留约 1 GB 可用内存。文件在本机处理。
+2. 保存生成的补丁 ZIP。程序或语音版本不匹配时会停止，不会只生成一半补丁。请保留原件，勿分享含语音的输出包。
 3. 关闭模拟器，备份存档和同名文件。移出旧版补丁及冲突的 ExeFS 覆盖。把生成包里的 **00040000001AE100** 文件夹放进用户目录的 **load/mods/**。已有同名目录时保留无关文件，避免多套一层目录。
 4. 选 DSP HLE，重新启动，别读即时存档。听开场对白并检查日志。要撤销，关闭模拟器，仅移走下列两个文件并恢复备份。
 
@@ -29,7 +29,7 @@ load/mods/00040000001AE100/
 
 **The startup log reports invalid GPU addresses.** Citra cannot map the destination of an opening display transfer. The patch changes how the game allocates and frees that buffer. The transfer still runs. These warnings have not been linked to a confirmed crash.
 
-For missing voices with working music or startup GPU address warnings, use **JFS.html** once. A desktop browser with about 1 GB of free memory and an emulator supporting IPS and LayeredFS are required.
+For missing voices with working music or startup GPU address warnings, open the HTML tool in the ZIP once. A desktop browser with about 1 GB of free memory and an emulator supporting IPS and LayeredFS are required.
 
 1. Open the HTML from the release ZIP. Select your complete decrypted Japanese game or a compatible translation (.3ds / .cci / .app). Both the executable and original voice archive must match. Processing stays local.
 2. Save the generated ZIP privately. It contains audio from your game. Close the emulator and back up saves and conflicting mods. Remove older overrides before installing.

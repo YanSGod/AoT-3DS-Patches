@@ -1,12 +1,12 @@
 const test=require('node:test')
 const assert=require('node:assert/strict')
 const fs=require('node:fs')
-const voice=require('../JFS/voice.cjs')
-const engine=new Function('module',fs.readFileSync('JFS/voice.cjs','utf8')+'\n'+fs.readFileSync('JFS/game.cjs','utf8')+'\nreturn module.exports')({})
-test('JFS uses one offline input and a combined download',()=>{
- const html=fs.readFileSync('JFS/JFS.html','utf8')
+const voice=require('../AEVJ/voice.cjs')
+const engine=new Function('module',fs.readFileSync('AEVJ/voice.cjs','utf8')+'\n'+fs.readFileSync('AEVJ/game.cjs','utf8')+'\nreturn module.exports')({})
+test('AEVJ uses one offline input and a combined download',()=>{
+ const html=fs.readFileSync('AEVJ/AEVJ.html','utf8')
  assert(html.includes("connect-src 'none'"))
- assert(html.includes(fs.readFileSync('JFS/code.ips').toString('base64')))
+ assert(html.includes(fs.readFileSync('AEVJ/code.ips').toString('base64')))
  assert.equal((html.match(/type="file"/g)||[]).length,1)
  assert.equal((html.match(/ download="/g)||[]).length,1)
  new Function(html.split('<script>')[1].split('</script>')[0])
@@ -40,7 +40,7 @@ test('ZIP headers and CRC',async()=>{
  assert.equal(buf.readUInt32LE(80),0x02014b50)
 })
 
-test('every guide has one download per game, including one combined JFS tool',()=>{
+test('every guide has one download per game, including one combined AEVJ tool',()=>{
  const release=require('../src/release.json')
  const page=fs.readFileSync('docs/index.html','utf8')
  const pages=JSON.parse(page.match(/const helpPages=(.*);/)[1])
@@ -49,7 +49,7 @@ test('every guide has one download per game, including one combined JFS tool',()
  assert.equal(new Set(expected).size,4)
  for(const [k,{downloads}] of Object.entries(pages)){
   assert.deepEqual(downloads.map(x=>x.url),expected)
-  assert.equal(downloads.filter(x=>x.file==='JFS.html'&&x.tid==='00040000001AE100').length,1)
+  assert.equal(downloads.filter(x=>x.file===require('../src/release.json').entry&&x.tid==='00040000001AE100').length,1)
   const md=fs.readFileSync('docs/'+k+'.md','utf8')
   for(const url of expected)assert.equal(md.split(url).length,2)
  }
@@ -59,14 +59,14 @@ test('every guide has one download per game, including one combined JFS tool',()
  }
 })
 
-test('JFS Chinese title and symptom guide stay consistent',()=>{
- for(const k of ['zh-Hans','zh-Hant'])assert.equal(require('../src/jfs.json')[k][4],'逃出死地')
- for(const name of ['README.zh-Hans.md','JFS/README.md','JFS/JFS.html','docs/index.html','docs/zh-Hans.md','docs/zh-Hant.md','.github/ISSUE_TEMPLATE/rendering.md']){
+test('AEVJ Chinese title and symptom guide stay consistent',()=>{
+ for(const k of ['zh-Hans','zh-Hant'])assert.equal(require('../src/aevj.json')[k][4],'逃出死地')
+ for(const name of ['README.zh-Hans.md','AEVJ/README.md','AEVJ/AEVJ.html','docs/index.html','docs/zh-Hans.md','docs/zh-Hant.md','.github/ISSUE_TEMPLATE/rendering.md']){
   const doc=fs.readFileSync(name,'utf8')
   assert(doc.includes('逃出死地'),name)
   assert.doesNotMatch(doc,/絕境逢生|绝境逢生|绝地逢生|死地逃生/)
  }
- for(const name of ['README.md','RELEASE.md','JFS/README.md']){
+ for(const name of ['README.md','RELEASE.md','AEVJ/README.md']){
   const doc=fs.readFileSync(name,'utf8')
   assert(doc.includes('Failed to decode AAC buffer')&&doc.includes('invalid physical address'))
  }

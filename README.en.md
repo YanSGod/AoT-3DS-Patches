@@ -35,7 +35,7 @@ Music plays but dialogue is missing. The tool adds ADTS headers to address `Fail
 | Invalid physical address | 9 | 0 |
 | AAC Shutdown | 14 | 14 |
 
-[Opening replay logs](JFS/README.md) · Shutdown warnings count decoder requests, not lost dialogue.
+[Opening replay logs](AEVJ/README.md) · Shutdown warnings count decoder requests, not lost dialogue.
 
 ## Text at 5× resolution
 

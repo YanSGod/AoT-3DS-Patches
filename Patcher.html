@@ -40,10 +40,10 @@ function glyphEdits(profile,end,code){
  const layout=profile.glyphs[end]
  if(!layout)return []
  const [draw,fill]=layout
- const mnz=profile.id==='coordinates'
+ const isCoordinates=profile.id==='coordinates'
  const sites=[
-  [draw,mnz?0xe1a01800:0xe1a03800,mnz?'7014efe6':'7034efe6'],
-  [draw+8,mnz?0xe1a01c21:0xe1a03c23,'e98a78ee'],
+  [draw,isCoordinates?0xe1a01800:0xe1a03800,isCoordinates?'7014efe6':'7034efe6'],
+  [draw+8,isCoordinates?0xe1a01c21:0xe1a03c23,'e98a78ee'],
   [fill,0xe1a02003,'0120a0e3'],
   [fill+96,0xe1a02003,'0120a0e3']
  ]

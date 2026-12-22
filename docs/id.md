@@ -15,7 +15,7 @@ Grafis, teks, suara, dan laju bingkai. Periksa gim dan versinya.
 
 **[60 FPS β](../FPS60/README.md)** · Kecepatan 100%.
 
-[Escape from Certain Death · Panduan](../JFS/README.md)
+[Escape from Certain Death · Panduan](../AEVJ/README.md)
 
 ## Grafis dan teks · Patcher.html
 

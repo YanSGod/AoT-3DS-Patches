@@ -15,7 +15,7 @@
 
 **[60 FPS β](../FPS60/README.md)** · 模拟速度保持 100%。
 
-[逃出死地 · 使用指南](../JFS/README.md)
+[逃出死地 · 使用指南](../AEVJ/README.md)
 
 ## 画面与文字 · Patcher.html
 

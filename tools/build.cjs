@@ -32,19 +32,19 @@ function support(k){
  pages[k]={caption:help[k].caption,nav:htmlNav,body:html.join('')}
  return {nav:mdNav,body:md.join('\n\n')}
 }
-const copy=require('../src/jfs.json')
+const copy=require('../src/aevj.json')
 const release=require('../src/release.json')
 const project=require('../src/project.json')
 const fpsFiles={chain:'CHAIN',coordinates:'MNZ'}
 function downloads(k){
- const [title,face,black,text,jfs,voice]=copy[k]
- const all=[...editions,{key:'jfs',tid:'00040000001AE100'}]
+ const [title,face,black,text,aevj,voice]=copy[k]
+ const all=[...editions,{key:'aevj',tid:'00040000001AE100'}]
  return all.map(({key,tid})=>({
-  title:names[k][key]||jfs,tid,
+  title:names[k][key]||aevj,tid,
   fps:fpsFiles[key]?root+'/releases/download/fps60-beta.2/'+fpsFiles[key]+'-60FPS.zip':null,
-  description:key==='jfs'?voice:(key==='coordinates'?black:face)+' · '+text+(key==='wings'?' ('+names[k].update+')':''),
+  description:key==='aevj'?voice:(key==='coordinates'?black:face)+' · '+text+(key==='wings'?' ('+names[k].update+')':''),
   url:root+'/releases/download/'+release.version+'/'+release.assets[key],
-  file:key==='jfs'?'JFS.html':'Patcher.html'
+  file:key==='aevj'?release.entry:'Patcher.html'
  }))
 }
 const nav=Object.entries(dict).map(([k,v])=>'['+v[0]+']('+k+'.md)').join(' · ')
@@ -55,7 +55,7 @@ for(const [k,v] of Object.entries(dict)){
  pages[k].project=project[k]
  pages[k].choose=copy[k][0]
  pages[k].ui=require('../src/navigation.json')[k]
- const body=[nav,'# '+heading,intro,'## '+copy[k][0],'**'+v[3]+'**',pages[k].downloads.map(x=>'- ['+x.title+' ↓ ZIP]('+x.url+') · `'+x.tid+'` · '+x.description+(x.fps?' · [60 FPS β ↓ ZIP]('+x.fps+')':'')).join('\n'),'**[60 FPS β](../FPS60/README.md)** · '+limit,'['+copy[k][4]+' · '+pages[k].ui[2]+'](../JFS/README.md)','## '+graphics+' · Patcher.html',info.nav,'## 5× · Citra',help[k].sampling,'![5× · Citra](glyphs.png)',help[k].caption,editions.map(p=>'- **'+names[k][p.key]+'** · `'+p.tid+'`').join('\n'),
+ const body=[nav,'# '+heading,intro,'## '+copy[k][0],'**'+v[3]+'**',pages[k].downloads.map(x=>'- ['+x.title+' ↓ ZIP]('+x.url+') · `'+x.tid+'` · '+x.description+(x.fps?' · [60 FPS β ↓ ZIP]('+x.fps+')':'')).join('\n'),'**[60 FPS β](../FPS60/README.md)** · '+limit,'['+copy[k][4]+' · '+pages[k].ui[2]+'](../AEVJ/README.md)','## '+graphics+' · Patcher.html',info.nav,'## 5× · Citra',help[k].sampling,'![5× · Citra](glyphs.png)',help[k].caption,editions.map(p=>'- **'+names[k][p.key]+'** · `'+p.tid+'`').join('\n'),
  require('../src/guide.json')[k][2].replace('Patcher.html','[Patcher.html](../Patcher.html)'),
  '## IPS',require('../src/guide.json')[k][3],'`load/mods/<Title ID>/code.ips`',editions.map(p=>'- '+names[k][p.key]+' · '+p.patches.map(x=>'['+(x.label?names[k][x.label]:'IPS')+'](../patches/'+x.file+')').join(' / ')).join('\n'),info.body]
  fs.writeFileSync('docs/'+k+'.md',body.join('\n\n')+'\n')

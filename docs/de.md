@@ -15,7 +15,7 @@ Grafik, Text, Sprachausgabe und Bildrate. Spiel und Version prüfen.
 
 **[60 FPS β](../FPS60/README.md)** · Geschwindigkeit auf 100 %.
 
-[Escape from Certain Death · Anleitung](../JFS/README.md)
+[Escape from Certain Death · Anleitung](../AEVJ/README.md)
 
 ## Grafik und Text · Patcher.html
 

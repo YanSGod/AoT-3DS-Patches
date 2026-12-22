@@ -12,7 +12,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: node --test tests/test.cjs tests/jfs.cjs tests/fps60.cjs
+      - run: node --test tests/test.cjs tests/aevj.cjs tests/fps60.cjs
       - run: python3 FPS60/build.py && cd dist && sha256sum -c SHA256SUMS
   publish:
     needs: verify

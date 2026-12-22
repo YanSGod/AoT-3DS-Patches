@@ -10,8 +10,6 @@ Choose your game and download the matching offline tool.
 
 To edit dialogue, replace text in images or subtitle movies, use [AoT Localization Studio](https://github.com/YanSGod/AoT-3DS-Localization-Tools). Its Japanese location index also covers the first eight episodes of Escape from Certain Death.
 
-Japanese base game product codes are **BG2J** for The Last Wings of Mankind CHAIN, **AKPJ** for Future Coordinates and **AEVJ** for Escape from Certain Death. CHAIN, MNZ and JFS are legacy project keys. The original Last Wings release has a separate patch.
-
 | Game | Fix | Download | Frame rate |
 |---|---|---|---|
 | Attack on Titan: The Last Wings of Mankind | Bright facial blocks · text seams on update | [Download](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Wings-3DS.zip) | — |
@@ -39,7 +37,7 @@ Music plays but dialogue is missing. The tool adds ADTS headers to address `Fail
 | Invalid physical address | 9 | 0 |
 | AAC Shutdown | 14 | 14 |
 
-[Opening replay logs](JFS/README.md) · Shutdown warnings count decoder requests, not lost dialogue.
+[Opening replay logs](AEVJ/README.md) · Shutdown warnings count decoder requests, not lost dialogue.
 
 ## Text at 5× resolution
 

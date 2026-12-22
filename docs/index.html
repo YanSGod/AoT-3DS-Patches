@@ -8,7 +8,7 @@
 body{background:#101014;color:#f5ecda;--col:0%;--accent:#f6d596;--art:url(site-wings.png)}
 body[data-game="1"]{--art:url(site-chain.png);--selected:#211a0e}
 body[data-game="2"]{--col:50%;--art:url(site-coordinates.png);--accent:#ffba7a}
-body[data-game="3"]{--col:100%;--art:url(site-jfs.png);--accent:#ffbaa2}
+body[data-game="3"]{--col:100%;--art:url(site-aevj.png);--accent:#ffbaa2}
 header b:before,a,article small,button i,.line span{color:var(--accent)}
 select{background:#1a1817;color:#fff2dd}
 figure{background:#14191b var(--art) center/100% 100% no-repeat}
@@ -88,7 +88,7 @@ const $=s=>document.querySelector(s)
 const params=new URLSearchParams(location.search),menu=$('#lang')
 for(const [k,v] of Object.entries(translations))menu.add(new Option(v[0],k))
 menu.value=chooseLanguage([params.get('lang'),'en',...(navigator.languages||[]),navigator.language],Object.keys(translations))
-let current=params.has("game")?Math.max(0,['wings','chain','coordinates','jfs'].indexOf(params.get('game'))):1
+let current=params.has("game")?Math.max(0,['wings','chain','coordinates','aevj'].indexOf(params.get('game')==='jfs'?'aevj':params.get('game'))):1
 function show(){
  const k=menu.value,p=helpPages[k],t=translations[k],g=p.downloads[current]
  const [brand,download,guide,release,feedback,install,voice,preview]=p.ui
@@ -127,7 +127,7 @@ function show(){
  $('footer').innerHTML='<a href="'+root+'">GitHub ↗</a><a href="'+root+'/releases">'+release+'</a><a href="'+root+'/issues/new/choose">'+feedback+'</a>'
 }
 function update(){
- params.set('lang',menu.value);params.set('game',['wings','chain','coordinates','jfs'][current])
+ params.set('lang',menu.value);params.set('game',['wings','chain','coordinates','aevj'][current])
  history.replaceState(null,'','?'+params+location.hash);show()
 }
 menu.onchange=update

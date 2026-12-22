@@ -15,7 +15,7 @@
 
 **[60 FPS β](../FPS60/README.md)** · 速度は 100% に設定してください。
 
-[死地からの脱出 · 使い方](../JFS/README.md)
+[死地からの脱出 · 使い方](../AEVJ/README.md)
 
 ## 描画と文字 · Patcher.html
 
