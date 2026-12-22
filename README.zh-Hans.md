@@ -4,13 +4,29 @@
 
 修复角色模型缺失、城镇黑屏、面部亮块和对白缺失。《人类最后之翼 CHAIN》和《未来的坐标》支持一键开启渲染修复与 60 帧。
 
-### 《未来的坐标》任务选择画面
+## 修复前后
 
-| 修复前 · 角色只剩零碎轮廓 | 修复后 · 角色完整显示 |
+**《逃出死地》开场语音**　[▶ 播放 8 秒原声对比](https://yansgod.github.io/AoT-3DS-Patches/?game=aevj&lang=zh-Hans#opening)
+
+[![日版开场，点击播放修复前后的原声](docs/opening.jpg)](https://yansgod.github.io/AoT-3DS-Patches/?game=aevj&lang=zh-Hans#opening)
+
+先听合唱和爆炸声。第 4.5 秒起重放同一画面，能听到旁白念出“845 年”。两段声音分别取自修复前后的模拟器回放。
+
+**《未来的坐标》任务选择**　看左侧的艾伦。两次回放使用同一游戏文件和高清贴图。
+
+| 修复前 · 模型缺失 | 修复后 · 模型完整 |
 |---|---|
-| ![模型缺失](docs/model-before.png) | ![模型恢复](docs/model-after.png) |
+| ![修复前](docs/model-before.png) | ![修复后](docs/model-after.png) |
 
-两次回放使用同一游戏文件和高清贴图。看画面左侧的艾伦。
+**城镇黑屏与面部亮块**　左列为修复前，右列为修复后。第一排看街道，后两排看嘴角和头发。
+
+![画面对比](docs/compare.png)
+
+**五倍分辨率下的字间切线**
+
+![5×](docs/glyphs.png)
+
+## 下载与使用
 
 [打开补丁下载页](https://yansgod.github.io/AoT-3DS-Patches/?lang=zh-Hans)
 
@@ -27,11 +43,9 @@
 
 使用已解密、程序未压缩的 .3ds 或 .cci 文件。恢复原帧率时直接打开原文件。
 
-### 城镇黑屏与面部亮块
+《逃出死地》打开 AEVJ.html，选择游戏文件，把生成的压缩包解压到 `load/mods/`。生成包包含游戏语音，请勿分享。
 
-![Before and after](docs/compare.png)
-
-## 逃出死地
+<details><summary>开场回放日志与解码说明</summary>
 
 有背景音乐却没有对白时，日志可能显示 `Failed to decode AAC buffer`。工具会补齐语音帧头。开场出现 `invalid physical address` 时，同一个工具也会调整图形缓冲区。打开包内网页，选择一次游戏文件，再把生成的压缩包解压到 `load/mods/`。生成包含个人游戏语音，请勿分享。
 
@@ -43,9 +57,7 @@
 
 [开场回放记录](AEVJ/README.md) · 关闭警告不等于丢失对白。
 
-## 五倍分辨率下的字间切线
-
-![5×](docs/glyphs.png)
+</details>
 
 [常见问题](docs/zh-Hans.md#faq) · [兼容性](docs/zh-Hans.md#compatibility) · [卸载与恢复](docs/zh-Hans.md#recovery) · [故障原理](docs/zh-Hans.md#rendering) · [已知问题与后续计划](docs/zh-Hans.md#roadmap)
 

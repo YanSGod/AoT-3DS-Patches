@@ -99,7 +99,7 @@ function show(){
  const gallery=current===2?'<div class="pair">'+[before,after].map((label,i)=>'<span>'+label+'<a href="model-'+(i?'after':'before')+'.png" target="_blank" rel="noopener"><img style="width:100%;aspect-ratio:1;object-fit:cover;object-position:left 22%;display:block" src="model-'+(i?'after':'before')+'.png" alt="'+label+'"></a></span>').join('')+'</div>':'<a class="pair" href="'+picture+'" target="_blank" rel="noopener"><span>'+before+'<i></i></span><span>'+after+'<i></i></span></a>'
  const logs='<table><thead><tr><th>Citra 2104 · DSP HLE</th><th>'+before+'</th><th>'+after+'</th></tr></thead><tbody><tr><td>Failed to decode AAC buffer</td><td>541 / 545</td><td>0</td></tr><tr><td>Invalid physical address</td><td>9</td><td>0</td></tr><tr><td>AAC Shutdown</td><td>14</td><td>14</td></tr></tbody></table>'
  const note=zh?'两次开场回放的日志计数。14 条为解码器关闭警告，不代表漏掉了 14 句对白。':k==='en'?'Log counts from two opening replays. The 14 shutdown warnings count decoder requests, not missing lines.':''
- $('article').innerHTML='<h2>'+g.title+'</h2><div class="proof"><p>'+(explain?explain[current]:g.description)+'</p>'+(current===3?logs+'<p>'+note+'</p>':gallery)+'</div><div class="dls">'+link(g.url,download+' · '+name)+'</div>'+
+ $('article').innerHTML='<h2>'+g.title+'</h2><div class="proof"><p>'+(explain?explain[current]:g.description)+'</p>'+(current===3?'<video id="opening" controls playsinline preload="metadata" poster="opening.jpg" style="width:100%;display:block" src="opening.mp4"></video><p>'+(zh?'前 4.5 秒只有音乐和音效。随后重放同一画面，听旁白念出“845 年”。':'Listen for the narrator at 4.5 seconds as the scene repeats.')+'</p><details><summary>Citra 2104 · DSP HLE</summary>'+logs+'<p>'+note+'</p></details>' :gallery)+'</div><div class="dls">'+link(g.url,download+' · '+name)+'</div>'+
  (current===3?'<p>'+install+'</p>':'')+(g.fps?'<p>30 → 60 FPS · '+p.project[3]+'</p>':'')+
  (current<3?'<div class="detail"><h3>'+g.description+' · 5×</h3><p>'+p.caption+'</p><a href="glyphs.png" target="_blank" rel="noopener"><img loading="lazy" src="glyphs.png" alt="'+p.caption+'"></a></div>':'')
  $('#manual').hidden=current===3;$('#manual summary').textContent=guide
@@ -112,6 +112,7 @@ function update(){
 }
 menu.onchange=update
 show()
+if(location.hash==='#opening'&&current===3)document.getElementById('opening').scrollIntoView()
 if(['#faq','#recovery','#compatibility','#rendering','#roadmap'].includes(location.hash)){
  $('#manual').open=true;$(location.hash).scrollIntoView()
 }

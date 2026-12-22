@@ -4,13 +4,29 @@
 
 Fix missing character models, black screens, bright facial artifacts and missing dialogue. CHAIN and Future Coordinates also offer graphics fixes and 60 FPS in one step.
 
-### Future Coordinates · Mission select
+## Before and after
+
+**Escape from Certain Death · Missing voices**　[▶ Play the 8-second sound comparison](https://yansgod.github.io/AoT-3DS-Patches/?game=aevj&lang=en#opening)
+
+[![Play the Japanese opening before and after the fix](docs/opening.jpg)](https://yansgod.github.io/AoT-3DS-Patches/?game=aevj&lang=en#opening)
+
+Listen for the choir and the explosion. At 4.5 seconds the same scene repeats, this time with the narrator saying “Year 845.” The two audio tracks come from separate emulator runs.
+
+**Future Coordinates · Mission select**　Look at Eren on the left. Both runs use the same game file and HD textures.
 
 | Before · Missing model | After · Model restored |
 |---|---|
-| ![Missing model](docs/model-before.png) | ![Restored model](docs/model-after.png) |
+| ![Before](docs/model-before.png) | ![After](docs/model-after.png) |
 
-Look at Eren on the left. Both Citra replays use the same game file and HD textures.
+**Black screens and facial artifacts**　Compare the street in the first row and the bright blocks around the mouth and hair below. The patched view is on the right.
+
+![Rendering comparison](docs/compare.png)
+
+**Text seams at 5× resolution**
+
+![5×](docs/glyphs.png)
+
+## Downloads and setup
 
 [Choose your game](https://yansgod.github.io/AoT-3DS-Patches/?lang=en)
 
@@ -27,11 +43,9 @@ Download the ZIP for your game. In CHAIN and Future Coordinates, **Patcher.html*
 
 Use a decrypted .3ds or .cci with uncompressed code. To restore the original frame rate, reopen the original file.
 
-### Black screens and facial artifacts
+For Escape from Certain Death, open AEVJ.html, select the game file and extract the resulting ZIP into `load/mods/`. Keep it private because it contains game audio.
 
-![Before and after](docs/compare.png)
-
-## Attack on Titan: Escape from Certain Death
+<details><summary>Opening replay logs and decoder details</summary>
 
 Music plays but dialogue is missing. The tool adds ADTS headers to address `Failed to decode AAC buffer`. It also adjusts the startup transfer buffer for `invalid physical address` warnings. Open the HTML once and extract the private output into `load/mods/`. Never share the generated voices.
 
@@ -43,9 +57,7 @@ Music plays but dialogue is missing. The tool adds ADTS headers to address `Fail
 
 [Opening replay logs](AEVJ/README.md) · Shutdown warnings count decoder requests, not lost dialogue.
 
-## Text at 5× resolution
-
-![5×](docs/glyphs.png)
+</details>
 
 [FAQ](docs/en.md#faq) · [Compatibility](docs/en.md#compatibility) · [Removing the patch](docs/en.md#recovery) · [Rendering issues](docs/en.md#rendering) · [Known issues and plans](docs/en.md#roadmap)
 

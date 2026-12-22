@@ -71,3 +71,13 @@ test('AEVJ Chinese title and symptom guide stay consistent',()=>{
   assert(doc.includes('Failed to decode AAC buffer')&&doc.includes('invalid physical address'))
  }
 })
+
+test('opening comparison is playable from the homepage',()=>{
+ for(const name of ['README.md','README.en.md','README.zh-Hans.md']){
+  const text=fs.readFileSync(name,'utf8')
+  assert(text.includes('game=aevj&lang=')&&text.includes('#opening')&&text.includes('docs/opening.jpg'))
+ }
+ const page=fs.readFileSync('docs/index.html','utf8')
+ assert(page.includes('<video id="opening" controls')&&page.includes('src="opening.mp4"'))
+ for(const ext of ['mp4','jpg'])assert(fs.statSync('docs/opening.'+ext).size>1000)
+})
