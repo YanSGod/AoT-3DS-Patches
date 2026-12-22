@@ -8,6 +8,8 @@
 
 Choose your game and download the matching offline tool.
 
+To edit dialogue, replace text in images or subtitle movies, use [AoT Localization Studio](https://github.com/YanSGod/AoT-3DS-Localization-Tools). Its Japanese location index also covers the first eight JFS episodes.
+
 | Game | Fix | Download | Frame rate |
 |---|---|---|---|
 | Attack on Titan: The Last Wings of Mankind | Bright facial blocks · text seams on update | [Download](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Wings-3DS.zip) | — |
