@@ -37,7 +37,7 @@ for(const profile of profiles)for(const [end,layout] of Object.entries(profile.l
  assert(bytes.equals(Buffer.from(await out.arrayBuffer())))
 })
 
-test('only CHAIN and Coordinates offer the FPS preview in every language',()=>{
+test('only CHAIN and Coordinates offer integrated 60 FPS in every language',()=>{
  const fs=require('node:fs')
  const pages=JSON.parse(fs.readFileSync('docs/index.html','utf8').match(/const helpPages=(.*);/)[1])
  for(const [k,info] of Object.entries(pages)){
@@ -46,8 +46,9 @@ test('only CHAIN and Coordinates offer the FPS preview in every language',()=>{
   const fps=info.downloads.filter(x=>x.fps)
   assert.deepEqual(fps.map(x=>x.tid),profiles.map(p=>p.tid))
   fps.forEach((x,i)=>{
-   assert(x.fps.endsWith('/'+profiles[i].key+'-60FPS.zip'))
-   assert(md.includes(x.fps)&&fs.readFileSync('README.md','utf8').includes(x.fps))
+   assert.equal(x.fps,true)
+   assert(!md.includes('fps60-beta'))
+   assert(md.includes(x.url)&&fs.readFileSync('README.md','utf8').includes(x.url))
   })
  }
 })

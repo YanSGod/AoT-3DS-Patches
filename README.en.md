@@ -14,16 +14,18 @@ Look at Eren on the left. Both Citra replays use the same game file and HD textu
 
 [Choose your game](https://yansgod.github.io/AoT-3DS-Patches/?lang=en)
 
-| Game | Fix | v1.0.0 | Standalone |
-|---|---|---|---|
-| Attack on Titan: The Last Wings of Mankind | Bright facial blocks · text seams on update | [Download](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Wings-3DS.zip) | — |
-| Attack on Titan: The Last Wings of Mankind CHAIN | Bright facial blocks and text seams | [Download](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Wings-CHAIN-3DS.zip) | [60 FPS](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/fps60-beta.2/CHAIN-60FPS.zip) |
-| Attack on Titan 2: Future Coordinates | Missing models, black screens and text seams | [Download](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Future-Coordinates-3DS.zip) | [60 FPS](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/fps60-beta.2/MNZ-60FPS.zip) |
-| Attack on Titan: Escape from Certain Death | Missing voices and startup GPU errors | [Download](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Escape-from-Certain-Death-3DS.zip) | — |
+| Game | Fix | v1.0.0 |
+|---|---|--- |
+| Attack on Titan: The Last Wings of Mankind | Bright facial blocks · text seams on update | [Download](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Wings-3DS.zip) |
+| Attack on Titan: The Last Wings of Mankind CHAIN | Bright facial blocks and text seams | [Download](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Wings-CHAIN-3DS.zip) |
+| Attack on Titan 2: Future Coordinates | Missing models, black screens and text seams | [Download](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Future-Coordinates-3DS.zip) |
+| Attack on Titan: Escape from Certain Death | Missing voices and startup GPU errors | [Download](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Escape-from-Certain-Death-3DS.zip) |
 
 ### Choose a patch
 
-Download the ZIP for your game. In CHAIN and Future Coordinates, **Patcher.html** defaults to graphics fixes + 60 FPS. You can also select either option alone. For 60 FPS, run the saved copy at 100% speed without external updates or IPS. The standalone tool changes frame rate only. IPS files apply graphics fixes only.
+Download the ZIP for your game. In CHAIN and Future Coordinates, **Patcher.html** defaults to graphics fixes + 60 FPS. You can also select either option alone. For 60 FPS, run the saved copy at 100% speed without external updates or IPS. IPS files apply graphics fixes only.
+
+Use a decrypted .3ds or .cci with uncompressed code. To restore the original frame rate, reopen the original file.
 
 ### Black screens and facial artifacts
 

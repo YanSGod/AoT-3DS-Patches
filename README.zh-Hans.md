@@ -14,16 +14,18 @@
 
 [打开补丁下载页](https://yansgod.github.io/AoT-3DS-Patches/?lang=zh-Hans)
 
-| 作品 | 修复内容 | 正式版 | 单独工具 |
-|---|---|---|---|
-| 人类最后之翼 | 面部亮块，更新版另修复字间切线 | [下载](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Wings-3DS.zip) | — |
-| 人类最后之翼 CHAIN | 面部亮块、字间切线 | [下载](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Wings-CHAIN-3DS.zip) | [60 帧](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/fps60-beta.2/CHAIN-60FPS.zip) |
-| 未来的坐标 | 模型缺失、黑屏、字间切线 | [下载](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Future-Coordinates-3DS.zip) | [60 帧](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/fps60-beta.2/MNZ-60FPS.zip) |
-| 逃出死地 | 对白缺失、启动时图形地址报错 | [下载](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Escape-from-Certain-Death-3DS.zip) | — |
+| 作品 | 修复内容 | 正式版 |
+|---|---|--- |
+| 人类最后之翼 | 面部亮块，更新版另修复字间切线 | [下载](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Wings-3DS.zip) |
+| 人类最后之翼 CHAIN | 面部亮块、字间切线 | [下载](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Wings-CHAIN-3DS.zip) |
+| 未来的坐标 | 模型缺失、黑屏、字间切线 | [下载](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Future-Coordinates-3DS.zip) |
+| 逃出死地 | 对白缺失、启动时图形地址报错 | [下载](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Escape-from-Certain-Death-3DS.zip) |
 
 ### 选择补丁
 
-下载对应游戏的正式版。CHAIN 和《未来的坐标》打开 **Patcher.html** 默认同时应用两项，也可选「仅渲染修复」或「仅 60 帧」。含 60 帧时启动新副本，模拟速度设为 100%，停用外部更新和 IPS。单独工具只调整帧率，无需叠加。IPS 只修复画面。
+下载对应游戏的正式版。CHAIN 和《未来的坐标》打开 **Patcher.html** 默认同时应用两项，也可选「仅渲染修复」或「仅 60 帧」。含 60 帧时启动新副本，模拟速度设为 100%，停用外部更新和 IPS。IPS 只修复画面。
+
+使用已解密、程序未压缩的 .3ds 或 .cci 文件。恢复原帧率时直接打开原文件。
 
 ### 城镇黑屏与面部亮块
 

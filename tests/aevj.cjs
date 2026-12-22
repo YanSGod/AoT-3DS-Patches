@@ -53,7 +53,7 @@ test('every guide has one download per game, including one combined AEVJ tool',(
   const md=fs.readFileSync('docs/'+k+'.md','utf8')
   for(const url of expected)assert.equal(md.split(url).length,2)
  }
- for(const name of ['README.md','RELEASE.md']){
+ for(const name of ['README.md','README.zh-Hans.md']){
   const doc=fs.readFileSync(name,'utf8')
   for(const url of expected)assert.equal(doc.split(url).length,2)
  }
@@ -66,7 +66,7 @@ test('AEVJ Chinese title and symptom guide stay consistent',()=>{
   assert(doc.includes('逃出死地'),name)
   assert.doesNotMatch(doc,/絕境逢生|绝境逢生|绝地逢生|死地逃生/)
  }
- for(const name of ['README.md','RELEASE.md','AEVJ/README.md']){
+ for(const name of ['README.md','README.en.md','AEVJ/README.md']){
   const doc=fs.readFileSync(name,'utf8')
   assert(doc.includes('Failed to decode AAC buffer')&&doc.includes('invalid physical address'))
  }
