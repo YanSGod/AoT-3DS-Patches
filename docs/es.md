@@ -8,10 +8,10 @@ Gráficos, texto, voces y fluidez. Comprueba el juego y la versión.
 
 **Solo para emuladores. No lo instales en una consola 3DS.**
 
-- [Shingeki no Kyojin: Jinrui Saigo no Tsubasa ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Wings-3DS.zip) · `00040000000DF800` · Brillos en la cara · Líneas entre letras (Actualización)
-- [Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Wings-CHAIN-3DS.zip) · `0004000000134500` · Brillos en la cara · Líneas entre letras · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/fps60-beta.2/CHAIN-60FPS.zip)
-- [Attack on Titan 2: Future Coordinates ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Future-Coordinates-3DS.zip) · `00040000001AA200` · Pantalla negra · Líneas entre letras · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/fps60-beta.2/MNZ-60FPS.zip)
-- [Escape from Certain Death ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · Voces y avisos de GPU al iniciar
+- [Shingeki no Kyojin: Jinrui Saigo no Tsubasa ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Wings-3DS.zip) · `00040000000DF800` · Brillos en la cara · Líneas entre letras (Actualización)
+- [Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Wings-CHAIN-3DS.zip) · `0004000000134500` · Brillos en la cara · Líneas entre letras · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/fps60-beta.2/CHAIN-60FPS.zip)
+- [Attack on Titan 2: Future Coordinates ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Future-Coordinates-3DS.zip) · `00040000001AA200` · Pantalla negra · Líneas entre letras · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/fps60-beta.2/MNZ-60FPS.zip)
+- [Escape from Certain Death ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · Voces y avisos de GPU al iniciar
 
 **[60 FPS β](../FPS60/README.md)** · Velocidad al 100 %.
 

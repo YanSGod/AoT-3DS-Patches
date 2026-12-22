@@ -45,8 +45,33 @@ test('manual selection writes only a new ROM and the intended IPS for all six la
    for(const at of [fill,fill+96])image.writeUInt32LE(0xe1a02003,start+at)
   }
   image.fill(123,start+length)
+  const fps=require('../FPS60/profiles.json').find(x=>x.tid===p.tid)
+  if(fps){
+   const {site}=fps.layouts[end]
+   image.writeBigUInt64LE(BigInt('0x'+p.tid),n+0x118)
+   image.writeUInt32LE(0x0a00000d,start+site)
+  }
   const original=new Blob([image])
   const {blob,ips}=await patch(original,p)
+  const generated=fs.readFileSync('Patcher.html','utf8').split('<script>')[1].split('const mode=document')[0]
+  const run=new Function(generated+';return applyMode')()
+  assert.deepEqual(await (await run(original,p,'render')).blob.arrayBuffer(),await blob.arrayBuffer())
+  await assert.rejects(run(original,p,'both',fps))
+  if(fps){
+   const {site}=fps.layouts[end]
+   const fixture={...fps,layouts:{[end]:{site,sha:sum(image.subarray(start+site-296,start+site+176)).toString('hex')}}}
+   for(const mode of ['both','fps']){
+    const result=await run(original,p,mode,fixture)
+    assert.equal(result.ips,null)
+    const actual=Buffer.from(await result.blob.arrayBuffer())
+    const expected=mode==='both'?Buffer.from(await blob.arrayBuffer()):Buffer.from(image)
+    expected.writeUInt32LE(0xe320f000,start+site)
+    sum(expected.subarray(start,start+length)).copy(expected,e+480)
+    const hash=sum(expected.subarray(e,e+512))
+    hash.copy(expected,n+448);hash.copy(expected,0x11c0)
+    assert(actual.equals(expected))
+   }
+  }
   const actual=Buffer.from(await blob.arrayBuffer())
   assert.equal(actual.length,image.length)
   assert(actual.subarray(-32).equals(image.subarray(-32)))

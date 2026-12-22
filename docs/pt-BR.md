@@ -8,10 +8,10 @@ Gráficos, texto, vozes e taxa de quadros. Confira o jogo e a versão.
 
 **Uso exclusivo em emuladores. Não instale no console 3DS.**
 
-- [Attack on Titan: Last Wings of Humanity ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Wings-3DS.zip) · `00040000000DF800` · Manchas no rosto · Linhas entre letras (Atualização)
-- [Attack on Titan: Last Wings of Humanity CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Wings-CHAIN-3DS.zip) · `0004000000134500` · Manchas no rosto · Linhas entre letras · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/fps60-beta.2/CHAIN-60FPS.zip)
-- [Attack on Titan 2: Future Coordinates ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Future-Coordinates-3DS.zip) · `00040000001AA200` · Tela preta · Linhas entre letras · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/fps60-beta.2/MNZ-60FPS.zip)
-- [Escape from Certain Death ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · Vozes e avisos de GPU ao iniciar
+- [Attack on Titan: Last Wings of Humanity ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Wings-3DS.zip) · `00040000000DF800` · Manchas no rosto · Linhas entre letras (Atualização)
+- [Attack on Titan: Last Wings of Humanity CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Wings-CHAIN-3DS.zip) · `0004000000134500` · Manchas no rosto · Linhas entre letras · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/fps60-beta.2/CHAIN-60FPS.zip)
+- [Attack on Titan 2: Future Coordinates ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Future-Coordinates-3DS.zip) · `00040000001AA200` · Tela preta · Linhas entre letras · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/fps60-beta.2/MNZ-60FPS.zip)
+- [Escape from Certain Death ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · Vozes e avisos de GPU ao iniciar
 
 **[60 FPS β](../FPS60/README.md)** · Velocidade de 100%.
 

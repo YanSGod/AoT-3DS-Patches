@@ -16,7 +16,7 @@ jobs:
           node-version: 24
       - run: python3 AEVJ/build.py && node tools/build-aevj.cjs && node tools/build.cjs
       - run: git diff --exit-code -- Patcher.html AEVJ docs
-      - run: node --test tests/test.cjs tests/aevj.cjs
+      - run: node --test tests/test.cjs tests/aevj.cjs tests/fps60.cjs
       - run: python3 tools/package.py && cd dist && sha256sum -c SHA256SUMS
   release:
     if: startsWith(github.ref, 'refs/tags/v') && github.event_name == 'push'
@@ -32,4 +32,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          gh release create "$GITHUB_REF_NAME" dist/*.zip dist/SHA256SUMS --verify-tag --prerelease --title "$GITHUB_REF_NAME · Attack on Titan · 3DS Patches" --notes-file RELEASE.md
+          gh release create "$GITHUB_REF_NAME" dist/*.zip dist/SHA256SUMS --verify-tag --latest --title "$GITHUB_REF_NAME · Attack on Titan · 3DS Patches" --notes-file RELEASE.md

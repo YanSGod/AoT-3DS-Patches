@@ -8,10 +8,10 @@
 
 **仅供模拟器使用，请勿安装到 3DS 实机。**
 
-- [进击的巨人 ～人类最后之翼～ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Wings-3DS.zip) · `00040000000DF800` · 面部亮块 · 字间切线 (更新版)
-- [进击的巨人 ～人类最后之翼～ CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Wings-CHAIN-3DS.zip) · `0004000000134500` · 面部亮块 · 字间切线 · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/fps60-beta.2/CHAIN-60FPS.zip)
-- [进击的巨人 2 ～未来的坐标～ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Future-Coordinates-3DS.zip) · `00040000001AA200` · 黑屏 · 字间切线 · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/fps60-beta.2/MNZ-60FPS.zip)
-- [逃出死地 ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · 音乐正常但没有对白 · 开场 GPU 地址报错
+- [进击的巨人 ～人类最后之翼～ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Wings-3DS.zip) · `00040000000DF800` · 面部亮块 · 字间切线 (更新版)
+- [进击的巨人 ～人类最后之翼～ CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Wings-CHAIN-3DS.zip) · `0004000000134500` · 面部亮块 · 字间切线 · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/fps60-beta.2/CHAIN-60FPS.zip)
+- [进击的巨人 2 ～未来的坐标～ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Future-Coordinates-3DS.zip) · `00040000001AA200` · 黑屏 · 字间切线 · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/fps60-beta.2/MNZ-60FPS.zip)
+- [逃出死地 ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · 音乐正常但没有对白 · 开场 GPU 地址报错
 
 **[60 FPS β](../FPS60/README.md)** · 模拟速度保持 100%。
 

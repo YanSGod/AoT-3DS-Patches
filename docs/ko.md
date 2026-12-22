@@ -8,10 +8,10 @@
 
 **에뮬레이터 전용이며 3DS 실기에서는 사용하지 마세요.**
 
-- [진격의 거인 ~인류 최후의 날개~ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Wings-3DS.zip) · `00040000000DF800` · 얼굴의 밝은 얼룩 · 글자 사이 세로줄 (업데이트 후)
-- [진격의 거인 ~인류 최후의 날개~ CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Wings-CHAIN-3DS.zip) · `0004000000134500` · 얼굴의 밝은 얼룩 · 글자 사이 세로줄 · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/fps60-beta.2/CHAIN-60FPS.zip)
-- [진격의 거인 2 ~미래의 좌표~ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Future-Coordinates-3DS.zip) · `00040000001AA200` · 검은 화면 · 글자 사이 세로줄 · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/fps60-beta.2/MNZ-60FPS.zip)
-- [Escape from Certain Death ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · 대사 누락 및 시작 시 GPU 오류
+- [진격의 거인 ~인류 최후의 날개~ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Wings-3DS.zip) · `00040000000DF800` · 얼굴의 밝은 얼룩 · 글자 사이 세로줄 (업데이트 후)
+- [진격의 거인 ~인류 최후의 날개~ CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Wings-CHAIN-3DS.zip) · `0004000000134500` · 얼굴의 밝은 얼룩 · 글자 사이 세로줄 · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/fps60-beta.2/CHAIN-60FPS.zip)
+- [진격의 거인 2 ~미래의 좌표~ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Future-Coordinates-3DS.zip) · `00040000001AA200` · 검은 화면 · 글자 사이 세로줄 · [60 FPS β ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/fps60-beta.2/MNZ-60FPS.zip)
+- [Escape from Certain Death ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · 대사 누락 및 시작 시 GPU 오류
 
 **[60 FPS β](../FPS60/README.md)** · 속도는 100%로 설정하세요.
 

@@ -5,8 +5,8 @@ const profiles=require('../src/manifest.json')
 const dict=require('../src/strings.json')
 const read=p=>fs.readFileSync('src/'+p,'utf8').replace(/\r\n/g,'\n')
 const html=read('index.html').replace('__NAMES__',JSON.stringify(names)).replace('__PROFILES__',JSON.stringify(profiles))
-.replace('__STRINGS__',JSON.stringify(dict)).replace('__LOCALE__',()=>read('locale.cjs')).replace('__CORE__',()=>read('core.cjs'))
-fs.writeFileSync('Patcher.html',html)
+.replace('__STRINGS__',JSON.stringify(dict)).replace('__LOCALE__',()=>read('locale.cjs')).replace('__CORE__',()=>read('core.cjs')+"\nconst apply60=(()=>{\n"+read('../FPS60/apply.cjs')+"\nreturn apply60})()\n"+read('modes.cjs'))
+fs.writeFileSync('Patcher.html',html.replace('__FPS__',JSON.stringify(require('../FPS60/profiles.json'))))
 const help=require('../src/help.json')
 const ids=['faq','compatibility','recovery','rendering','roadmap']
 const root='https://github.com/YanSGod/AoT-3DS-Patches'

@@ -2,7 +2,7 @@
   "en": [
     "English",
     "Offline ROM patcher",
-    "Choose a game and open a decrypted .3ds or .cci file. Save either a patched copy or code.ips.",
+    "Choose a game and open a decrypted .3ds or .cci file. Save a new copy. IPS export is available for graphics fixes only.",
     "For emulators only. Do not install on a 3DS.",
     "Choose ROM",
     "Choose a game",
@@ -15,7 +15,7 @@
   "zh-Hans": [
     "简体中文",
     "离线 ROM 补丁工具",
-    "选好游戏，打开已解密的 .3ds 或 .cci 文件，另存修正版或导出 code.ips。",
+    "选好游戏，打开已解密的 .3ds 或 .cci 文件，另存修正版。仅渲染模式可导出 code.ips。",
     "仅供模拟器使用，请勿安装到 3DS 实机。",
     "选择 ROM",
     "选择游戏",

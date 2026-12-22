@@ -2,30 +2,32 @@
 
 [English](README.md)
 
-![进击的巨人三作模拟器补丁](docs/cover.png)
+修复角色模型缺失、城镇黑屏、面部亮块和对白缺失。《人类最后之翼 CHAIN》和《未来的坐标》支持一键开启渲染修复与 60 帧。
+
+### 《未来的坐标》任务选择画面
+
+| 修复前 · 角色只剩零碎轮廓 | 修复后 · 角色完整显示 |
+|---|---|
+| ![模型缺失](docs/model-before.png) | ![模型恢复](docs/model-after.png) |
+
+两次回放使用同一游戏文件和高清贴图。看画面左侧的艾伦。
 
 [打开补丁下载页](https://yansgod.github.io/AoT-3DS-Patches/?lang=zh-Hans)
 
-选择游戏，下载对应的离线工具。
-
-需要修改对白、替换文字贴图或制作影片字幕时，可使用 [AoT Localization Studio 翻译器](https://github.com/YanSGod/AoT-3DS-Localization-Tools/blob/main/README.zh-CN.md)。配套的日版定位索引也收录了《逃出死地》前八篇追加剧情。
-
-| 作品 | 修复内容 | 普通补丁 | 帧率补丁 |
+| 作品 | 修复内容 | 正式版 | 单独工具 |
 |---|---|---|---|
-| 人类最后之翼 | 面部亮块，更新版另修复字间切线 | [下载](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Wings-3DS.zip) | — |
-| 人类最后之翼 CHAIN | 面部亮块、字间切线 | [下载](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Wings-CHAIN-3DS.zip) | [60 帧测试版](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/fps60-beta.2/CHAIN-60FPS.zip) |
-| 未来的坐标 | 黑屏、字间切线 | [下载](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Future-Coordinates-3DS.zip) | [60 帧测试版](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/fps60-beta.2/MNZ-60FPS.zip) |
-| 逃出死地 | 对白缺失、启动时图形地址报错 | [下载](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v0.3.1-beta/Escape-from-Certain-Death-3DS.zip) | — |
+| 人类最后之翼 | 面部亮块，更新版另修复字间切线 | [下载](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Wings-3DS.zip) | — |
+| 人类最后之翼 CHAIN | 面部亮块、字间切线 | [下载](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Wings-CHAIN-3DS.zip) | [60 帧](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/fps60-beta.2/CHAIN-60FPS.zip) |
+| 未来的坐标 | 模型缺失、黑屏、字间切线 | [下载](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Future-Coordinates-3DS.zip) | [60 帧](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/fps60-beta.2/MNZ-60FPS.zip) |
+| 逃出死地 | 对白缺失、启动时图形地址报错 | [下载](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Escape-from-Certain-Death-3DS.zip) | — |
 
-## 修复前后对比
+### 选择补丁
 
-左侧是原画面，右侧是修复后。第一排看《未来的坐标》的城镇黑屏，下面两排看《人类最后之翼》和 CHAIN 中艾伦嘴角、头发上的亮块。
+下载对应游戏的正式版。CHAIN 和《未来的坐标》打开 **Patcher.html** 默认同时应用两项，也可选「仅渲染修复」或「仅 60 帧」。含 60 帧时启动新副本，模拟速度设为 100%，停用外部更新和 IPS。单独工具只调整帧率，无需叠加。IPS 只修复画面。
+
+### 城镇黑屏与面部亮块
 
 ![Before and after](docs/compare.png)
-
-## 怎样选版本？
-
-画面异常选普通补丁，想提高帧率选 60 帧。工具会自动核对程序版本。
 
 ## 逃出死地
 
@@ -44,3 +46,5 @@
 ![5×](docs/glyphs.png)
 
 [常见问题](docs/zh-Hans.md#faq) · [兼容性](docs/zh-Hans.md#compatibility) · [卸载与恢复](docs/zh-Hans.md#recovery) · [故障原理](docs/zh-Hans.md#rendering) · [已知问题与后续计划](docs/zh-Hans.md#roadmap)
+
+需要修改对白、替换文字贴图或制作影片字幕时，可使用 [AoT Localization Studio 翻译器](https://github.com/YanSGod/AoT-3DS-Localization-Tools/blob/main/README.zh-CN.md)。配套的日版定位索引也收录了《逃出死地》前八篇追加剧情。
