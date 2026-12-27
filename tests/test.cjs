@@ -26,6 +26,7 @@ test('manual selection writes only a new ROM and the intended IPS for all six la
   image.write('NCSD',256)
   image.writeUInt32LE(n/512,288)
   image.write('NCCH',n+256)
+  image.writeBigUInt64LE(BigInt('0x'+p.tid),n+0x118)
   image.write('NCCH',0x1100)
   image[n+0x18f]=4
   image.writeUInt32LE(0x40000,n+0x574)
@@ -46,11 +47,8 @@ test('manual selection writes only a new ROM and the intended IPS for all six la
   }
   image.fill(123,start+length)
   const fps=require('../FPS60/profiles.json').find(x=>x.tid===p.tid)
-  if(fps){
-   const {site}=fps.layouts[end]
-   image.writeBigUInt64LE(BigInt('0x'+p.tid),n+0x118)
-   image.writeUInt32LE(0x0a00000d,start+site)
-  }
+  const {setup,checkFPS}=require('./fixture.cjs')
+  const fixture=fps&&setup(image.subarray(start,start+length),fps,end)
   const original=new Blob([image])
   const {blob,ips}=await patch(original,p)
   const generated=fs.readFileSync('Patcher.html','utf8').split('<script>')[1].split('const mode=document')[0]
@@ -58,18 +56,21 @@ test('manual selection writes only a new ROM and the intended IPS for all six la
   assert.deepEqual(await (await run(original,p,'render')).blob.arrayBuffer(),await blob.arrayBuffer())
   await assert.rejects(run(original,p,'both',fps))
   if(fps){
-   const {site}=fps.layouts[end]
-   const fixture={...fps,layouts:{[end]:{site,sha:sum(image.subarray(start+site-296,start+site+176)).toString('hex')}}}
-   for(const mode of ['both','fps']){
-    const result=await run(original,p,mode,fixture)
-    assert.equal(result.ips,null)
+   for(const mode of ['both','fps','render'])for(const pad of [true,false])for(const sharp of [true,false]){
+    const result=await run(original,p,mode,fixture,{pad,sharp})
+    assert.equal(!!result.ips,mode==='render'&&!pad&&!sharp)
     const actual=Buffer.from(await result.blob.arrayBuffer())
-    const expected=mode==='both'?Buffer.from(await blob.arrayBuffer()):Buffer.from(image)
-    expected.writeUInt32LE(0xe320f000,start+site)
-    sum(expected.subarray(start,start+length)).copy(expected,e+480)
-    const hash=sum(expected.subarray(e,e+512))
-    hash.copy(expected,n+448);hash.copy(expected,0x11c0)
-    assert(actual.equals(expected))
+    const code=actual.subarray(start,start+length)
+    const lay=fixture.layouts[end]
+    if(mode!=='render')checkFPS(code,lay,end)
+    else assert.equal(code.readUInt32LE(lay.site),0x0a00000d)
+    assert.equal(code.readUInt32LE(lay.lod),sharp?0xea000026:0x0a000026)
+    assert.equal(code[lay.pad+3],pad?0xea:0xe9)
+    assert.equal(code.readUInt32LE(hook)===p.instruction,mode==='fps')
+    assert.deepEqual(sum(code),actual.subarray(e+480,e+512))
+    const hash=sum(actual.subarray(e,e+512))
+    for(const at of [n+448,0x11c0])assert.deepEqual(hash,actual.subarray(at,at+32))
+    await assert.rejects(run(result.blob,p,mode,fixture,{pad,sharp}),/version/)
    }
   }
   const actual=Buffer.from(await blob.arrayBuffer())

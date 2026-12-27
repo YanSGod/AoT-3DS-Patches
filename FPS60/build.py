@@ -20,7 +20,7 @@ def read(file):
 sums = []
 for profile in profiles:
     key = profile['key']
-    page = read('template.html').replace('__CORE__', read('apply.cjs'))
+    page = read('template.html').replace('__CORE__', read('../src/core.cjs')+'\n'+read('apply.cjs'))
     page = page.replace('__TITLE__', profile['title']).replace('__ID__', profile['tid'])
     page = page.replace('__PROFILE__', json.dumps(profile, ensure_ascii=False))
     if any(item['sha'] not in page for item in profile['layouts'].values()) or len(page) > 20000:

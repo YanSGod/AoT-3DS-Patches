@@ -51,6 +51,12 @@ function makeIPS(edits){
  return new Blob([...parts,'EOF'],{type:'application/octet-stream'})
 }
 async function patch(file,profile){
+ return transform(file,profile,(end,code)=>({
+  edits:editsFor(profile,end,code,false),
+  ips:makeIPS(editsFor(profile,end,code,true))
+ }))
+}
+async function transform(file,profile,plan){
  if(!profile)fail()
  const read=async(start,len)=>{
   if(start<0||len<=0||start+len>file.size)fail()
@@ -64,7 +70,8 @@ async function patch(file,profile){
  if(ascii(hdr,256,4)!=='NCCH'||!(hdr[0x18f]&4)||(hdr[0x20d]&1)||
     hdr[0x18e]!==0||u32(hdr,0x1a8)!==1||!(u32(hdr,0x574)&0x40000))fail()
  const end=u32(hdr,0x218)
- if(!profile.sites[end])fail()
+ if(!Number.isInteger(end)||end%4||!end||
+    new DataView(hdr.buffer).getBigUint64(0x118,true)!==BigInt('0x'+profile.tid))fail()
  const ex=part+u32(hdr,0x1a0)*512,exSize=u32(hdr,0x1a4)*512
  if(ex<part+0xa00||ex+exSize>file.size)fail()
  const table=await read(ex,512)
@@ -77,9 +84,14 @@ async function patch(file,profile){
  const start=ex+512+u32(table,slot*16+8),len=u32(table,slot*16+12)
  if(len<end||len>32*1024*1024||start+len>ex+exSize)fail()
  const code=await read(start,len)
- const ips=makeIPS(editsFor(profile,end,code,true))
- for(const [at,data] of editsFor(profile,end,code,false))code.set(data,at)
- // Rebuild ExeFS metadata for the new copy. No whole-file hash or game detection.
+ const {ips,edits}=await plan(end,code)
+ let last=0
+ for(const [at,data] of edits.sort((a,b)=>a[0]-b[0])){
+  if(!Number.isInteger(at)||at<last||!data.length||at+data.length>code.length)fail()
+  code.set(data,at)
+  last=at+data.length
+ }
+ // Rebuild ExeFS metadata for the new copy. The original stays unchanged.
  table.set(await digest(code),480-slot*32)
  const sum=await digest(table)
  const pieces=[]
@@ -91,4 +103,4 @@ async function patch(file,profile){
  if(blob.size!==file.size)fail()
  return {profile,blob,ips}
 }
-if(typeof module!=='undefined')module.exports={patch,editsFor,makeIPS}
+if(typeof module!=='undefined')module.exports={patch,editsFor,makeIPS,transform,jump,u32,fail,digest}

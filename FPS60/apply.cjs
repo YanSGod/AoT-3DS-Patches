@@ -1,51 +1,81 @@
 'use strict'
-const bytesOf = hex => Uint8Array.from(hex.match(/../g), h=>parseInt(h,16))
-const u32 = (b,i) => new DataView(b.buffer,b.byteOffset,b.length).getUint32(i,true)
-const fail = () => { throw Error('version') }
-const ascii = (b,i,n) => String.fromCharCode(...b.subarray(i,i+n))
-const digest = async b => new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',b))
+// The HTML build supplies the same reader as the graphics tool.
+const engine=typeof require==='function' && typeof module!=='undefined'
+ ? require('../src/core.cjs') : {transform,jump,u32,fail,digest}
 
-async function apply60(file,profile){
- if(!profile)fail()
- const read=async(start,len)=>{
-  if(start<0||len<=0||start+len>file.size)fail()
-  return new Uint8Array(await file.slice(start,start+len).arrayBuffer())
- }
- const card=await read(0,0x1200)
- if(ascii(card,256,4)!=='NCSD')fail()
- const part=u32(card,0x120)*512
- if(part<card.length)fail()
- const hdr=await read(part,0x600)
- if(ascii(hdr,256,4)!=='NCCH'||!(hdr[0x18f]&4)||(hdr[0x20d]&1)||
-    hdr[0x18e]!==0||u32(hdr,0x1a8)!==1||!(u32(hdr,0x574)&0x40000))fail()
- const end=u32(hdr,0x218)
- const layout=profile.layouts[end]
- if(!layout || new DataView(hdr.buffer).getBigUint64(0x118,true)!==BigInt('0x'+profile.tid))fail()
- const ex=part+u32(hdr,0x1a0)*512,exSize=u32(hdr,0x1a4)*512
- if(ex<part+0xa00||ex+exSize>file.size)fail()
- const table=await read(ex,512)
- let slot=-1
- for(let i=0;i<10;i++)if(ascii(table,i*16,8)==='.code\0\0\0'){
-  if(slot!==-1)fail()
-  slot=i
- }
- if(slot<0)fail()
- const start=ex+512+u32(table,slot*16+8),len=u32(table,slot*16+12)
- if(len<end||len>32*1024*1024||start+len>ex+exSize)fail()
- const code=await read(start,len)
- const hash=Array.from(await digest(code.subarray(layout.site-296,layout.site+176)),x=>x.toString(16).padStart(2,'0')).join('')
- if(hash!==layout.sha || u32(code,layout.site)!==0x0a00000d)fail()
- code.set(bytesOf('00f020e3'),layout.site)
- // Rebuild ExeFS metadata for the new copy. The original file stays unchanged.
- table.set(await digest(code),480-slot*32)
- const sum=await digest(table)
- const pieces=[]
- if(ascii(card,0x1100,4)==='NCCH'){
-  pieces.push(file.slice(0,0x11c0),sum,file.slice(0x11e0,part+448))
- }else pieces.push(file.slice(0,part+448))
- pieces.push(sum,file.slice(part+480,ex),table,file.slice(ex+512,start),code,file.slice(start+len))
- const blob=new Blob(pieces,{type:'application/octet-stream'})
- if(blob.size!==file.size)fail()
- return blob
+function words(...values){
+ const b=new Uint8Array(values.length*4),view=new DataView(b.buffer)
+ values.forEach((v,i)=>view.setUint32(i*4,v,true))
+ return b
 }
-if(typeof module!=='undefined')module.exports={apply60}
+async function featureEdits(code,end,layout,{fps,sharp,pad}){
+ const {jump,u32,fail,digest}=engine
+ if(!layout)fail()
+ const {site,y2r,manager,lod}=layout
+ const expect=async (at,n,hash)=>{
+  if(!Number.isInteger(at)||at<0||at+n>end)fail()
+  const bytes=await digest(code.subarray(at,at+n))
+  if(Array.from(bytes,v=>v.toString(16).padStart(2,'0')).join('')!==hash)fail()
+ }
+ // Leave the first 144 bytes of page padding for the graphics routine.
+ let cursor=end+144
+ const edits=[]
+ function append(b){
+  if(cursor+b.length>Math.ceil(end/4096)*4096||cursor+b.length>code.length||
+     code.subarray(cursor,cursor+b.length).some(Boolean))fail()
+  edits.push([cursor,b])
+  cursor+=b.length
+ }
+ if(fps){
+  await expect(site-296,472,layout.sha)
+  await expect(y2r-60,228,layout.y2rHash)
+  await expect(manager-12,48,layout.managerHash)
+  const flag=u32(code,y2r-4),delta=u32(code,site+160)
+  if(u32(code,site)!==0x0a00000d||flag!==u32(code,y2r+160)||
+     u32(code,site-292)!==0xe59f41bc||u32(code,site+40)!==0xedc40a00)fail()
+  // Keep the engine's comparison. Only the one-VBlank case visits this stub.
+  // Read the Y2R service's own initialized byte. No new writable memory.
+  const branch=jump(site,cursor)
+  branch[3]=0x0a
+  edits.push([site,branch])
+  append(words(0xe59fc00c,0xe5dcc000,0xe35c0000)) // ldr ip, flag / ldrb ip,[ip] / cmp ip,0
+  const wait=jump(cursor,site+60)
+  wait[3]=0x1a
+  append(wait)
+  append(jump(cursor,site+4))
+  append(words(flag))
+  // Only replace the two literal loads. Resume at the original tail branches.
+  for(const at of [manager,manager+24]){
+   if(u32(code,at)!==0xed9f0a00||u32(code,at+8)!==0x3f800000)fail()
+   edits.push([at,jump(at,cursor)])
+   append(words(0xe59fc004,0xed9c0a00)) // ldr ip, delta / vldr s0,[ip]
+   append(jump(cursor,at+4))
+   append(words(delta))
+  }
+ }
+ if(sharp){
+  await expect(lod-16,180,layout.lodHash)
+  if(u32(code,lod)!==0x0a000026||u32(code,lod-12)!==0xe3a01000)fail()
+  edits.push([lod,words(0xea000026)]) // take the existing zero-LOD path
+ }
+ if(pad){
+  const at=layout.pad
+  await expect(at,132,layout.padHash)
+  if(u32(code,at)!==0xe92d40f0||u32(code,at+128)!==0x408)fail()
+  edits.push([at,jump(at,cursor)])
+  // Preserve the arguments around GetSystemInfo. Only IDs 1 and 2 with
+  // a successful query cancel the applet. Otherwise replay the prologue.
+  append(words(0xe92d500f,0xe3a00000,0xe3a01802,0xe3a02000,0xef00002a,
+               0xe3500000,0x03520000,0x1a000001,0xe3510001,0x13510002,
+               0xe8bd500f,0x03a01000,0x05c01000,0x03a00000,0x012fff1e,0xe92d40f0))
+  append(jump(cursor,at+4))
+ }
+ return edits
+}
+async function apply60(file,profile){
+ const result=await engine.transform(file,profile,async (end,code)=>({
+  edits:await featureEdits(code,end,profile.layouts[end],{fps:true}),ips:null
+ }))
+ return result.blob
+}
+if(typeof module!=='undefined')module.exports={apply60,featureEdits}

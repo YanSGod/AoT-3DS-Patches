@@ -8,12 +8,12 @@
 
 **僅供模擬器使用，請勿安裝至 3DS 主機。**
 
-- [進擊的巨人 ～人類最後之翼～ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Wings-3DS.zip) · `00040000000DF800` · 臉部亮塊 · 字間切線 (更新版)
-- [進擊的巨人 ～人類最後之翼～ CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Wings-CHAIN-3DS.zip) · `0004000000134500` · 臉部亮塊 · 字間切線 · 60 FPS
-- [進擊的巨人 2 ～未來的座標～ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Future-Coordinates-3DS.zip) · `00040000001AA200` · 黑畫面 · 字間切線 · 60 FPS
-- [逃出死地 ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · 音樂正常但沒有對白 · 開場 GPU 位址錯誤
+- [進擊的巨人 ～人類最後之翼～ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Wings-3DS.zip) · `00040000000DF800` · 臉部亮塊 · 字間切線 (更新版)
+- [進擊的巨人 ～人類最後之翼～ CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Wings-CHAIN-3DS.zip) · `0004000000134500` · 臉部亮塊 · 字間切線 · 60 FPS
+- [進擊的巨人 2 ～未來的座標～ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Future-Coordinates-3DS.zip) · `00040000001AA200` · 黑畫面 · 字間切線 · 60 FPS
+- [逃出死地 ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · 音樂正常但沒有對白 · 開場 GPU 位址錯誤
 
-**60 FPS · Patcher.html** · 模擬速度維持 100%。
+**60 FPS · Patcher.html** · 模擬速度維持 100%。 銳化與略過右滑墊校正只套用到新副本，預設關閉。
 
 [逃出死地 · 使用指南](../AEVJ/README.md)
 

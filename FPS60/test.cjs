@@ -16,13 +16,17 @@ async function test(){
  const code=await read(result,start,len)
  const old=await read(file,start,len)
  assert.equal(old.readUInt32LE(site),0x0a00000d)
- old.writeUInt32LE(0xe320f000,site)
+ const end=(await read(file,part+0x218,4)).readUInt32LE()
+ const layout=p.layouts[end]
+ require('../tests/fixture.cjs').checkFPS(code,layout,end)
+ const edits=[[site,4],[layout.manager,4],[layout.manager+24,4],[end+144,56]]
+ for(const [i,n] of edits)code.copy(old,i,i,i+n)
  assert.deepEqual(code,old)
  assert.deepEqual(hash(code),table.subarray(480))
  for(const x of [0x11c0,part+448])assert.deepEqual(hash(table),await read(result,x,32))
  for(let i=0;i<result.size;i+=8388608){
   const expected=await read(file,i,8388608)
-  for(const [addr,b] of [[0x11c0,hash(table)],[part+448,hash(table)],[ex+480,hash(code)],[start+site,Buffer.from('00f020e3','hex')]])
+  for(const [addr,b] of [[0x11c0,hash(table)],[part+448,hash(table)],[ex+480,hash(code)],...edits.map(([a,n])=>[start+a,code.subarray(a,a+n)])])
    if(addr>=i && addr<i+expected.length)b.copy(expected,addr-i)
   assert(expected.equals(await read(result,i,8388608)))
  }

@@ -30,16 +30,23 @@ Listen for the choir and the explosion. At 4.5 seconds the same scene repeats, t
 
 [Choose your game](https://yansgod.github.io/AoT-3DS-Patches/?lang=en)
 
-| Game | Fix | v1.0.0 |
+| Game | Fix | v1.1.0 |
 |---|---|--- |
-| Attack on Titan: The Last Wings of Mankind | Bright facial blocks · text seams on update | [Download](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Wings-3DS.zip) |
-| Attack on Titan: The Last Wings of Mankind CHAIN | Bright facial blocks and text seams | [Download](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Wings-CHAIN-3DS.zip) |
-| Attack on Titan 2: Future Coordinates | Missing models, black screens and text seams | [Download](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Future-Coordinates-3DS.zip) |
-| Attack on Titan: Escape from Certain Death | Missing voices and startup GPU errors | [Download](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.0.0/Escape-from-Certain-Death-3DS.zip) |
+| Attack on Titan: The Last Wings of Mankind | Bright facial blocks · text seams on update | [Download](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Wings-3DS.zip) |
+| Attack on Titan: The Last Wings of Mankind CHAIN | Bright facial blocks and text seams | [Download](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Wings-CHAIN-3DS.zip) |
+| Attack on Titan 2: Future Coordinates | Missing models, black screens and text seams | [Download](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Future-Coordinates-3DS.zip) |
+| Attack on Titan: Escape from Certain Death | Missing voices and startup GPU errors | [Download](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Escape-from-Certain-Death-3DS.zip) |
 
 ### Choose a patch
 
 Download the ZIP for your game. In CHAIN and Future Coordinates, **Patcher.html** defaults to graphics fixes + 60 FPS. You can also select either option alone. For 60 FPS, run the saved copy at 100% speed without external updates or IPS. IPS files apply graphics fixes only.
+
+**v1.1.0 · CHAIN and Future Coordinates**　60 FPS restores the original wait while the video conversion service is active. Two update entry points read the frame-loop delta. Both extra options start off.
+
+- **Sharper textures** uses the highest detail level. Distant surfaces can shimmer.
+- **Skip Circle Pad Pro calibration** returns cancel on recognized emulators. If detection fails, the original calibration routine runs.
+
+These options apply to the saved copy. Clear both and select graphics alone for IPS export. Base and update code was checked offline for both games. In Azahar 2127.1.1, localized update builds of both games showed 30 FPS during opening videos and 60 FPS in menus. One fresh CHAIN run lost its window. Retests with a fresh profile and a test save reached the title screen. Combat timing, audio sync and calibration still need testing.
 
 Use a decrypted .3ds or .cci with uncompressed code. To restore the original frame rate, reopen the original file.
 

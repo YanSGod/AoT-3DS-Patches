@@ -71,9 +71,9 @@ Alternatively open Patcher.html on desktop, select an unpatched, decrypted, unco
 https://yansgod.github.io/AoT-3DS-Patches/
 """
     if key in ('chain','coordinates'):
-        notes = """打开 Patcher.html，默认同时修复渲染并启用 60 帧。也可仅选一项。含 60 帧时请保存并启动新副本，模拟速度保持 100%，停用外部更新和 IPS。下面的 IPS 仅修复渲染。
+        notes = """打开 Patcher.html，默认同时修复渲染并启用 60 帧。也可仅选一项。含 60 帧时请保存并启动新副本，模拟速度保持 100%，停用外部更新和 IPS。播片服务工作时恢复原等待。可选纹理锐化（远景可能闪烁）和跳过模拟器右滑垫校准，默认均关闭。新功能经过离线检查，实际游戏表现待确认。下面的 IPS 仅修复渲染。
 
-Open Patcher.html for graphics fixes + 60 FPS (default) or either option alone. For 60 FPS, launch the saved copy at 100% speed without external updates or IPS. The IPS files below are graphics only.
+Open Patcher.html for graphics fixes + 60 FPS (default) or either option alone. For 60 FPS, launch the saved copy at 100% speed without external updates or IPS. Movie conversion restores the original wait. Sharper textures (possible shimmer) and skipping Circle Pad Pro calibration on supported emulators are opt-in. New features were checked offline and still need playtesting. The IPS files below are graphics only.
 
 """ + notes
     files['START.md'] = notes.encode()

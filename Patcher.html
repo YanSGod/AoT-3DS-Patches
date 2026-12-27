@@ -5,11 +5,19 @@
 <title>AoT 3DS · ROM Patcher</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0e1b1b;color:#edf6ef;font:16px/1.6 system-ui,sans-serif}main{max-width:740px;margin:auto;padding:5vh 5vw}header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}b,label,a{font-weight:700}header b{letter-spacing:2px;color:#ace4c0;font-size:13px}select{color:inherit;background:#1b302e;border:1px solid #607d73;padding:9px;border-radius:6px}h1{font-size:clamp(28px,5vw,42px);line-height:1.18;letter-spacing:-.03em;margin:36px 0 14px}p{color:#b8cfca}section{padding:22px;background:#172d2a;border:1px solid #34534b;border-radius:14px;margin:24px 0}aside{color:#ffdda0}select#games{display:block;width:100%;margin:16px 0}input:disabled+label{opacity:.4}ul{list-style:none;padding:0;margin:14px 0 22px}li{padding:8px 0;display:flex;justify-content:space-between;border-bottom:1px solid #33524d;gap:4px;flex-wrap:wrap}code{font:13px/1.6 monospace;color:#a8cfc9;overflow-wrap:anywhere}label,a{cursor:pointer;display:inline-block;background:#b5efbf;color:#10251e;text-decoration:none;border-radius:7px;padding:11px 20px}input{width:1px;height:1px;position:absolute;opacity:0}input:focus+label{outline:3px solid white}input:disabled+label{opacity:.5;cursor:wait}progress{width:100%;accent-color:#95e5b4}output{overflow-wrap:anywhere;display:block;overflow-wrap:anywhere;margin:12px 0}a{margin-top:16px}#ips{background:transparent;color:#b5efbf;border:1px solid #b5efbf}small{color:#9fbab3}[hidden]{display:none}
-[hidden]{display:none!important}#mode{margin:12px 0}</style>
+[hidden]{display:none!important}#mode{margin:12px 0}#extras{margin:0 0 20px;padding:12px 14px;border:1px solid #365751;border-radius:8px}
+#extras label{display:flex;gap:10px;align-items:center;font-weight:500;background:none;color:inherit;padding:5px 0}
+#extras input{position:static;opacity:1;width:18px;height:18px;margin:0;accent-color:#b5efbf;flex:none}
+#extras small{display:block;margin-top:6px}
+</style>
 <main><header><b>Attack on Titan · 3DS</b><select id="lang" aria-label="Language"></select></header>
 <h1 data-t="1"></h1><p data-t="2"></p>
 <section><aside data-t="3"></aside><select id="games" aria-label="Game"></select>
 <select id="mode" aria-label="Patch mode" hidden></select>
+<div id="extras" hidden>
+<label><input type="checkbox" id="sharp"><span id="sharpText"></span></label>
+<label><input type="checkbox" id="pad"><span id="padText"></span></label>
+<small id="optionNote"></small></div>
 <input id="file" disabled type="file" accept=".3ds,.cci"><label for="file" data-t="4"></label>
 <output id="status" aria-live="polite"></output>
 <br><a id="save" hidden data-t="6"></a> <a id="ips" download="code.ips" hidden data-t="10"></a></section>
@@ -72,6 +80,12 @@ function makeIPS(edits){
  return new Blob([...parts,'EOF'],{type:'application/octet-stream'})
 }
 async function patch(file,profile){
+ return transform(file,profile,(end,code)=>({
+  edits:editsFor(profile,end,code,false),
+  ips:makeIPS(editsFor(profile,end,code,true))
+ }))
+}
+async function transform(file,profile,plan){
  if(!profile)fail()
  const read=async(start,len)=>{
   if(start<0||len<=0||start+len>file.size)fail()
@@ -85,7 +99,8 @@ async function patch(file,profile){
  if(ascii(hdr,256,4)!=='NCCH'||!(hdr[0x18f]&4)||(hdr[0x20d]&1)||
     hdr[0x18e]!==0||u32(hdr,0x1a8)!==1||!(u32(hdr,0x574)&0x40000))fail()
  const end=u32(hdr,0x218)
- if(!profile.sites[end])fail()
+ if(!Number.isInteger(end)||end%4||!end||
+    new DataView(hdr.buffer).getBigUint64(0x118,true)!==BigInt('0x'+profile.tid))fail()
  const ex=part+u32(hdr,0x1a0)*512,exSize=u32(hdr,0x1a4)*512
  if(ex<part+0xa00||ex+exSize>file.size)fail()
  const table=await read(ex,512)
@@ -98,9 +113,14 @@ async function patch(file,profile){
  const start=ex+512+u32(table,slot*16+8),len=u32(table,slot*16+12)
  if(len<end||len>32*1024*1024||start+len>ex+exSize)fail()
  const code=await read(start,len)
- const ips=makeIPS(editsFor(profile,end,code,true))
- for(const [at,data] of editsFor(profile,end,code,false))code.set(data,at)
- // Rebuild ExeFS metadata for the new copy. No whole-file hash or game detection.
+ const {ips,edits}=await plan(end,code)
+ let last=0
+ for(const [at,data] of edits.sort((a,b)=>a[0]-b[0])){
+  if(!Number.isInteger(at)||at<last||!data.length||at+data.length>code.length)fail()
+  code.set(data,at)
+  last=at+data.length
+ }
+ // Rebuild ExeFS metadata for the new copy. The original stays unchanged.
  table.set(await digest(code),480-slot*32)
  const sum=await digest(table)
  const pieces=[]
@@ -112,77 +132,188 @@ async function patch(file,profile){
  if(blob.size!==file.size)fail()
  return {profile,blob,ips}
 }
-if(typeof module!=='undefined')module.exports={patch,editsFor,makeIPS}
+if(typeof module!=='undefined')module.exports={patch,editsFor,makeIPS,transform,jump,u32,fail,digest}
 
-const apply60=(()=>{
+const featureEdits=(()=>{
 'use strict'
-const bytesOf = hex => Uint8Array.from(hex.match(/../g), h=>parseInt(h,16))
-const u32 = (b,i) => new DataView(b.buffer,b.byteOffset,b.length).getUint32(i,true)
-const fail = () => { throw Error('version') }
-const ascii = (b,i,n) => String.fromCharCode(...b.subarray(i,i+n))
-const digest = async b => new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',b))
+// The HTML build supplies the same reader as the graphics tool.
+const engine=typeof require==='function' && typeof module!=='undefined'
+ ? require('../src/core.cjs') : {transform,jump,u32,fail,digest}
 
+function words(...values){
+ const b=new Uint8Array(values.length*4),view=new DataView(b.buffer)
+ values.forEach((v,i)=>view.setUint32(i*4,v,true))
+ return b
+}
+async function featureEdits(code,end,layout,{fps,sharp,pad}){
+ const {jump,u32,fail,digest}=engine
+ if(!layout)fail()
+ const {site,y2r,manager,lod}=layout
+ const expect=async (at,n,hash)=>{
+  if(!Number.isInteger(at)||at<0||at+n>end)fail()
+  const bytes=await digest(code.subarray(at,at+n))
+  if(Array.from(bytes,v=>v.toString(16).padStart(2,'0')).join('')!==hash)fail()
+ }
+ // Leave the first 144 bytes of page padding for the graphics routine.
+ let cursor=end+144
+ const edits=[]
+ function append(b){
+  if(cursor+b.length>Math.ceil(end/4096)*4096||cursor+b.length>code.length||
+     code.subarray(cursor,cursor+b.length).some(Boolean))fail()
+  edits.push([cursor,b])
+  cursor+=b.length
+ }
+ if(fps){
+  await expect(site-296,472,layout.sha)
+  await expect(y2r-60,228,layout.y2rHash)
+  await expect(manager-12,48,layout.managerHash)
+  const flag=u32(code,y2r-4),delta=u32(code,site+160)
+  if(u32(code,site)!==0x0a00000d||flag!==u32(code,y2r+160)||
+     u32(code,site-292)!==0xe59f41bc||u32(code,site+40)!==0xedc40a00)fail()
+  // Keep the engine's comparison. Only the one-VBlank case visits this stub.
+  // Read the Y2R service's own initialized byte. No new writable memory.
+  const branch=jump(site,cursor)
+  branch[3]=0x0a
+  edits.push([site,branch])
+  append(words(0xe59fc00c,0xe5dcc000,0xe35c0000)) // ldr ip, flag / ldrb ip,[ip] / cmp ip,0
+  const wait=jump(cursor,site+60)
+  wait[3]=0x1a
+  append(wait)
+  append(jump(cursor,site+4))
+  append(words(flag))
+  // Only replace the two literal loads. Resume at the original tail branches.
+  for(const at of [manager,manager+24]){
+   if(u32(code,at)!==0xed9f0a00||u32(code,at+8)!==0x3f800000)fail()
+   edits.push([at,jump(at,cursor)])
+   append(words(0xe59fc004,0xed9c0a00)) // ldr ip, delta / vldr s0,[ip]
+   append(jump(cursor,at+4))
+   append(words(delta))
+  }
+ }
+ if(sharp){
+  await expect(lod-16,180,layout.lodHash)
+  if(u32(code,lod)!==0x0a000026||u32(code,lod-12)!==0xe3a01000)fail()
+  edits.push([lod,words(0xea000026)]) // take the existing zero-LOD path
+ }
+ if(pad){
+  const at=layout.pad
+  await expect(at,132,layout.padHash)
+  if(u32(code,at)!==0xe92d40f0||u32(code,at+128)!==0x408)fail()
+  edits.push([at,jump(at,cursor)])
+  // Preserve the arguments around GetSystemInfo. Only IDs 1 and 2 with
+  // a successful query cancel the applet. Otherwise replay the prologue.
+  append(words(0xe92d500f,0xe3a00000,0xe3a01802,0xe3a02000,0xef00002a,
+               0xe3500000,0x03520000,0x1a000001,0xe3510001,0x13510002,
+               0xe8bd500f,0x03a01000,0x05c01000,0x03a00000,0x012fff1e,0xe92d40f0))
+  append(jump(cursor,at+4))
+ }
+ return edits
+}
 async function apply60(file,profile){
- if(!profile)fail()
- const read=async(start,len)=>{
-  if(start<0||len<=0||start+len>file.size)fail()
-  return new Uint8Array(await file.slice(start,start+len).arrayBuffer())
- }
- const card=await read(0,0x1200)
- if(ascii(card,256,4)!=='NCSD')fail()
- const part=u32(card,0x120)*512
- if(part<card.length)fail()
- const hdr=await read(part,0x600)
- if(ascii(hdr,256,4)!=='NCCH'||!(hdr[0x18f]&4)||(hdr[0x20d]&1)||
-    hdr[0x18e]!==0||u32(hdr,0x1a8)!==1||!(u32(hdr,0x574)&0x40000))fail()
- const end=u32(hdr,0x218)
- const layout=profile.layouts[end]
- if(!layout || new DataView(hdr.buffer).getBigUint64(0x118,true)!==BigInt('0x'+profile.tid))fail()
- const ex=part+u32(hdr,0x1a0)*512,exSize=u32(hdr,0x1a4)*512
- if(ex<part+0xa00||ex+exSize>file.size)fail()
- const table=await read(ex,512)
- let slot=-1
- for(let i=0;i<10;i++)if(ascii(table,i*16,8)==='.code\0\0\0'){
-  if(slot!==-1)fail()
-  slot=i
- }
- if(slot<0)fail()
- const start=ex+512+u32(table,slot*16+8),len=u32(table,slot*16+12)
- if(len<end||len>32*1024*1024||start+len>ex+exSize)fail()
- const code=await read(start,len)
- const hash=Array.from(await digest(code.subarray(layout.site-296,layout.site+176)),x=>x.toString(16).padStart(2,'0')).join('')
- if(hash!==layout.sha || u32(code,layout.site)!==0x0a00000d)fail()
- code.set(bytesOf('00f020e3'),layout.site)
- // Rebuild ExeFS metadata for the new copy. The original file stays unchanged.
- table.set(await digest(code),480-slot*32)
- const sum=await digest(table)
- const pieces=[]
- if(ascii(card,0x1100,4)==='NCCH'){
-  pieces.push(file.slice(0,0x11c0),sum,file.slice(0x11e0,part+448))
- }else pieces.push(file.slice(0,part+448))
- pieces.push(sum,file.slice(part+480,ex),table,file.slice(ex+512,start),code,file.slice(start+len))
- const blob=new Blob(pieces,{type:'application/octet-stream'})
- if(blob.size!==file.size)fail()
- return blob
+ const result=await engine.transform(file,profile,async (end,code)=>({
+  edits:await featureEdits(code,end,profile.layouts[end],{fps:true}),ips:null
+ }))
+ return result.blob
 }
-if(typeof module!=='undefined')module.exports={apply60}
+if(typeof module!=='undefined')module.exports={apply60,featureEdits}
 
-return apply60})()
-async function applyMode(input,profile,mode,fps){
- if(!profile||!['render','both','fps'].includes(mode))throw Error('version')
- if(mode==='render')return patch(input,profile)
- if(!fps||fps.tid!==profile.tid)throw Error('version')
- const source=mode==='both'?(await patch(input,profile)).blob:input
- return {profile,blob:await apply60(source,fps),ips:null}
+return featureEdits})()
+async function applyMode(input,profile,mode,fpsProfile,options={}){
+ if(!profile||!['render','both','fps'].includes(mode))fail()
+ const render=mode!=='fps'
+ const features={fps:mode!=='render',sharp:!!options.sharp,pad:!!options.pad}
+ if(!features.fps&&!features.sharp&&!features.pad)return patch(input,profile)
+ if(!fpsProfile||fpsProfile.tid!==profile.tid)fail()
+ return transform(input,profile,async (end,code)=>{
+  const edits=render?editsFor(profile,end,code,false):[]
+  edits.push(...await featureEdits(code,end,fpsProfile.layouts[end],features))
+  return {edits,ips:null}
+ })
 }
 
-const fpsProfiles=[{"key":"CHAIN","title":"人类最后之翼 CHAIN","tid":"0004000000134500","layouts":{"3656748":{"site":19168,"sha":"b5db43ef04923fc449a64a4357a967ed1c3a24788b13057fe54142ca70aa6d42"},"3659476":{"site":19128,"sha":"8c0979f7f4912f9628a97d21ee3d37cc350cfb537ea1cfcb074cc80ddcb4e0e5"}}},{"key":"MNZ","title":"未来的坐标","tid":"00040000001AA200","layouts":{"4891236":{"site":15928,"sha":"5ba3c8028407e780138b0f037cb1e65f70f84081bec98b2cf489b939a52632dc"},"4892044":{"site":15928,"sha":"f2dad45c98a63e5e749f733ce42cf7cc2c85b55cab21f5c22b1824241ebd9f40"}}}]
+const fpsProfiles=[{"key":"CHAIN","title":"人类最后之翼 CHAIN","tid":"0004000000134500","layouts":{"3656748":{"site":19168,"sha":"b5db43ef04923fc449a64a4357a967ed1c3a24788b13057fe54142ca70aa6d42","y2r":133196,"manager":41564,"pad":93740,"lod":312884,"y2rHash":"f8a0b22df6b78516b957b777d33785ebcaee30c473ae9713810ebf327ef029de","managerHash":"bce19fd9a113e1cfd8dc7d6afbcdafdfc53ae740166efd70f2e842f42c07542a","padHash":"ccad7e3de80662aad8709404fd49ee36ebaba21f4827d5c9843517b595118272","lodHash":"97395f3a0c454b4176776957a9f0c022394d7884d7d5d75fa17572e0cbdad717"},"3659476":{"site":19128,"sha":"8c0979f7f4912f9628a97d21ee3d37cc350cfb537ea1cfcb074cc80ddcb4e0e5","y2r":133100,"manager":42164,"pad":93592,"lod":313004,"y2rHash":"fe5688556b2b6fd3da3ba8212c0386bb59627ce6c9213d2985a677c29e1d2f47","managerHash":"c2f3178dc5d56a5404b47eec58dbb1ed148037d43beb6a2c66d5660fdfd10b45","padHash":"6dcefc5642e1900f315124e58d72cd4c0011c5c64d4aed2d12828067fc3be7af","lodHash":"97395f3a0c454b4176776957a9f0c022394d7884d7d5d75fa17572e0cbdad717"}}},{"key":"MNZ","title":"未来的坐标","tid":"00040000001AA200","layouts":{"4891236":{"site":15928,"sha":"5ba3c8028407e780138b0f037cb1e65f70f84081bec98b2cf489b939a52632dc","y2r":179064,"manager":42768,"pad":116104,"lod":578964,"y2rHash":"df92bfb52f17444bcf06bbd72bac0151459a5a588cd151dfec3befbd7cec9926","managerHash":"7480a8342f04a9a30ece349f9735a564528b547f62d38f7614d2d810b4c5ce72","padHash":"4afb15f19bbb36449594a3d598afded2d8ae0be8fa355658f2cdbf6df05a20bf","lodHash":"97395f3a0c454b4176776957a9f0c022394d7884d7d5d75fa17572e0cbdad717"},"4892044":{"site":15928,"sha":"f2dad45c98a63e5e749f733ce42cf7cc2c85b55cab21f5c22b1824241ebd9f40","y2r":179544,"manager":43248,"pad":116696,"lod":579452,"y2rHash":"63d39a04893fdbec9aecf94f6f04e62629b83cf9bdf27e53605fac1863ea6d31","managerHash":"92663b8608c42b1d6cfb65f349686ea967783ae7c5296d3429905b1d20ebc889","padHash":"1c16ddb007b1104783cf53a1a15b48f5da23997b5de7b9dc00d9283e606f30ea","lodHash":"97395f3a0c454b4176776957a9f0c022394d7884d7d5d75fa17572e0cbdad717"}}}]
 const mode=document.getElementById('mode')
+const extras=document.getElementById('extras'),sharp=document.getElementById('sharp'),pad=document.getElementById('pad')
+const featureLabels={
+ "en": [
+  "Graphics fixes",
+  "Sharper textures (may shimmer)",
+  "Skip Circle Pad Pro calibration on supported emulators",
+  "Options apply to the saved copy. Turn both off and select graphics alone to export IPS."
+ ],
+ "zh-Hans": [
+  "渲染修复",
+  "纹理锐化（远景可能闪烁）",
+  "在支持的模拟器上跳过右滑垫校准",
+  "勾选项只写入新副本。要导出 IPS，请取消两项并选择渲染修复。"
+ ],
+ "zh-Hant": [
+  "算圖修正",
+  "材質銳化（遠景可能閃爍）",
+  "在支援的模擬器略過右滑墊校正",
+  "選項只套用到新副本。若要匯出 IPS，請取消兩項並選擇算圖修正。"
+ ],
+ "ja": [
+  "描画修正",
+  "テクスチャ鮮明化（遠景のちらつきに注意）",
+  "対応エミュレーターで拡張スライドパッドの補正をスキップ",
+  "追加設定はコピー専用です。IPS は両方をオフにして描画修正のみを選択。"
+ ],
+ "ko": [
+  "그래픽 수정",
+  "텍스처 선명화 (원거리 깜박임 가능)",
+  "지원 에뮬레이터에서 확장 슬라이드 패드 보정 건너뛰기",
+  "추가 옵션은 복사본 전용입니다. IPS는 두 옵션을 끄고 그래픽 수정만 선택하세요."
+ ],
+ "es": [
+  "Gráficos",
+  "Texturas nítidas (posible parpadeo)",
+  "Omitir la calibración del botón deslizante Pro en emuladores compatibles",
+  "Opciones para la copia. Para IPS, desactiva ambas y elige solo gráficos."
+ ],
+ "pt-BR": [
+  "Gráficos",
+  "Texturas mais nítidas (podem piscar)",
+  "Pular a calibração do Circle Pad Pro em emuladores compatíveis",
+  "Somente na cópia. Para IPS, desative ambas e escolha apenas gráficos."
+ ],
+ "fr": [
+  "Graphismes",
+  "Textures plus nettes (scintillement possible)",
+  "Ignorer le calibrage du pad circulaire Pro sur les émulateurs compatibles",
+  "Options réservées à la copie. Pour IPS, décochez les deux et choisissez les graphismes seuls."
+ ],
+ "de": [
+  "Grafikkorrekturen",
+  "Schärfere Texturen (Flimmern möglich)",
+  "Schiebepad-Pro-Kalibrierung in unterstützten Emulatoren überspringen",
+  "Nur für die Kopie. Für IPS beide Optionen abwählen und nur Grafikkorrekturen auswählen."
+ ],
+ "it": [
+  "Grafica",
+  "Texture più nitide (possibile sfarfallio)",
+  "Salta la calibrazione del Pad scorrevole Pro sugli emulatori compatibili",
+  "Opzioni per la copia. Per IPS disattivale entrambe e scegli solo la grafica."
+ ],
+ "id": [
+  "Perbaikan grafis",
+  "Tekstur lebih tajam (bisa berkedip)",
+  "Lewati kalibrasi Circle Pad Pro pada emulator yang didukung",
+  "Opsi khusus salinan. Untuk IPS, matikan keduanya dan pilih grafis saja."
+ ]
+}
 function modes(keep=false){
  const id=profiles.find(p=>p.id===games.value)?.tid
  const both=fpsProfiles.some(p=>p.tid===id)
  const prev=mode.value
- const labels=lang.value==='zh-Hans'?['渲染修复 + 60 帧','仅渲染修复','仅 60 帧']:lang.value==='zh-Hant'?['算圖修正 + 60 FPS','僅算圖修正','僅 60 FPS']:['Graphics fixes + 60 FPS','Graphics fixes only','60 FPS only']
+ const [graphics,sharpText,padText,note]=featureLabels[lang.value]
+ const rate=lang.value==='zh-Hans'?'60 帧':'60 FPS'
+ const labels=[graphics+' + '+rate,graphics,rate]
+ extras.hidden=!both
+ if(!both||!keep)sharp.checked=pad.checked=false
+ document.getElementById('sharpText').textContent=sharpText
+ document.getElementById('padText').textContent=padText
+ document.getElementById('optionNote').textContent=note
  mode.replaceChildren(...['both','render','fps'].map((v,i)=>new Option(labels[i],v)))
  mode.hidden=!both
  mode.value=both?(keep&&prev?prev:'both'):'render'
@@ -236,20 +367,20 @@ function resetOutput(){
  url=null;ready=null;current=0;statusBox.textContent=''
  save.hidden=true;save.removeAttribute('href')
 }
-mode.onchange=resetOutput
+sharp.onchange=pad.onchange=mode.onchange=resetOutput
 games.onchange=()=>{modes();resetOutput();file.disabled=!games.value}
 file.onchange=async()=>{
  const input=file.files[0]; if(!input)return
  resetOutput()
- mode.disabled=games.disabled=lang.disabled=file.disabled=true
+ sharp.disabled=pad.disabled=mode.disabled=games.disabled=lang.disabled=file.disabled=true
  try{
   const selected=profiles.find(p=>p.id===games.value)
-  const {profile,blob,ips}=await applyMode(input,selected,mode.value,fpsProfiles.find(p=>p.tid===selected.tid))
+  const {profile,blob,ips}=await applyMode(input,selected,mode.value,fpsProfiles.find(p=>p.tid===selected.tid),{sharp:sharp.checked,pad:pad.checked})
   if(ips){ipsUrl=URL.createObjectURL(ips);external.href=ipsUrl}
   url=URL.createObjectURL(blob)
-  save.href=url;save.download=profile.slug+'-'+mode.value+'.'+(/\.cci$/i.test(input.name)?'cci':'3ds')
+  save.href=url;save.download=profile.slug+'-'+mode.value+(sharp.checked?'-sharp':'')+(pad.checked?'-pad':'')+'.'+(/\.cci$/i.test(input.name)?'cci':'3ds')
   ready=profile;statusBox.textContent="✓ "+names[lang.value][profile.id];save.hidden=false;external.hidden=!ips
  }catch(e){current=e.message==='version'?7:8;statusBox.textContent=t(current)}
- finally{mode.disabled=false;games.disabled=single;lang.disabled=file.disabled=false;file.value=''}
+ finally{sharp.disabled=pad.disabled=mode.disabled=false;games.disabled=single;lang.disabled=file.disabled=false;file.value=''}
 }
 </script></html>
