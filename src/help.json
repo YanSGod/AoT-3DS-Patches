@@ -15,7 +15,7 @@
       ],
       [
         "All three games support the tested Japanese base and update programs. Text and texture translations can share the patch if the executable is unchanged. A separate update can override the ROM’s program.",
-        "Opening scenes tested on Windows with Citra Nightly 2104 diagnostic builds and Vulkan. Android, MMJ, Azahar and OpenGL remain unverified. Do not install on a real 3DS."
+        "Windows tests covered the opening on Citra Nightly 2104 with Vulkan. On Azahar 2127.1.1 with OpenGL, localized updates of CHAIN and Future Coordinates showed 30 FPS in the opening video and 60 FPS in menus. Android and MMJ remain untested. For emulators only."
       ],
       [
         "Close the emulator and back up your saves. For a patched ROM, open the untouched original. Keep the fixed copy until the original loads correctly.",
@@ -27,7 +27,7 @@
       ],
       [
         "Strong backlight can still look hazy. Unrecognized emulators may keep the original rendering path. Later missions are unverified.",
-        "Next tests cover Android IPS loading, desktop Azahar, OpenGL and later missions. Report the exact scene, emulator build, GPU, resolution and method. Do not attach games or saves."
+        "Combat timing, audio sync and calibration still need testing. Include the scene, emulator version, GPU, resolution and method in reports. Leave out games and saves."
       ]
     ],
     "sampling": "High-resolution text fix for CHAIN and Future Coordinates (base and update), and The Last Wings of Mankind (update only). It reduces seams between glyphs across languages. Use one combined IPS.",
@@ -49,7 +49,7 @@
       ],
       [
         "三作均已测试日版未更新本体和一套更新程序。只改文本和贴图、程序不变的翻译版可以共用补丁。模拟器另装的更新可能覆盖 ROM 里的程序，使用 IPS 时请以实际加载的程序为准。",
-        "已在 Windows 上用 Citra Nightly 2104 诊断版和 Vulkan 测试开场。Android、MMJ、Azahar 和 OpenGL 尚未验证。"
+        "Windows 上使用 Citra Nightly 2104 和 Vulkan 测试了开场。使用 Azahar 2127.1.1 和 OpenGL 时，CHAIN 与《未来的坐标》汉化更新版的片头采样为 30 帧，菜单为 60 帧。Android 和 MMJ 尚未验证。仅供模拟器使用。"
       ],
       [
         "退出模拟器，备份存档。如果用的是修正版 ROM，重新打开原文件即可。",
@@ -61,7 +61,7 @@
       ],
       [
         "强逆光下仍可能有雾感。修正版 ROM 遇到无法识别的模拟器，会沿用原来的绘制方式。",
-        "后续计划测试安卓 IPS 加载、电脑版 Azahar、OpenGL 和更多任务。反馈时请注明场景、模拟器版本、显卡、分辨率和补丁类型。请勿上传游戏或存档。"
+        "战斗节奏、音画同步和校准界面还需实测。反馈请附场景、模拟器版本、显卡、分辨率和补丁类型。请勿上传游戏或存档。"
       ]
     ],
     "sampling": "高分辨率下的字间切线修复适用于 CHAIN 和《未来的坐标》的本体及更新版，以及初代的更新版。各语言共用此修复。只加载一份合并 IPS。",
@@ -83,7 +83,7 @@
       ],
       [
         "三款遊戲均已測試日版初版和一組更新程式。只改文字與貼圖而程式不變的翻譯版可共用補丁。另裝的更新可能優先於 ROM 內的程式，請依實際載入的程式使用 IPS。",
-        "已在 Windows 的 Citra Nightly 2104 診斷版使用 Vulkan 測試開場。Android、MMJ、Azahar 和 OpenGL 尚未驗證。請勿安裝到 3DS 主機。"
+        "已在 Windows 上使用 Citra Nightly 2104 和 Vulkan 測試開場。使用 Azahar 2127.1.1 和 OpenGL 時，CHAIN 與《未來的座標》中文更新版的片頭取樣為 30 幀，選單為 60 幀。Android 和 MMJ 尚未驗證。僅供模擬器使用。"
       ],
       [
         "完全關閉模擬器並備份遊戲存檔。若使用修正版 ROM，請開啟保留的原始檔案，確認能正常進入遊戲後再處理修正版。",
@@ -95,7 +95,7 @@
       ],
       [
         "強烈逆光下仍可能有霧感。修正版 ROM 無法辨識模擬器時會沿用原繪製方式。後續任務尚未全面驗證。",
-        "接下來測試 Android 載入 IPS、電腦版 Azahar、OpenGL 和後續任務。回報請附場景、模擬器版本、顯示卡、解析度及修補方式，勿上傳遊戲或存檔。"
+        "戰鬥節奏、影音同步和校正介面仍待實測。回報請附場景、模擬器版本、顯示卡、解析度及修補方式。勿上傳遊戲或存檔。"
       ]
     ],
     "sampling": "高解析度下的字間切線修正適用於 CHAIN 和《未來的座標》的本體及更新版，以及初代的更新版。各語言共用此修正。只載入一份整合 IPS。",
@@ -117,7 +117,7 @@
       ],
       [
         "3 作品とも日本版の初期版と更新版各 1 種で確認。プログラムが同じなら文章や画像の翻訳版でも共用できます。別途導入した更新が優先される場合はそのプログラム用の IPS を使います。",
-        "Windows の Citra Nightly 2104 診断版と Vulkan で冒頭を確認。Android、MMJ、Azahar、OpenGL は未確認です。3DS 実機では使用しないでください。"
+        "Windows の Citra Nightly 2104 と Vulkan で冒頭を確認しました。Azahar 2127.1.1 と OpenGL では、CHAIN と「未来の座標」の中国語化した更新版で冒頭の映像は 30 FPS、メニューは 60 FPS でした。Android と MMJ は未確認です。エミュレーター専用です。"
       ],
       [
         "エミュレーターを終了し、セーブデータをバックアップします。ROM の場合は元のファイルを起動し、動作確認まで修正版を残します。",
@@ -129,7 +129,7 @@
       ],
       [
         "強い逆光ではかすみが残ります。未認識のエミュレーターでは元の描画に戻ります。後半の任務は未確認です。",
-        "今後は Android の IPS 読み込み、PC 版 Azahar、OpenGL、後半の任務を検証します。報告には場面、エミュレーターの版、GPU、解像度、適用方法を記し、ゲームやセーブは添付しないでください。"
+        "戦闘速度、音声と映像の同期、補正画面は未確認です。報告には場面、バージョン、GPU、解像度、適用方法を記し、ゲームやセーブは添付しないでください。"
       ]
     ],
     "sampling": "高解像度で文字の境目に線が出る現象を各言語で軽減します。対象は CHAIN と『未来の座標』の本体・更新版、および初代の更新版です。統合 IPS を 1 つだけ使用してください。",
@@ -151,7 +151,7 @@
       ],
       [
         "세 작품 모두 일본판 기본 프로그램과 업데이트 한 종류를 테스트했습니다. 실행 파일이 같은 번역판은 패치를 공유합니다. 별도 업데이트가 우선되면 해당 IPS를 사용하세요.",
-        "Windows Citra Nightly 2104 진단 빌드와 Vulkan으로 도입부만 확인했습니다. Android, MMJ, Azahar, OpenGL은 미검증입니다. 3DS 실기에는 설치하지 마세요."
+        "Windows의 Citra Nightly 2104와 Vulkan으로 도입부를 확인했습니다. Azahar 2127.1.1과 OpenGL에서 CHAIN과 미래의 좌표 중국어 업데이트판의 시작 영상은 30 FPS, 메뉴는 60 FPS로 측정됐습니다. Android와 MMJ는 미검증입니다. 에뮬레이터 전용입니다."
       ],
       [
         "에뮬레이터를 종료하고 저장 데이터를 백업하세요. ROM은 원본을 실행하고 정상 작동할 때까지 수정본을 보관하세요.",
@@ -163,7 +163,7 @@
       ],
       [
         "강한 역광에서 안개가 남을 수 있습니다. 미인식 환경에서는 원래 렌더링을 유지합니다. 후반 임무는 미검증입니다.",
-        "Android IPS 로딩, PC Azahar, OpenGL, 후반 임무를 테스트할 예정입니다. 장면, 버전, GPU, 해상도, 적용 방식을 알려 주세요. 게임 및 저장 파일은 첨부하지 마세요."
+        "전투 속도, 음성 동기화, 보정 화면은 추가 확인이 필요합니다. 장면, 버전, GPU, 해상도와 적용 방법을 알려 주세요. 게임과 저장 파일은 첨부하지 마세요."
       ]
     ],
     "sampling": "고해상도에서 글자 사이에 생기는 선을 줄입니다. 모든 언어에 적용되며 CHAIN과 미래의 좌표는 본편과 업데이트판, 초대작은 업데이트판만 지원합니다. 통합 IPS 하나만 사용하세요.",
@@ -185,7 +185,7 @@
       ],
       [
         "Probamos el juego base japonés y una actualización de cada título. Las traducciones con el mismo ejecutable comparten IPS. Una actualización aparte puede tener prioridad. Usa el IPS del programa activo.",
-        "Inicio probado en Windows con Citra Nightly 2104 de diagnóstico y Vulkan. Android, MMJ, Azahar y OpenGL sin verificar. No instalar en una 3DS real."
+        "Inicio probado en Windows con Citra Nightly 2104 y Vulkan. Con Azahar 2127.1.1 y OpenGL, las versiones actualizadas en chino de CHAIN y Future Coordinates marcaron 30 FPS en la introducción y 60 FPS en los menús. Android y MMJ sin probar. Solo para emuladores."
       ],
       [
         "Cierra el emulador y guarda una copia de tus partidas. Abre la ROM original y conserva la modificada hasta confirmar que funciona.",
@@ -197,7 +197,7 @@
       ],
       [
         "Puede quedar neblina a contraluz. En emuladores no reconocidos se mantiene el renderizado original. Faltan pruebas en misiones posteriores.",
-        "Probaremos IPS en Android, Azahar para PC, OpenGL y más misiones. Indica escena, versión del emulador, GPU, resolución y método. No adjuntes juegos ni partidas."
+        "Falta comprobar el combate, la sincronización de audio y la calibración. Indica escena, versión, GPU, resolución y método. No adjuntes juegos ni partidas."
       ]
     ],
     "sampling": "La corrección de las líneas entre caracteres a alta resolución funciona en todos los idiomas. Cubre CHAIN y Future Coordinates (juego base y actualización) y la primera entrega (solo actualización). Usa un único IPS combinado.",
@@ -219,7 +219,7 @@
       ],
       [
         "Testamos o jogo base japonês e uma atualização de cada título. Traduções com o mesmo executável podem usar o mesmo IPS. Uma atualização separada pode ter prioridade. Use o IPS do programa ativo.",
-        "Início testado no Windows com Citra Nightly 2104 de diagnóstico e Vulkan. Android, MMJ, Azahar e OpenGL ainda sem validação. Não instale no 3DS físico."
+        "Início testado no Windows com Citra Nightly 2104 e Vulkan. No Azahar 2127.1.1 com OpenGL, as versões atualizadas em chinês de CHAIN e Future Coordinates marcaram 30 FPS na abertura e 60 FPS nos menus. Android e MMJ ainda sem testes. Só para emuladores."
       ],
       [
         "Feche o emulador e faça backup das partidas. Abra a ROM original e guarde a cópia corrigida até confirmar o funcionamento.",
@@ -231,7 +231,7 @@
       ],
       [
         "Pode haver névoa contra a luz. Emuladores não reconhecidos mantêm a renderização original. Missões posteriores ainda sem validação.",
-        "Vamos testar IPS no Android, Azahar no PC, OpenGL e outras missões. Informe cena, versão do emulador, GPU, resolução e método. Não envie jogos nem saves."
+        "Falta verificar o combate, a sincronização do áudio e a calibração. Informe cena, versão, GPU, resolução e método. Não envie jogos nem saves."
       ]
     ],
     "sampling": "A correção das linhas entre caracteres em alta resolução vale para todos os idiomas. Abrange CHAIN e Future Coordinates (jogo base e atualização) e o primeiro jogo (somente atualização). Use um único IPS combinado.",
@@ -253,7 +253,7 @@
       ],
       [
         "Essais sur le jeu de base japonais et une mise à jour par titre. Les traductions gardant le même programme partagent l’IPS. Une mise à jour séparée peut avoir priorité. Choisissez l’IPS du programme chargé.",
-        "Début testé sous Windows avec Citra Nightly 2104 de diagnostic et Vulkan. Android, MMJ, Azahar et OpenGL restent à vérifier. Ne pas installer sur une vraie 3DS."
+        "Début testé sous Windows avec Citra Nightly 2104 et Vulkan. Sur Azahar 2127.1.1 avec OpenGL, les mises à jour en chinois de CHAIN et Future Coordinates affichaient 30 FPS en introduction et 60 FPS dans les menus. Android et MMJ restent à tester. Émulateurs uniquement."
       ],
       [
         "Fermez l’émulateur et sauvegardez vos parties ailleurs. Lancez la ROM d’origine et gardez la copie corrigée jusqu’à confirmation.",
@@ -265,7 +265,7 @@
       ],
       [
         "Un voile reste possible à contre-jour. Les émulateurs non reconnus conservent le rendu initial. Les missions suivantes restent à vérifier.",
-        "Prochains essais sur Android avec IPS, Azahar sur PC, OpenGL et les missions suivantes. Précisez scène, version, GPU, résolution et méthode sans joindre de jeu ni de sauvegarde."
+        "Le rythme des combats, la synchronisation audio et le calibrage restent à tester. Précisez la scène, la version, le GPU, la résolution et la méthode sans joindre de jeu ni de sauvegarde."
       ]
     ],
     "sampling": "La correction des traits entre les caractères en haute résolution concerne toutes les langues. Elle couvre CHAIN et Future Coordinates (jeu de base et mise à jour) et le premier jeu (mise à jour uniquement). Utilisez un seul IPS combiné.",
@@ -287,7 +287,7 @@
       ],
       [
         "Getestet wurden das japanische Grundspiel und je ein Update pro Titel. Übersetzungen mit identischem Programm nutzen dieselbe IPS. Separate Updates können Vorrang haben. Die IPS muss zum geladenen Programm passen.",
-        "Spielanfang unter Windows mit Citra Nightly 2104 (Diagnoseversion) und Vulkan getestet. Android, MMJ, Azahar und OpenGL ungeprüft. Nicht auf einem echten 3DS installieren."
+        "Spielstart unter Windows mit Citra Nightly 2104 und Vulkan getestet. Mit Azahar 2127.1.1 und OpenGL zeigten die chinesischen Update-Versionen von CHAIN und Future Coordinates 30 FPS im Intro und 60 FPS im Menü. Android und MMJ sind ungeprüft. Nur für Emulatoren."
       ],
       [
         "Emulator schließen und Spielstände sichern. Original-ROM starten und die korrigierte Kopie bis zur erfolgreichen Prüfung behalten.",
@@ -299,7 +299,7 @@
       ],
       [
         "Bei Gegenlicht bleibt eventuell ein Schleier. Unbekannte Emulatoren behalten die ursprüngliche Darstellung. Spätere Missionen sind ungeprüft.",
-        "Geplant sind Tests mit Android und IPS, Azahar am PC, OpenGL und späteren Missionen. Szene, Version, GPU, Auflösung und Methode melden. Keine Spiele oder Spielstände anhängen."
+        "Kampftempo, Tonsynchronität und Kalibrierung sind noch ungeprüft. Bitte Szene, Version, GPU, Auflösung und Methode angeben. Keine Spiele oder Spielstände anhängen."
       ]
     ],
     "sampling": "Die Korrektur für Linien zwischen Zeichen bei hoher Auflösung gilt für alle Sprachen. Sie unterstützt CHAIN und Future Coordinates (Grundspiel und Update) sowie den ersten Teil (nur Update). Verwende nur eine kombinierte IPS-Datei.",
@@ -321,7 +321,7 @@
       ],
       [
         "Testati il gioco base giapponese e un aggiornamento per titolo. Le traduzioni con lo stesso eseguibile condividono l’IPS. Un aggiornamento separato può avere priorità. Usa l’IPS del programma caricato.",
-        "Inizio provato su Windows con Citra Nightly 2104 diagnostico e Vulkan. Android, MMJ, Azahar e OpenGL da verificare. Non installare su 3DS reale."
+        "Avvio provato su Windows con Citra Nightly 2104 e Vulkan. Con Azahar 2127.1.1 e OpenGL le versioni aggiornate in cinese di CHAIN e Future Coordinates hanno mostrato 30 FPS nel filmato iniziale e 60 FPS nei menu. Android e MMJ da verificare. Solo per emulatori."
       ],
       [
         "Chiudi l’emulatore e fai una copia dei salvataggi. Avvia la ROM originale e conserva la copia modificata fino alla verifica.",
@@ -333,7 +333,7 @@
       ],
       [
         "Può restare foschia in controluce. Gli emulatori non riconosciuti mantengono la resa originale. Missioni successive da verificare.",
-        "Proveremo IPS su Android, Azahar su PC, OpenGL e altre missioni. Indica scena, versione, GPU, risoluzione e metodo senza allegare giochi o salvataggi."
+        "Restano da controllare il ritmo dei combattimenti, la sincronizzazione audio e la calibrazione. Indica scena, versione, GPU, risoluzione e metodo senza allegare giochi o salvataggi."
       ]
     ],
     "sampling": "La correzione delle linee tra caratteri ad alta risoluzione vale per tutte le lingue. Copre CHAIN e Future Coordinates (gioco base e aggiornamento) e il primo titolo (solo aggiornamento). Usa un unico IPS combinato.",
@@ -355,7 +355,7 @@
       ],
       [
         "Gim dasar Jepang dan satu pembaruan tiap judul sudah diuji. Terjemahan dengan program yang sama bisa memakai IPS yang sama. Pembaruan terpisah bisa diutamakan. Pakai IPS sesuai program yang dimuat.",
-        "Adegan awal diuji di Windows dengan Citra Nightly 2104 diagnostik dan Vulkan. Android, MMJ, Azahar dan OpenGL belum diuji. Jangan pasang di 3DS asli."
+        "Pembukaan diuji di Windows dengan Citra Nightly 2104 dan Vulkan. Di Azahar 2127.1.1 dengan OpenGL, versi pembaruan berbahasa Mandarin untuk CHAIN dan Future Coordinates menunjukkan 30 FPS pada video pembuka dan 60 FPS di menu. Android dan MMJ belum diuji. Khusus emulator."
       ],
       [
         "Tutup emulator dan cadangkan data simpanan. Buka ROM asli dan simpan salinan hasil tambalan sampai berhasil.",
@@ -367,7 +367,7 @@
       ],
       [
         "Kabut bisa tersisa saat menghadap cahaya. Emulator yang tidak dikenali memakai tampilan asli. Misi berikutnya belum diuji.",
-        "Pengujian berikutnya mencakup IPS di Android, Azahar di PC, OpenGL dan misi lanjutan. Laporkan adegan, versi, GPU, resolusi dan metode tanpa mengirim gim atau simpanan."
+        "Tempo pertarungan, sinkronisasi audio, dan kalibrasi masih perlu diuji. Cantumkan adegan, versi, GPU, resolusi, dan metode tanpa mengirim gim atau simpanan."
       ]
     ],
     "sampling": "Perbaikan garis antarhuruf pada resolusi tinggi berlaku untuk semua bahasa. Dukungan mencakup CHAIN dan Future Coordinates (gim dasar dan pembaruan) serta gim pertama (hanya pembaruan). Gunakan satu IPS gabungan.",

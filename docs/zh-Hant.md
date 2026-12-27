@@ -4,16 +4,16 @@
 
 依遊戲選擇畫面、文字、語音或幀率補丁，下載前請核對版本。
 
-## 選擇你的遊戲
+## 選擇你的遊戲 · [v1.1.0](https://github.com/YanSGod/AoT-3DS-Patches/releases/tag/v1.1.0)
 
 **僅供模擬器使用，請勿安裝至 3DS 主機。**
 
-- [進擊的巨人 ～人類最後之翼～ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Wings-3DS.zip) · `00040000000DF800` · 臉部亮塊 · 字間切線 (更新版)
+- [進擊的巨人 ～人類最後之翼～ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Wings-3DS.zip) · `00040000000DF800` · 臉部亮塊 · 字間切線 (更新版) — 新版工具會核對遊戲編號。已使用 IPS 的玩家可沿用原檔案。
 - [進擊的巨人 ～人類最後之翼～ CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Wings-CHAIN-3DS.zip) · `0004000000134500` · 臉部亮塊 · 字間切線 · 60 FPS
 - [進擊的巨人 2 ～未來的座標～ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Future-Coordinates-3DS.zip) · `00040000001AA200` · 黑畫面 · 字間切線 · 60 FPS
-- [逃出死地 ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · 音樂正常但沒有對白 · 開場 GPU 位址錯誤
+- [逃出死地 ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · 音樂正常但沒有對白 · 開場 GPU 位址錯誤 — 壓縮檔與 v1.0.0 相同，已下載的玩家無需更新。
 
-**60 FPS · Patcher.html** · 模擬速度維持 100%。 銳化與略過右滑墊校正只套用到新副本，預設關閉。
+**60 FPS · Patcher.html** · 啟用 60 幀後，播放影片時恢復原幀率。材質銳化和略過右滑墊校正可分別開啟，預設關閉。 啟動另存的遊戲副本，模擬速度設為 100%，停用外部更新和 IPS。IPS 只修正畫面。
 
 [逃出死地 · 使用指南](../AEVJ/README.md)
 
@@ -65,7 +65,7 @@
 | 進擊的巨人 ～人類最後之翼～ CHAIN | 0004000000134500 | 未更新本體 / 更新版 |
 | 進擊的巨人 2 ～未來的座標～ | 00040000001AA200 | 未更新本體 / 更新版 |
 
-- 已在 Windows 的 Citra Nightly 2104 診斷版使用 Vulkan 測試開場。Android、MMJ、Azahar 和 OpenGL 尚未驗證。請勿安裝到 3DS 主機。
+- 已在 Windows 上使用 Citra Nightly 2104 和 Vulkan 測試開場。使用 Azahar 2127.1.1 和 OpenGL 時，CHAIN 與《未來的座標》中文更新版的片頭取樣為 30 幀，選單為 60 幀。Android 和 MMJ 尚未驗證。僅供模擬器使用。
 
 <a name="recovery"></a>
 
@@ -88,6 +88,6 @@
 ## 已知問題與開發計畫
 
 - 強烈逆光下仍可能有霧感。修正版 ROM 無法辨識模擬器時會沿用原繪製方式。後續任務尚未全面驗證。
-- 接下來測試 Android 載入 IPS、電腦版 Azahar、OpenGL 和後續任務。回報請附場景、模擬器版本、顯示卡、解析度及修補方式，勿上傳遊戲或存檔。
+- 戰鬥節奏、影音同步和校正介面仍待實測。回報請附場景、模擬器版本、顯示卡、解析度及修補方式。勿上傳遊戲或存檔。
 
 [回報問題](https://github.com/YanSGod/AoT-3DS-Patches/issues/new/choose)

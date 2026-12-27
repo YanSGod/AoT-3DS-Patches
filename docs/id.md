@@ -4,16 +4,16 @@
 
 Grafis, teks, suara, dan laju bingkai. Periksa gim dan versinya.
 
-## Pilih gim
+## Pilih gim · [v1.1.0](https://github.com/YanSGod/AoT-3DS-Patches/releases/tag/v1.1.0)
 
 **Khusus emulator. Jangan pasang di konsol 3DS.**
 
-- [Shingeki no Kyojin: Jinrui Saigo no Tsubasa ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Wings-3DS.zip) · `00040000000DF800` · Bercak terang pada wajah · Garis antarkarakter (Pembaruan)
+- [Shingeki no Kyojin: Jinrui Saigo no Tsubasa ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Wings-3DS.zip) · `00040000000DF800` · Bercak terang pada wajah · Garis antarkarakter (Pembaruan) — Alat kini memeriksa ID gim. Berkas IPS lama tetap dapat digunakan.
 - [Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Wings-CHAIN-3DS.zip) · `0004000000134500` · Bercak terang pada wajah · Garis antarkarakter · 60 FPS
 - [Attack on Titan 2: Future Coordinates ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Future-Coordinates-3DS.zip) · `00040000001AA200` · Layar hitam · Garis antarkarakter · 60 FPS
-- [Escape from Certain Death ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · Dialog dan peringatan GPU saat mulai
+- [Escape from Certain Death ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · Dialog dan peringatan GPU saat mulai — ZIP ini sama dengan v1.0.0. Tidak perlu mengunduh lagi.
 
-**60 FPS · Patcher.html** · Kecepatan 100%. Opsi tambahan hanya berlaku pada salinan.
+**60 FPS · Patcher.html** · Video tetap diputar dengan laju asli dalam mode 60 FPS. Penajaman tekstur dan opsi melewati kalibrasi Circle Pad Pro dinonaktifkan secara bawaan. Jalankan salinan pada kecepatan 100% tanpa pembaruan eksternal atau IPS. IPS hanya memperbaiki grafis.
 
 [Escape from Certain Death · Panduan](../AEVJ/README.md)
 
@@ -65,7 +65,7 @@ Tutup emulator dan simpan satu IPS sebagai code.ips di folder pengguna. Jangan g
 | Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN | 0004000000134500 | Gim dasar / Pembaruan |
 | Attack on Titan 2: Future Coordinates | 00040000001AA200 | Gim dasar / Pembaruan |
 
-- Adegan awal diuji di Windows dengan Citra Nightly 2104 diagnostik dan Vulkan. Android, MMJ, Azahar dan OpenGL belum diuji. Jangan pasang di 3DS asli.
+- Pembukaan diuji di Windows dengan Citra Nightly 2104 dan Vulkan. Di Azahar 2127.1.1 dengan OpenGL, versi pembaruan berbahasa Mandarin untuk CHAIN dan Future Coordinates menunjukkan 30 FPS pada video pembuka dan 60 FPS di menu. Android dan MMJ belum diuji. Khusus emulator.
 
 <a name="recovery"></a>
 
@@ -88,6 +88,6 @@ Tutup emulator dan simpan satu IPS sebagai code.ips di folder pengguna. Jangan g
 ## Masalah dan rencana pengembangan
 
 - Kabut bisa tersisa saat menghadap cahaya. Emulator yang tidak dikenali memakai tampilan asli. Misi berikutnya belum diuji.
-- Pengujian berikutnya mencakup IPS di Android, Azahar di PC, OpenGL dan misi lanjutan. Laporkan adegan, versi, GPU, resolusi dan metode tanpa mengirim gim atau simpanan.
+- Tempo pertarungan, sinkronisasi audio, dan kalibrasi masih perlu diuji. Cantumkan adegan, versi, GPU, resolusi, dan metode tanpa mengirim gim atau simpanan.
 
 [Laporkan masalah](https://github.com/YanSGod/AoT-3DS-Patches/issues/new/choose)

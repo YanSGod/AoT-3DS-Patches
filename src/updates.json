@@ -1,0 +1,57 @@
+{
+  "en": {
+    "wings": "The patcher now checks the game ID. Existing IPS files still work.",
+    "fps": "Videos keep their original timing in 60 FPS mode. Sharper textures and skipping Circle Pad Pro calibration are optional and off by default.",
+    "aevj": "Same ZIP as v1.0.0. If you already have it, keep using it."
+  },
+  "zh-Hans": {
+    "wings": "新版工具会核对游戏编号。已经使用 IPS 的玩家可以沿用原文件。",
+    "fps": "开启 60 帧后，视频仍按原帧率播放。纹理锐化和跳过右滑垫校准默认关闭。",
+    "aevj": "与 v1.0.0 的压缩包相同，已下载的玩家无需更新。"
+  },
+  "zh-Hant": {
+    "wings": "新版工具會核對遊戲編號。已使用 IPS 的玩家可沿用原檔案。",
+    "fps": "啟用 60 幀後，播放影片時恢復原幀率。材質銳化和略過右滑墊校正可分別開啟，預設關閉。",
+    "aevj": "壓縮檔與 v1.0.0 相同，已下載的玩家無需更新。"
+  },
+  "ja": {
+    "wings": "適用前にゲーム ID を確認します。既存の IPS は引き続き使えます。",
+    "fps": "60 FPS 設定でもムービーは元の速度で再生します。テクスチャの鮮鋭化と拡張スライドパッドの補正スキップは初期設定でオフです。",
+    "aevj": "v1.0.0 と同じ ZIP です。再ダウンロードは不要です。"
+  },
+  "ko": {
+    "wings": "적용 전에 게임 ID를 확인합니다. 기존 IPS 파일은 계속 사용할 수 있습니다.",
+    "fps": "60 FPS 모드에서도 영상은 원래 속도로 재생됩니다. 텍스처 선명화와 확장 슬라이드 패드 보정 건너뛰기는 기본적으로 꺼져 있습니다.",
+    "aevj": "v1.0.0과 동일한 ZIP입니다. 다시 받을 필요가 없습니다."
+  },
+  "es": {
+    "wings": "La herramienta comprueba el ID del juego. Los IPS existentes siguen siendo válidos.",
+    "fps": "Los vídeos conservan su ritmo original en el modo de 60 FPS. La nitidez de texturas y la opción de omitir la calibración del botón deslizante Pro están desactivadas por defecto.",
+    "aevj": "Es el mismo ZIP de v1.0.0. No hace falta descargarlo de nuevo."
+  },
+  "pt-BR": {
+    "wings": "A ferramenta confere o ID do jogo. Os arquivos IPS existentes continuam válidos.",
+    "fps": "Os vídeos mantêm o ritmo original no modo de 60 FPS. A nitidez das texturas e a opção de pular a calibração do Circle Pad Pro vêm desativadas.",
+    "aevj": "O ZIP é o mesmo da v1.0.0. Não é necessário baixar de novo."
+  },
+  "fr": {
+    "wings": "L’outil vérifie désormais l’identifiant du jeu. Les fichiers IPS existants restent valables.",
+    "fps": "Les vidéos gardent leur cadence d’origine en mode 60 FPS. La netteté des textures et le saut du calibrage du pad circulaire Pro sont désactivés par défaut.",
+    "aevj": "Le ZIP est identique à celui de la v1.0.0. Inutile de le télécharger à nouveau."
+  },
+  "de": {
+    "wings": "Das Tool prüft jetzt die Spiel-ID. Vorhandene IPS-Dateien bleiben gültig.",
+    "fps": "Videos behalten im 60-FPS-Modus ihre ursprüngliche Bildrate. Texturschärfung und das Überspringen der Schiebepad-Pro-Kalibrierung sind standardmäßig aus.",
+    "aevj": "Die ZIP-Datei ist identisch mit v1.0.0. Ein erneuter Download ist unnötig."
+  },
+  "it": {
+    "wings": "Lo strumento verifica ora l’ID del gioco. I file IPS esistenti restano validi.",
+    "fps": "I filmati mantengono la frequenza originale anche a 60 FPS. La nitidezza delle texture e il salto della calibrazione del Pad scorrevole Pro sono disattivati di default.",
+    "aevj": "Lo ZIP è identico a quello della v1.0.0. Non occorre scaricarlo di nuovo."
+  },
+  "id": {
+    "wings": "Alat kini memeriksa ID gim. Berkas IPS lama tetap dapat digunakan.",
+    "fps": "Video tetap diputar dengan laju asli dalam mode 60 FPS. Penajaman tekstur dan opsi melewati kalibrasi Circle Pad Pro dinonaktifkan secara bawaan.",
+    "aevj": "ZIP ini sama dengan v1.0.0. Tidak perlu mengunduh lagi."
+  }
+}

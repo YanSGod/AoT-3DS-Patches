@@ -1,8 +1,36 @@
 # 进击的巨人 3DS 系列模拟器补丁
 
-[English](README.md)
+[English](README.md) · [按游戏选补丁](https://yansgod.github.io/AoT-3DS-Patches/?lang=zh-Hans) · [v1.1.0 更新说明](https://github.com/YanSGod/AoT-3DS-Patches/releases/tag/v1.1.0)
 
 修复角色模型缺失、城镇黑屏、面部亮块和对白缺失。《人类最后之翼 CHAIN》和《未来的坐标》支持一键开启渲染修复与 60 帧。
+
+## 下载与使用
+
+| 作品 | 修复内容 | v1.1.0 |
+|---|---|--- |
+| 人类最后之翼 | 面部亮块，更新版另修复字间切线 | [下载 ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Wings-3DS.zip) |
+| 人类最后之翼 CHAIN | 面部亮块、字间切线、60 帧 | [下载 ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Wings-CHAIN-3DS.zip) |
+| 未来的坐标 | 模型缺失、黑屏、字间切线、60 帧 | [下载 ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Future-Coordinates-3DS.zip) |
+| 逃出死地 | 对白缺失、启动时图形地址报错 | [下载 ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Escape-from-Certain-Death-3DS.zip) |
+
+**从 v1.0.0 升级**　CHAIN 和《未来的坐标》的 60 帧用户请用未打补丁的原文件重新生成副本。初代《人类最后之翼》新增游戏编号检查。已有的 IPS 和《逃出死地》补丁均可沿用。
+
+仅供模拟器使用。请先备份存档和补丁。
+
+### 选择补丁
+
+下载对应游戏的正式版。CHAIN 和《未来的坐标》打开 **Patcher.html** 默认同时应用两项，也可选「仅渲染修复」或「仅 60 帧」。含 60 帧时启动新副本，模拟速度设为 100%，停用外部更新和 IPS。IPS 只修复画面。
+
+**v1.1.0 · CHAIN 和《未来的坐标》**　60 帧模式在游戏使用视频转换服务时恢复原版等待，两处更新入口读取主循环步长。另有两个可选项，默认关闭。
+
+- **纹理锐化**　优先使用最高细节贴图，远景可能闪烁。对比后再决定是否保留。
+- **跳过右滑垫校准**　在识别到支持的模拟器时返回取消，保留其他操作。检测失败时仍启动原校准流程。
+
+这两项只写入游戏副本。导出 IPS 时请取消勾选并选择渲染修复。已核对两作本体和更新程序的代码，两作汉化更新版在 Azahar 2127.1.1 上的开场片采样为 30 帧，菜单采样为 60 帧。CHAIN 一次空档启动时失去窗口，换新空档和测试存档复查都到达标题画面。战斗时序、音画同步和校准界面仍待实测。
+
+使用已解密、程序未压缩的 .3ds 或 .cci 文件。恢复原帧率时直接打开原文件。
+
+《逃出死地》打开 AEVJ.html，选择游戏文件，把生成的压缩包解压到 `load/mods/`。生成包包含游戏语音，请勿分享。
 
 ## 修复前后
 
@@ -26,31 +54,7 @@
 
 ![5×](docs/glyphs.png)
 
-## 下载与使用
-
-[打开补丁下载页](https://yansgod.github.io/AoT-3DS-Patches/?lang=zh-Hans)
-
-| 作品 | 修复内容 | 正式版 |
-|---|---|--- |
-| 人类最后之翼 | 面部亮块，更新版另修复字间切线 | [下载](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Wings-3DS.zip) |
-| 人类最后之翼 CHAIN | 面部亮块、字间切线 | [下载](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Wings-CHAIN-3DS.zip) |
-| 未来的坐标 | 模型缺失、黑屏、字间切线 | [下载](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Future-Coordinates-3DS.zip) |
-| 逃出死地 | 对白缺失、启动时图形地址报错 | [下载](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Escape-from-Certain-Death-3DS.zip) |
-
-### 选择补丁
-
-下载对应游戏的正式版。CHAIN 和《未来的坐标》打开 **Patcher.html** 默认同时应用两项，也可选「仅渲染修复」或「仅 60 帧」。含 60 帧时启动新副本，模拟速度设为 100%，停用外部更新和 IPS。IPS 只修复画面。
-
-**v1.1.0 · CHAIN 和《未来的坐标》**　60 帧模式在游戏使用视频转换服务时恢复原版等待，两处更新入口读取主循环步长。另有两个可选项，默认关闭。
-
-- **纹理锐化**　优先使用最高细节贴图，远景可能闪烁。对比后再决定是否保留。
-- **跳过右滑垫校准**　在识别到支持的模拟器时返回取消，保留其他操作。检测失败时仍启动原校准流程。
-
-这两项只写入游戏副本。导出 IPS 时请取消勾选并选择渲染修复。已核对两作本体和更新程序的代码，两作汉化更新版在 Azahar 2127.1.1 上的开场片采样为 30 帧，菜单采样为 60 帧。CHAIN 一次空档启动时失去窗口，换新空档和测试存档复查都到达标题画面。战斗时序、音画同步和校准界面仍待实测。
-
-使用已解密、程序未压缩的 .3ds 或 .cci 文件。恢复原帧率时直接打开原文件。
-
-《逃出死地》打开 AEVJ.html，选择游戏文件，把生成的压缩包解压到 `load/mods/`。生成包包含游戏语音，请勿分享。
+### 《逃出死地》开场测试
 
 <details><summary>开场回放日志与解码说明</summary>
 

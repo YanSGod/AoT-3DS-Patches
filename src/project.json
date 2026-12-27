@@ -3,66 +3,66 @@
     "Attack on Titan · 3DS Patches",
     "Graphics, text, dialogue and frame rate. Choose your game and check the edition before downloading.",
     "Graphics & text",
-    "Keep emulator speed at 100%. Extra options apply to the saved copy only."
+    "Run the saved copy at 100% speed with external updates and IPS disabled. IPS only fixes graphics."
   ],
   "zh-Hans": [
     "进击的巨人 3DS 补丁",
-    "选择游戏，下载对应的修复或帧率补丁。",
+    "查看修复前后对比，按游戏选择模拟器补丁。",
     "画面与文字",
-    "模拟速度保持 100%。 锐化和跳过右滑垫校准仅适用于新副本，默认关闭。"
+    "启动另存的游戏副本，模拟速度设为 100%，停用外部更新和 IPS。IPS 只修复画面。"
   ],
   "zh-Hant": [
     "進擊的巨人 3DS 系列模擬器補丁",
     "依遊戲選擇畫面、文字、語音或幀率補丁，下載前請核對版本。",
     "畫面與文字",
-    "模擬速度維持 100%。 銳化與略過右滑墊校正只套用到新副本，預設關閉。"
+    "啟動另存的遊戲副本，模擬速度設為 100%，停用外部更新和 IPS。IPS 只修正畫面。"
   ],
   "ja": [
     "進撃の巨人 3DS エミュレーター用パッチ",
     "描画・文字・音声・フレームレート。ゲームとバージョンを確認してください。",
     "描画と文字",
-    "速度は 100% に設定してください。 追加設定はコピーにのみ適用されます。"
+    "更新データと IPS を無効にし、保存したコピーを速度 100% で起動してください。IPS は描画修正のみです。"
   ],
   "ko": [
     "Attack on Titan · 3DS 에뮬레이터 패치",
     "그래픽, 글자, 음성 및 프레임 속도 패치입니다. 게임과 버전을 확인하세요.",
     "그래픽 및 글자",
-    "속도는 100%로 설정하세요. 추가 옵션은 복사본에만 적용됩니다."
+    "외부 업데이트와 IPS를 끄고 저장한 사본을 속도 100%로 실행하세요. IPS는 그래픽만 수정합니다."
   ],
   "es": [
     "Attack on Titan · Parches para emuladores 3DS",
     "Gráficos, texto, voces y fluidez. Comprueba el juego y la versión.",
     "Gráficos y texto",
-    "Velocidad al 100 %. Las opciones adicionales solo se aplican a la copia."
+    "Ejecuta la copia al 100 % sin actualizaciones externas ni IPS. Los IPS solo corrigen los gráficos."
   ],
   "pt-BR": [
     "Attack on Titan · Patches para emuladores de 3DS",
     "Gráficos, texto, vozes e taxa de quadros. Confira o jogo e a versão.",
     "Gráficos e texto",
-    "Velocidade de 100%. As opções extras valem só para a cópia."
+    "Execute a cópia a 100% sem atualizações externas nem IPS. O IPS só corrige os gráficos."
   ],
   "fr": [
     "Attack on Titan · Correctifs pour émulateurs 3DS",
     "Graphismes, texte, voix et fluidité. Vérifiez le jeu et sa version.",
     "Graphismes et texte",
-    "Vitesse à 100 %. Les options supplémentaires ne concernent que la copie."
+    "Lancez la copie à 100 % sans mise à jour externe ni IPS. Les IPS corrigent uniquement les graphismes."
   ],
   "de": [
     "Attack on Titan · Patches für 3DS-Emulatoren",
     "Grafik, Text, Sprachausgabe und Bildrate. Spiel und Version prüfen.",
     "Grafik und Text",
-    "Geschwindigkeit auf 100 %. Zusatzoptionen gelten nur für die Kopie."
+    "Die Kopie bei 100 % ohne externe Updates oder IPS starten. IPS korrigiert nur die Grafik."
   ],
   "it": [
     "Attack on Titan · Patch per emulatori 3DS",
     "Grafica, testo, voci e frequenza dei fotogrammi. Verifica gioco e versione.",
     "Grafica e testo",
-    "Velocità al 100%. Le opzioni aggiuntive valgono solo per la copia."
+    "Avvia la copia al 100% senza aggiornamenti esterni o IPS. I file IPS correggono solo la grafica."
   ],
   "id": [
     "Attack on Titan · Patch emulator 3DS",
     "Grafis, teks, suara, dan laju bingkai. Periksa gim dan versinya.",
     "Grafis dan teks",
-    "Kecepatan 100%. Opsi tambahan hanya berlaku pada salinan."
+    "Jalankan salinan pada kecepatan 100% tanpa pembaruan eksternal atau IPS. IPS hanya memperbaiki grafis."
   ]
 }

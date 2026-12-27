@@ -4,16 +4,16 @@
 
 Grafik, Text, Sprachausgabe und Bildrate. Spiel und Version prüfen.
 
-## Spiel auswählen
+## Spiel auswählen · [v1.1.0](https://github.com/YanSGod/AoT-3DS-Patches/releases/tag/v1.1.0)
 
 **Nur für Emulatoren. Nicht auf einem 3DS installieren.**
 
-- [Attack on Titan: The Last Wings of Mankind ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Wings-3DS.zip) · `00040000000DF800` · Helle Flecken im Gesicht · Linien zwischen Zeichen (Update)
+- [Attack on Titan: The Last Wings of Mankind ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Wings-3DS.zip) · `00040000000DF800` · Helle Flecken im Gesicht · Linien zwischen Zeichen (Update) — Das Tool prüft jetzt die Spiel-ID. Vorhandene IPS-Dateien bleiben gültig.
 - [Attack on Titan: The Last Wings of Mankind CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Wings-CHAIN-3DS.zip) · `0004000000134500` · Helle Flecken im Gesicht · Linien zwischen Zeichen · 60 FPS
 - [Attack on Titan 2: Future Coordinates ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Future-Coordinates-3DS.zip) · `00040000001AA200` · Schwarzer Bildschirm · Linien zwischen Zeichen · 60 FPS
-- [Escape from Certain Death ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · Sprachausgabe und GPU-Warnungen beim Start
+- [Escape from Certain Death ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · Sprachausgabe und GPU-Warnungen beim Start — Die ZIP-Datei ist identisch mit v1.0.0. Ein erneuter Download ist unnötig.
 
-**60 FPS · Patcher.html** · Geschwindigkeit auf 100 %. Zusatzoptionen gelten nur für die Kopie.
+**60 FPS · Patcher.html** · Videos behalten im 60-FPS-Modus ihre ursprüngliche Bildrate. Texturschärfung und das Überspringen der Schiebepad-Pro-Kalibrierung sind standardmäßig aus. Die Kopie bei 100 % ohne externe Updates oder IPS starten. IPS korrigiert nur die Grafik.
 
 [Escape from Certain Death · Anleitung](../AEVJ/README.md)
 
@@ -65,7 +65,7 @@ Emulator schließen und eine IPS-Datei als code.ips im Benutzerordner ablegen. N
 | Attack on Titan: The Last Wings of Mankind CHAIN | 0004000000134500 | Grundspiel / Update |
 | Attack on Titan 2: Future Coordinates | 00040000001AA200 | Grundspiel / Update |
 
-- Spielanfang unter Windows mit Citra Nightly 2104 (Diagnoseversion) und Vulkan getestet. Android, MMJ, Azahar und OpenGL ungeprüft. Nicht auf einem echten 3DS installieren.
+- Spielstart unter Windows mit Citra Nightly 2104 und Vulkan getestet. Mit Azahar 2127.1.1 und OpenGL zeigten die chinesischen Update-Versionen von CHAIN und Future Coordinates 30 FPS im Intro und 60 FPS im Menü. Android und MMJ sind ungeprüft. Nur für Emulatoren.
 
 <a name="recovery"></a>
 
@@ -88,6 +88,6 @@ Emulator schließen und eine IPS-Datei als code.ips im Benutzerordner ablegen. N
 ## Bekannte Probleme und Ausblick
 
 - Bei Gegenlicht bleibt eventuell ein Schleier. Unbekannte Emulatoren behalten die ursprüngliche Darstellung. Spätere Missionen sind ungeprüft.
-- Geplant sind Tests mit Android und IPS, Azahar am PC, OpenGL und späteren Missionen. Szene, Version, GPU, Auflösung und Methode melden. Keine Spiele oder Spielstände anhängen.
+- Kampftempo, Tonsynchronität und Kalibrierung sind noch ungeprüft. Bitte Szene, Version, GPU, Auflösung und Methode angeben. Keine Spiele oder Spielstände anhängen.
 
 [Fehler melden](https://github.com/YanSGod/AoT-3DS-Patches/issues/new/choose)

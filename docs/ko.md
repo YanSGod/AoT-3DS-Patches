@@ -4,16 +4,16 @@
 
 그래픽, 글자, 음성 및 프레임 속도 패치입니다. 게임과 버전을 확인하세요.
 
-## 게임 선택
+## 게임 선택 · [v1.1.0](https://github.com/YanSGod/AoT-3DS-Patches/releases/tag/v1.1.0)
 
 **에뮬레이터 전용이며 3DS 실기에서는 사용하지 마세요.**
 
-- [진격의 거인 ~인류 최후의 날개~ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Wings-3DS.zip) · `00040000000DF800` · 얼굴의 밝은 얼룩 · 글자 사이 세로줄 (업데이트 후)
+- [진격의 거인 ~인류 최후의 날개~ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Wings-3DS.zip) · `00040000000DF800` · 얼굴의 밝은 얼룩 · 글자 사이 세로줄 (업데이트 후) — 적용 전에 게임 ID를 확인합니다. 기존 IPS 파일은 계속 사용할 수 있습니다.
 - [진격의 거인 ~인류 최후의 날개~ CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Wings-CHAIN-3DS.zip) · `0004000000134500` · 얼굴의 밝은 얼룩 · 글자 사이 세로줄 · 60 FPS
 - [진격의 거인 2 ~미래의 좌표~ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Future-Coordinates-3DS.zip) · `00040000001AA200` · 검은 화면 · 글자 사이 세로줄 · 60 FPS
-- [Escape from Certain Death ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · 대사 누락 및 시작 시 GPU 오류
+- [Escape from Certain Death ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · 대사 누락 및 시작 시 GPU 오류 — v1.0.0과 동일한 ZIP입니다. 다시 받을 필요가 없습니다.
 
-**60 FPS · Patcher.html** · 속도는 100%로 설정하세요. 추가 옵션은 복사본에만 적용됩니다.
+**60 FPS · Patcher.html** · 60 FPS 모드에서도 영상은 원래 속도로 재생됩니다. 텍스처 선명화와 확장 슬라이드 패드 보정 건너뛰기는 기본적으로 꺼져 있습니다. 외부 업데이트와 IPS를 끄고 저장한 사본을 속도 100%로 실행하세요. IPS는 그래픽만 수정합니다.
 
 [Escape from Certain Death · 사용법](../AEVJ/README.md)
 
@@ -65,7 +65,7 @@
 | 진격의 거인 ~인류 최후의 날개~ CHAIN | 0004000000134500 | 업데이트 전 / 업데이트 후 |
 | 진격의 거인 2 ~미래의 좌표~ | 00040000001AA200 | 업데이트 전 / 업데이트 후 |
 
-- Windows Citra Nightly 2104 진단 빌드와 Vulkan으로 도입부만 확인했습니다. Android, MMJ, Azahar, OpenGL은 미검증입니다. 3DS 실기에는 설치하지 마세요.
+- Windows의 Citra Nightly 2104와 Vulkan으로 도입부를 확인했습니다. Azahar 2127.1.1과 OpenGL에서 CHAIN과 미래의 좌표 중국어 업데이트판의 시작 영상은 30 FPS, 메뉴는 60 FPS로 측정됐습니다. Android와 MMJ는 미검증입니다. 에뮬레이터 전용입니다.
 
 <a name="recovery"></a>
 
@@ -88,6 +88,6 @@
 ## 알려진 문제와 개발 계획
 
 - 강한 역광에서 안개가 남을 수 있습니다. 미인식 환경에서는 원래 렌더링을 유지합니다. 후반 임무는 미검증입니다.
-- Android IPS 로딩, PC Azahar, OpenGL, 후반 임무를 테스트할 예정입니다. 장면, 버전, GPU, 해상도, 적용 방식을 알려 주세요. 게임 및 저장 파일은 첨부하지 마세요.
+- 전투 속도, 음성 동기화, 보정 화면은 추가 확인이 필요합니다. 장면, 버전, GPU, 해상도와 적용 방법을 알려 주세요. 게임과 저장 파일은 첨부하지 마세요.
 
 [문제 신고](https://github.com/YanSGod/AoT-3DS-Patches/issues/new/choose)

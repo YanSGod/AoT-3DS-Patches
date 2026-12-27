@@ -4,16 +4,16 @@
 
 Gráficos, texto, vozes e taxa de quadros. Confira o jogo e a versão.
 
-## Escolha o jogo
+## Escolha o jogo · [v1.1.0](https://github.com/YanSGod/AoT-3DS-Patches/releases/tag/v1.1.0)
 
 **Uso exclusivo em emuladores. Não instale no console 3DS.**
 
-- [Attack on Titan: Last Wings of Humanity ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Wings-3DS.zip) · `00040000000DF800` · Manchas no rosto · Linhas entre letras (Atualização)
+- [Attack on Titan: Last Wings of Humanity ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Wings-3DS.zip) · `00040000000DF800` · Manchas no rosto · Linhas entre letras (Atualização) — A ferramenta confere o ID do jogo. Os arquivos IPS existentes continuam válidos.
 - [Attack on Titan: Last Wings of Humanity CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Wings-CHAIN-3DS.zip) · `0004000000134500` · Manchas no rosto · Linhas entre letras · 60 FPS
 - [Attack on Titan 2: Future Coordinates ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Future-Coordinates-3DS.zip) · `00040000001AA200` · Tela preta · Linhas entre letras · 60 FPS
-- [Escape from Certain Death ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · Vozes e avisos de GPU ao iniciar
+- [Escape from Certain Death ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · Vozes e avisos de GPU ao iniciar — O ZIP é o mesmo da v1.0.0. Não é necessário baixar de novo.
 
-**60 FPS · Patcher.html** · Velocidade de 100%. As opções extras valem só para a cópia.
+**60 FPS · Patcher.html** · Os vídeos mantêm o ritmo original no modo de 60 FPS. A nitidez das texturas e a opção de pular a calibração do Circle Pad Pro vêm desativadas. Execute a cópia a 100% sem atualizações externas nem IPS. O IPS só corrige os gráficos.
 
 [Escape from Certain Death · Guia](../AEVJ/README.md)
 
@@ -65,7 +65,7 @@ Feche o emulador e coloque um IPS como code.ips na pasta do usuário. Não combi
 | Attack on Titan: Last Wings of Humanity CHAIN | 0004000000134500 | Jogo base / Atualização |
 | Attack on Titan 2: Future Coordinates | 00040000001AA200 | Jogo base / Atualização |
 
-- Início testado no Windows com Citra Nightly 2104 de diagnóstico e Vulkan. Android, MMJ, Azahar e OpenGL ainda sem validação. Não instale no 3DS físico.
+- Início testado no Windows com Citra Nightly 2104 e Vulkan. No Azahar 2127.1.1 com OpenGL, as versões atualizadas em chinês de CHAIN e Future Coordinates marcaram 30 FPS na abertura e 60 FPS nos menus. Android e MMJ ainda sem testes. Só para emuladores.
 
 <a name="recovery"></a>
 
@@ -88,6 +88,6 @@ Feche o emulador e coloque um IPS como code.ips na pasta do usuário. Não combi
 ## Problemas conhecidos e planos
 
 - Pode haver névoa contra a luz. Emuladores não reconhecidos mantêm a renderização original. Missões posteriores ainda sem validação.
-- Vamos testar IPS no Android, Azahar no PC, OpenGL e outras missões. Informe cena, versão do emulador, GPU, resolução e método. Não envie jogos nem saves.
+- Falta verificar o combate, a sincronização do áudio e a calibração. Informe cena, versão, GPU, resolução e método. Não envie jogos nem saves.
 
 [Relatar erro](https://github.com/YanSGod/AoT-3DS-Patches/issues/new/choose)

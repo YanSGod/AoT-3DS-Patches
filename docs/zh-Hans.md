@@ -2,18 +2,18 @@
 
 # 进击的巨人 3DS 补丁
 
-选择游戏，下载对应的修复或帧率补丁。
+查看修复前后对比，按游戏选择模拟器补丁。
 
-## 选择你的游戏
+## 选择你的游戏 · [v1.1.0](https://github.com/YanSGod/AoT-3DS-Patches/releases/tag/v1.1.0)
 
 **仅供模拟器使用，请勿安装到 3DS 实机。**
 
-- [进击的巨人 ～人类最后之翼～ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Wings-3DS.zip) · `00040000000DF800` · 面部亮块 · 字间切线 (更新版)
+- [进击的巨人 ～人类最后之翼～ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Wings-3DS.zip) · `00040000000DF800` · 面部亮块 · 字间切线 (更新版) — 新版工具会核对游戏编号。已经使用 IPS 的玩家可以沿用原文件。
 - [进击的巨人 ～人类最后之翼～ CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Wings-CHAIN-3DS.zip) · `0004000000134500` · 面部亮块 · 字间切线 · 60 FPS
 - [进击的巨人 2 ～未来的坐标～ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Future-Coordinates-3DS.zip) · `00040000001AA200` · 黑屏 · 字间切线 · 60 FPS
-- [逃出死地 ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · 音乐正常但没有对白 · 开场 GPU 地址报错
+- [逃出死地 ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · 音乐正常但没有对白 · 开场 GPU 地址报错 — 与 v1.0.0 的压缩包相同，已下载的玩家无需更新。
 
-**60 FPS · Patcher.html** · 模拟速度保持 100%。 锐化和跳过右滑垫校准仅适用于新副本，默认关闭。
+**60 FPS · Patcher.html** · 开启 60 帧后，视频仍按原帧率播放。纹理锐化和跳过右滑垫校准默认关闭。 启动另存的游戏副本，模拟速度设为 100%，停用外部更新和 IPS。IPS 只修复画面。
 
 [逃出死地 · 使用指南](../AEVJ/README.md)
 
@@ -65,7 +65,7 @@
 | 进击的巨人 ～人类最后之翼～ CHAIN | 0004000000134500 | 未更新本体 / 更新版 |
 | 进击的巨人 2 ～未来的坐标～ | 00040000001AA200 | 未更新本体 / 更新版 |
 
-- 已在 Windows 上用 Citra Nightly 2104 诊断版和 Vulkan 测试开场。Android、MMJ、Azahar 和 OpenGL 尚未验证。
+- Windows 上使用 Citra Nightly 2104 和 Vulkan 测试了开场。使用 Azahar 2127.1.1 和 OpenGL 时，CHAIN 与《未来的坐标》汉化更新版的片头采样为 30 帧，菜单为 60 帧。Android 和 MMJ 尚未验证。仅供模拟器使用。
 
 <a name="recovery"></a>
 
@@ -88,6 +88,6 @@
 ## 已知问题与后续计划
 
 - 强逆光下仍可能有雾感。修正版 ROM 遇到无法识别的模拟器，会沿用原来的绘制方式。
-- 后续计划测试安卓 IPS 加载、电脑版 Azahar、OpenGL 和更多任务。反馈时请注明场景、模拟器版本、显卡、分辨率和补丁类型。请勿上传游戏或存档。
+- 战斗节奏、音画同步和校准界面还需实测。反馈请附场景、模拟器版本、显卡、分辨率和补丁类型。请勿上传游戏或存档。
 
 [反馈问题](https://github.com/YanSGod/AoT-3DS-Patches/issues/new/choose)

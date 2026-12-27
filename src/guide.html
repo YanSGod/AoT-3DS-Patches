@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Attack on Titan · 3DS Patches</title>
+<meta name="description" content="__VERSION__ · Choose your Attack on Titan 3DS game, compare emulator fixes and download the offline patcher. Includes 60 FPS for CHAIN and Future Coordinates.">
+<meta name="theme-color" content="#101014">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f0e6;color:#1d2c2c;font:16px/1.65 system-ui,sans-serif;overflow-wrap:anywhere}header,main,footer{max-width:1140px;margin:auto;padding:0 26px}header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{padding-block:15px}header b{letter-spacing:.09em}header b:before{content:'◈';margin-right:10px;color:#af3927}a{color:#903321;text-underline-offset:4px}select,button{font:inherit;color:inherit;cursor:pointer}select{padding:5px 12px;border:1px solid #baae98;background:none}figure{margin:0;background:#17252a url(site-wings.png) center center/cover no-repeat;color:#fff5dc}figure div{max-width:1140px;margin:auto;padding:52px 26px}h1,h2,h3{font-family:Georgia,"Songti SC","SimSun",serif;line-height:1.25}h1{font-size:clamp(36px,4.1vw,62px);margin:0 0 14px;max-width:58%;text-shadow:0 1px 6px #122}figure p{max-width:48%;margin:0;color:#eee3cf}main{padding-block:32px}.line{border-bottom:2px solid #273533;padding-bottom:15px;margin-bottom:23px}.line h2{margin:0;font-size:24px}.line span{font-size:14px;color:#863b2a}.desk{display:grid;grid-template-columns:34% 1fr;gap:4%}button{display:flex;text-align:left;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid #cec5b4;padding:20px 14px;gap:16px;font-weight:650}button i{font:italic 20px Georgia;color:#a33d2b}button[aria-pressed=true]{background:#1b3031;color:#fff4db;border-left:5px solid #c84930}button[aria-pressed=true] i{color:#f5c186}button:hover{box-shadow:inset 0 0 0 2px #bd5b40}article{min-width:0}article small{font:14px monospace;letter-spacing:.09em;color:#775643}article h2{margin:.4em 0;font-size:clamp(24px,3vw,37px)}article p{margin:10px 0 16px}.action{display:inline-flex;gap:14px;align-items:center;background:#a73523;color:white;text-decoration:none;padding:10px 20px;font-weight:650}.action:hover{background:#702217}.optional{margin-top:24px;border-top:1px solid #baae98;padding-top:16px}.optional .action{background:#233b3b}details{border-top:1px solid #baae98;margin-top:24px;padding:16px 0}summary{cursor:pointer;font-weight:700}img{max-width:100%}nav{display:flex;gap:14px;flex-wrap:wrap}section{margin-top:32px}table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:.9em}th,td{text-align:left;padding:7px;border-bottom:1px solid #cec5b4}footer{padding-block:22px;border-top:2px solid #273533}#manual{padding-top:20px}#manual summary{font-size:20px}#manual h2{font-size:23px}code{white-space:normal}
 @media(max-width:760px){.desk{display:block}#games{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:22px}button{font-size:14px;padding:9px;gap:6px;background:#e9e1d1}button i{font-size:15px}figure div{padding:28px 20px 90px;background:linear-gradient(#142328ed,#17252aa6 64%,transparent)}figure{background-position:75% center}figure p,h1{max-width:100%}header,main,footer{padding-inline:16px}header b{font-size:14px}select{max-width:48%}.line{gap:5px}article h2{font-size:24px}}
@@ -22,7 +24,7 @@ body[data-game="0"] #games button[aria-pressed=true]{background:#593320}
 body:not([data-game="0"]) #games button[aria-pressed=true]{color:var(--selected,#fff);background:url(site-menus.png) var(--col) 71.42857%/300% 450% no-repeat}
 #games button[aria-pressed=true] i{color:inherit}
 #games button:hover,.action:hover{filter:brightness(1.27);box-shadow:inset 0 0 0 1px var(--accent)}
-article h2{margin-top:0}
+article h2{margin-top:0;text-wrap:balance}
 article .action,article .optional .action{background:url(site-menus.png) var(--col) bottom/300% 450% no-repeat;text-shadow:1px 1px 3px #000;padding:10px 24px 14px;min-width:200px;justify-content:center}
 @media(max-width:760px){
  figure{background-size:auto 190px;background-position:right bottom}
@@ -51,12 +53,36 @@ body[data-game="2"] .pair i{background-image:url(compare.png);background-size:20
 .dls .action+.action{border:1px solid #fff4}
 #games{align-self:start;position:sticky;top:12px}
 @media(max-width:760px){#games{position:static}.proof td:first-child{font-size:12px}.dls .action{width:100%}}
+
+.line h2{font-size:clamp(20px,2.2vw,25px)}
+.line span{display:flex;align-items:center;gap:12px}
+.line a{text-decoration:none;font-size:14px;font-weight:650;letter-spacing:.02em}
+.line a:hover{text-decoration:underline}
+.line strong{font:700 15px ui-monospace,monospace;margin-right:.55em}
+.dls{align-items:center;gap:10px 20px}
+.dls code{color:#e5dcca;font-size:13px;display:flex;flex-direction:column;gap:3px}
+.dls code b{font-size:14px;color:var(--accent)}
+article .update{text-wrap:pretty;padding-left:14px;border-left:2px solid var(--accent);color:#fff5e4;margin:14px 0 18px;max-width:64ch}
+article .setup{font-size:14px;color:#e5dcca;margin:12px 0 0}
+article .proof{border-top:1px solid #ffffff38;margin-top:24px;padding-top:8px}
+#games button[aria-pressed=true]{font-weight:700}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:760px){
+ main{padding-top:22px}.line{margin-bottom:14px}.line a,.line strong{font-size:13px}
+ .dls code{width:100%;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}
+ .dls .action{text-align:center}
+ article .update{font-size:15px;margin:12px 0 15px}
+ #games button{line-height:1.4;padding:12px 9px;text-wrap:balance}
+ .dls .action{padding-inline:12px;text-wrap:balance}
+ figure p{text-wrap:pretty}
+ article .proof{margin-top:16px}
+}
 </style>
 <header><b id="brand"></b><select id="lang" aria-label="Language"></select></header>
 <figure><div><h1></h1><p></p></div></figure>
-<main><div class="line"><h2></h2><span></span></div>
+<main><div class="line"><h2 id="pick"></h2><span></span></div>
 <noscript><a href="https://github.com/YanSGod/AoT-3DS-Patches">GitHub</a></noscript>
-<div class="desk"><div id="games"></div><article aria-live="polite"></article></div>
+<div class="desk"><div id="games" role="group" aria-labelledby="pick"></div><article aria-live="polite"></article></div>
 <details id="manual"><summary></summary><div id="guide"></div></details>
 </main><footer></footer>
 <script>
@@ -67,24 +93,27 @@ const root='https://github.com/YanSGod/AoT-3DS-Patches'
 const $=s=>document.querySelector(s)
 const params=new URLSearchParams(location.search),menu=$('#lang')
 for(const [k,v] of Object.entries(translations))menu.add(new Option(v[0],k))
-menu.value=chooseLanguage([params.get('lang'),'en',...(navigator.languages||[]),navigator.language],Object.keys(translations))
+menu.value=chooseLanguage([params.get('lang'),...(navigator.languages||[]),navigator.language,'en'],Object.keys(translations))
 let current=params.has("game")?Math.max(0,['wings','chain','coordinates','aevj'].indexOf(params.get('game')==='jfs'?'aevj':params.get('game'))):1
 function show(){
  const k=menu.value,p=helpPages[k],t=translations[k],g=p.downloads[current]
- const [brand,download,guide,release,feedback,install,voice,preview]=p.ui
+ const [brand,download,guide,release,feedback,install,voice,changes]=p.ui
  document.documentElement.lang=k
  document.body.dataset.game=current
- document.title=p.project[0]
+ document.title=p.project[0]+' · __VERSION__'
  $('#brand').textContent=brand
  $('h1').textContent=p.project[0]
  $('figure p').textContent=p.project[1]
  $('.line h2').textContent=p.choose
- $('.line span').textContent=''
+ $('.line span').innerHTML='<a href="'+root+'/releases/tag/__VERSION__"><strong>__VERSION__</strong>'+changes+' ↗</a>'
  $('#games').replaceChildren()
  p.downloads.forEach((game,i)=>{
   const b=document.createElement('button')
   b.innerHTML='<i>0'+(i+1)+'</i>'
-  b.append(game.title)
+  // Keep the full edition name in the heading and for assistive technology.
+  const short=game.title.replace(/^.*?[:～~]\s*/u,'').replace(/[～~]/gu,'').trim()
+  b.setAttribute('aria-label',game.title)
+  b.append(short||game.title)
   b.setAttribute('aria-pressed',i===current)
   b.onclick=()=>{$('#manual').open=false;current=i;update();$('#games').children[i].focus({preventScroll:true})}
   $('#games').append(b)
@@ -99,8 +128,12 @@ function show(){
  const gallery=current===2?'<div class="pair">'+[before,after].map((label,i)=>'<span>'+label+'<a href="model-'+(i?'after':'before')+'.png" target="_blank" rel="noopener"><img style="width:100%;aspect-ratio:1;object-fit:cover;object-position:left 22%;display:block" src="model-'+(i?'after':'before')+'.png" alt="'+label+'"></a></span>').join('')+'</div>':'<a class="pair" href="'+picture+'" target="_blank" rel="noopener"><span>'+before+'<i></i></span><span>'+after+'<i></i></span></a>'
  const logs='<table><thead><tr><th>Citra 2104 · DSP HLE</th><th>'+before+'</th><th>'+after+'</th></tr></thead><tbody><tr><td>Failed to decode AAC buffer</td><td>541 / 545</td><td>0</td></tr><tr><td>Invalid physical address</td><td>9</td><td>0</td></tr><tr><td>AAC Shutdown</td><td>14</td><td>14</td></tr></tbody></table>'
  const note=zh?'两次开场回放的日志计数。14 条为解码器关闭警告，不代表漏掉了 14 句对白。':k==='en'?'Log counts from two opening replays. The 14 shutdown warnings count decoder requests, not missing lines.':''
- $('article').innerHTML='<h2>'+g.title+'</h2><div class="proof"><p>'+(explain?explain[current]:g.description)+'</p>'+(current===3?'<video id="opening" controls playsinline preload="metadata" poster="opening.jpg" style="width:100%;display:block" src="opening.mp4"></video><p>'+(zh?'前 4.5 秒只有音乐和音效。随后重放同一画面，听旁白念出“845 年”。':'Listen for the narrator at 4.5 seconds as the scene repeats.')+'</p><details><summary>Citra 2104 · DSP HLE</summary>'+logs+'<p>'+note+'</p></details>' :gallery)+'</div><div class="dls">'+link(g.url,download+' · '+name)+'</div>'+
- (current===3?'<p>'+install+'</p>':'')+(g.fps?'<p>30 → 60 FPS · '+p.project[3]+'</p>':'')+
+ const instructions=current===3?install:g.fps?p.project[3]:t[4]
+ const controls='<div class="dls">'+link(g.url,download+' ZIP · '+name)+
+  '<code><b>'+g.file+'</b>'+g.tid+'</code></div>'
+ $('article').innerHTML='<h2>'+g.title+'</h2><p class="update">'+g.update+'</p>'+controls+
+ '<p class="setup">'+instructions+'</p>'+
+ '<div class="proof"><p>'+(explain?explain[current]:g.description)+'</p>'+(current===3?'<video id="opening" controls playsinline preload="metadata" poster="opening.jpg" style="width:100%;display:block" src="opening.mp4"></video><p>'+(zh?'前 4.5 秒只有音乐和音效。随后重放同一画面，听旁白念出“845 年”。':'Listen for the narrator at 4.5 seconds as the scene repeats.')+'</p><details><summary>Citra 2104 · DSP HLE</summary>'+logs+'<p>'+note+'</p></details>' :gallery)+'</div>'+
  (current<3?'<div class="detail"><h3>'+g.description+' · 5×</h3><p>'+p.caption+'</p><a href="glyphs.png" target="_blank" rel="noopener"><img loading="lazy" src="glyphs.png" alt="'+p.caption+'"></a></div>':'')
  $('#manual').hidden=current===3;$('#manual summary').textContent=guide
  $('#guide').innerHTML=current===3?'<p>'+install+'</p>':'<p>'+t[4]+'</p>'+(g.fps?'<p>'+p.project[3]+'</p>':'')+'<p>'+t[3]+'</p><p>'+t[7]+'</p><code>load/mods/&lt;Title ID&gt;/code.ips</code>'+p.nav+p.body
@@ -108,12 +141,15 @@ function show(){
 }
 function update(){
  params.set('lang',menu.value);params.set('game',['wings','chain','coordinates','aevj'][current])
- history.replaceState(null,'','?'+params+location.hash);show()
+ const hash=current===3 ? (location.hash==='#opening' ? '#opening' : '') :
+  (location.hash==='#opening' ? '' : location.hash)
+ history.replaceState(null,'','?'+params+hash);show()
 }
 menu.onchange=update
 show()
 if(location.hash==='#opening'&&current===3)document.getElementById('opening').scrollIntoView()
 if(['#faq','#recovery','#compatibility','#rendering','#roadmap'].includes(location.hash)){
- $('#manual').open=true;$(location.hash).scrollIntoView()
+ const section=$(location.hash)
+ if(section&&!$('#manual').hidden){$('#manual').open=true;section.scrollIntoView()}
 }
 </script></html>

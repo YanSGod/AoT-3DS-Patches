@@ -4,16 +4,16 @@
 
 Grafica, testo, voci e frequenza dei fotogrammi. Verifica gioco e versione.
 
-## Scegli il gioco
+## Scegli il gioco · [v1.1.0](https://github.com/YanSGod/AoT-3DS-Patches/releases/tag/v1.1.0)
 
 **Solo per emulatori. Non installare sulla console 3DS.**
 
-- [Shingeki no Kyojin: Jinrui Saigo no Tsubasa ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Wings-3DS.zip) · `00040000000DF800` · Macchie luminose sul volto · Linee tra i caratteri (Aggiornamento)
+- [Shingeki no Kyojin: Jinrui Saigo no Tsubasa ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Wings-3DS.zip) · `00040000000DF800` · Macchie luminose sul volto · Linee tra i caratteri (Aggiornamento) — Lo strumento verifica ora l’ID del gioco. I file IPS esistenti restano validi.
 - [Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Wings-CHAIN-3DS.zip) · `0004000000134500` · Macchie luminose sul volto · Linee tra i caratteri · 60 FPS
 - [Shingeki no Kyojin 2: Future Coordinates ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Future-Coordinates-3DS.zip) · `00040000001AA200` · Schermo nero · Linee tra i caratteri · 60 FPS
-- [Escape from Certain Death ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · Voci e avvisi GPU all’avvio
+- [Escape from Certain Death ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · Voci e avvisi GPU all’avvio — Lo ZIP è identico a quello della v1.0.0. Non occorre scaricarlo di nuovo.
 
-**60 FPS · Patcher.html** · Velocità al 100%. Le opzioni aggiuntive valgono solo per la copia.
+**60 FPS · Patcher.html** · I filmati mantengono la frequenza originale anche a 60 FPS. La nitidezza delle texture e il salto della calibrazione del Pad scorrevole Pro sono disattivati di default. Avvia la copia al 100% senza aggiornamenti esterni o IPS. I file IPS correggono solo la grafica.
 
 [Escape from Certain Death · Guida](../AEVJ/README.md)
 
@@ -65,7 +65,7 @@ Chiudi l’emulatore e salva un IPS come code.ips nella cartella utente. Non com
 | Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN | 0004000000134500 | Gioco base / Aggiornamento |
 | Shingeki no Kyojin 2: Future Coordinates | 00040000001AA200 | Gioco base / Aggiornamento |
 
-- Inizio provato su Windows con Citra Nightly 2104 diagnostico e Vulkan. Android, MMJ, Azahar e OpenGL da verificare. Non installare su 3DS reale.
+- Avvio provato su Windows con Citra Nightly 2104 e Vulkan. Con Azahar 2127.1.1 e OpenGL le versioni aggiornate in cinese di CHAIN e Future Coordinates hanno mostrato 30 FPS nel filmato iniziale e 60 FPS nei menu. Android e MMJ da verificare. Solo per emulatori.
 
 <a name="recovery"></a>
 
@@ -88,6 +88,6 @@ Chiudi l’emulatore e salva un IPS come code.ips nella cartella utente. Non com
 ## Problemi noti e prossimi passi
 
 - Può restare foschia in controluce. Gli emulatori non riconosciuti mantengono la resa originale. Missioni successive da verificare.
-- Proveremo IPS su Android, Azahar su PC, OpenGL e altre missioni. Indica scena, versione, GPU, risoluzione e metodo senza allegare giochi o salvataggi.
+- Restano da controllare il ritmo dei combattimenti, la sincronizzazione audio e la calibrazione. Indica scena, versione, GPU, risoluzione e metodo senza allegare giochi o salvataggi.
 
 [Segnala un errore](https://github.com/YanSGod/AoT-3DS-Patches/issues/new/choose)

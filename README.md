@@ -1,8 +1,36 @@
 # Attack on Titan · 3DS Emulator Patches
 
-[简体中文](README.zh-Hans.md)
+[简体中文](README.zh-Hans.md) · [Choose your game](https://yansgod.github.io/AoT-3DS-Patches/?lang=en) · [v1.1.0 release notes](https://github.com/YanSGod/AoT-3DS-Patches/releases/tag/v1.1.0)
 
 Fix missing character models, black screens, bright facial artifacts and missing dialogue. CHAIN and Future Coordinates also offer graphics fixes and 60 FPS in one step.
+
+## Downloads and setup
+
+| Game | Fix | v1.1.0 |
+|---|---|--- |
+| Attack on Titan: The Last Wings of Mankind | Bright facial blocks · text seams on update | [Download ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Wings-3DS.zip) |
+| Attack on Titan: The Last Wings of Mankind CHAIN | Bright facial blocks, text seams and 60 FPS | [Download ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Wings-CHAIN-3DS.zip) |
+| Attack on Titan 2: Future Coordinates | Missing models, black screens, text seams and 60 FPS | [Download ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Future-Coordinates-3DS.zip) |
+| Attack on Titan: Escape from Certain Death | Missing voices and startup GPU errors | [Download ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Escape-from-Certain-Death-3DS.zip) |
+
+**Upgrading from v1.0.0**　For 60 FPS in CHAIN or Future Coordinates, make a fresh copy from your unpatched original. The first game now checks the game ID. Existing IPS files and the Escape from Certain Death patch still work.
+
+For emulators only. Back up saves and mods first.
+
+### Choose a patch
+
+Download the ZIP for your game. In CHAIN and Future Coordinates, **Patcher.html** defaults to graphics fixes + 60 FPS. You can also select either option alone. For 60 FPS, run the saved copy at 100% speed without external updates or IPS. IPS files apply graphics fixes only.
+
+**v1.1.0 · CHAIN and Future Coordinates**　60 FPS restores the original wait while the video conversion service is active. Two update entry points read the frame-loop delta. Both extra options start off.
+
+- **Sharper textures** uses the highest detail level. Distant surfaces can shimmer.
+- **Skip Circle Pad Pro calibration** returns cancel on recognized emulators. If detection fails, the original calibration routine runs.
+
+These options apply to the saved copy. Clear both and select graphics alone for IPS export. Base and update code was checked offline for both games. In Azahar 2127.1.1, localized update builds of both games showed 30 FPS during opening videos and 60 FPS in menus. One fresh CHAIN run lost its window. Retests with a fresh profile and a test save reached the title screen. Combat timing, audio sync and calibration still need testing.
+
+Use a decrypted .3ds or .cci with uncompressed code. To restore the original frame rate, reopen the original file.
+
+For Escape from Certain Death, open AEVJ.html, select the game file and extract the resulting ZIP into `load/mods/`. Keep it private because it contains game audio.
 
 ## Before and after
 
@@ -26,31 +54,7 @@ Listen for the choir and the explosion. At 4.5 seconds the same scene repeats, t
 
 ![5×](docs/glyphs.png)
 
-## Downloads and setup
-
-[Choose your game](https://yansgod.github.io/AoT-3DS-Patches/?lang=en)
-
-| Game | Fix | v1.1.0 |
-|---|---|--- |
-| Attack on Titan: The Last Wings of Mankind | Bright facial blocks · text seams on update | [Download](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Wings-3DS.zip) |
-| Attack on Titan: The Last Wings of Mankind CHAIN | Bright facial blocks and text seams | [Download](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Wings-CHAIN-3DS.zip) |
-| Attack on Titan 2: Future Coordinates | Missing models, black screens and text seams | [Download](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Future-Coordinates-3DS.zip) |
-| Attack on Titan: Escape from Certain Death | Missing voices and startup GPU errors | [Download](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Escape-from-Certain-Death-3DS.zip) |
-
-### Choose a patch
-
-Download the ZIP for your game. In CHAIN and Future Coordinates, **Patcher.html** defaults to graphics fixes + 60 FPS. You can also select either option alone. For 60 FPS, run the saved copy at 100% speed without external updates or IPS. IPS files apply graphics fixes only.
-
-**v1.1.0 · CHAIN and Future Coordinates**　60 FPS restores the original wait while the video conversion service is active. Two update entry points read the frame-loop delta. Both extra options start off.
-
-- **Sharper textures** uses the highest detail level. Distant surfaces can shimmer.
-- **Skip Circle Pad Pro calibration** returns cancel on recognized emulators. If detection fails, the original calibration routine runs.
-
-These options apply to the saved copy. Clear both and select graphics alone for IPS export. Base and update code was checked offline for both games. In Azahar 2127.1.1, localized update builds of both games showed 30 FPS during opening videos and 60 FPS in menus. One fresh CHAIN run lost its window. Retests with a fresh profile and a test save reached the title screen. Combat timing, audio sync and calibration still need testing.
-
-Use a decrypted .3ds or .cci with uncompressed code. To restore the original frame rate, reopen the original file.
-
-For Escape from Certain Death, open AEVJ.html, select the game file and extract the resulting ZIP into `load/mods/`. Keep it private because it contains game audio.
+### Escape from Certain Death opening tests
 
 <details><summary>Opening replay logs and decoder details</summary>
 

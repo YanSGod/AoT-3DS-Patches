@@ -201,3 +201,26 @@ test('guide labels and download links in every language',()=>{
  assert.equal(pages['zh-Hans'].downloads[3].title,'逃出死地')
  assert(!/[一-鿿]/.test(fs.readFileSync('README.en.md','utf8').split('\n').slice(4).join('')))
 })
+
+test('release page matches each game, locale and documented test scope',()=>{
+ const fs=require('node:fs'),release=require('../src/release.json')
+ const web=fs.readFileSync('docs/index.html','utf8')
+ const pages=JSON.parse(web.match(/const helpPages=(.*);/)[1])
+ assert(web.includes('/releases/tag/'+release.version))
+ assert(!web.includes('__VERSION__'))
+ for(const [k,info] of Object.entries(pages)){
+  const md=fs.readFileSync('docs/'+k+'.md','utf8')
+  const [wings,chain,coordinates,escape]=info.downloads
+  assert.equal(chain.update,coordinates.update)
+  assert.equal(new Set(info.downloads.map(g=>g.update)).size,3)
+  assert(md.includes('Azahar 2127.1.1') && md.includes('OpenGL'))
+  for(const [i,g] of info.downloads.entries()){
+   assert(g.update && md.includes(g.update))
+   assert.equal(g.fps,i===1||i===2)
+   assert.equal(g.file,i===3?release.entry:'Patcher.html')
+   const key=['wings','chain','coordinates','aevj'][i]
+   assert(g.url.endsWith('/'+release.version+'/'+release.assets[key]))
+   assert(md.includes(g.url))
+  }
+ }
+})

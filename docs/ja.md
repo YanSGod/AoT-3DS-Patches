@@ -4,16 +4,16 @@
 
 描画・文字・音声・フレームレート。ゲームとバージョンを確認してください。
 
-## ゲームを選択
+## ゲームを選択 · [v1.1.0](https://github.com/YanSGod/AoT-3DS-Patches/releases/tag/v1.1.0)
 
 **エミュレーター専用です。3DS 実機では使用しないでください。**
 
-- [進撃の巨人 ～人類最後の翼～ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Wings-3DS.zip) · `00040000000DF800` · 顔の光る斑点 · 文字間の縦線 (更新後)
+- [進撃の巨人 ～人類最後の翼～ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Wings-3DS.zip) · `00040000000DF800` · 顔の光る斑点 · 文字間の縦線 (更新後) — 適用前にゲーム ID を確認します。既存の IPS は引き続き使えます。
 - [進撃の巨人 ～人類最後の翼～ CHAIN ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Wings-CHAIN-3DS.zip) · `0004000000134500` · 顔の光る斑点 · 文字間の縦線 · 60 FPS
 - [進撃の巨人２～未来の座標～ ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Future-Coordinates-3DS.zip) · `00040000001AA200` · 画面の暗転 · 文字間の縦線 · 60 FPS
-- [死地からの脱出 ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · 音声抜けと起動時の GPU エラー
+- [死地からの脱出 ↓ ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Escape-from-Certain-Death-3DS.zip) · `00040000001AE100` · 音声抜けと起動時の GPU エラー — v1.0.0 と同じ ZIP です。再ダウンロードは不要です。
 
-**60 FPS · Patcher.html** · 速度は 100% に設定してください。 追加設定はコピーにのみ適用されます。
+**60 FPS · Patcher.html** · 60 FPS 設定でもムービーは元の速度で再生します。テクスチャの鮮鋭化と拡張スライドパッドの補正スキップは初期設定でオフです。 更新データと IPS を無効にし、保存したコピーを速度 100% で起動してください。IPS は描画修正のみです。
 
 [死地からの脱出 · 使い方](../AEVJ/README.md)
 
@@ -65,7 +65,7 @@
 | 進撃の巨人 ～人類最後の翼～ CHAIN | 0004000000134500 | 更新前 / 更新後 |
 | 進撃の巨人２～未来の座標～ | 00040000001AA200 | 更新前 / 更新後 |
 
-- Windows の Citra Nightly 2104 診断版と Vulkan で冒頭を確認。Android、MMJ、Azahar、OpenGL は未確認です。3DS 実機では使用しないでください。
+- Windows の Citra Nightly 2104 と Vulkan で冒頭を確認しました。Azahar 2127.1.1 と OpenGL では、CHAIN と「未来の座標」の中国語化した更新版で冒頭の映像は 30 FPS、メニューは 60 FPS でした。Android と MMJ は未確認です。エミュレーター専用です。
 
 <a name="recovery"></a>
 
@@ -88,6 +88,6 @@
 ## 既知の問題と今後の予定
 
 - 強い逆光ではかすみが残ります。未認識のエミュレーターでは元の描画に戻ります。後半の任務は未確認です。
-- 今後は Android の IPS 読み込み、PC 版 Azahar、OpenGL、後半の任務を検証します。報告には場面、エミュレーターの版、GPU、解像度、適用方法を記し、ゲームやセーブは添付しないでください。
+- 戦闘速度、音声と映像の同期、補正画面は未確認です。報告には場面、バージョン、GPU、解像度、適用方法を記し、ゲームやセーブは添付しないでください。
 
 [不具合報告](https://github.com/YanSGod/AoT-3DS-Patches/issues/new/choose)
