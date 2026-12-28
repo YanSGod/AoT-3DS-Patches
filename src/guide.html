@@ -143,6 +143,7 @@ function show(){
   '<code><b>'+g.file+'</b>'+g.tid+'</code></div>'
  $('article').innerHTML='<h2>'+g.title+'</h2><p class="update">'+g.update+'</p>'+controls+
  '<p class="setup">'+instructions+'</p>'+
+ (current===2?'<p class="setup">'+p.azahar[0]+' <a href="azahar.html?lang='+k+'">'+p.azahar[1]+' ↗</a></p>':'')+
  '<div class="proof"><p>'+(explain?explain[current]:g.description)+'</p>'+(current===3?'<video id="opening" controls playsinline preload="metadata" poster="opening.jpg" style="width:100%;display:block" src="opening.mp4"></video><p>'+(zh?'前 4.5 秒只有音乐和音效。随后重放同一画面，听旁白念出“845 年”。':'Listen for the narrator at 4.5 seconds as the scene repeats.')+'</p><details><summary>Citra 2104 · DSP HLE</summary>'+logs+'<p>'+note+'</p></details>' :gallery)+'</div>'+
  (current<3?'<div class="detail"><h3>'+g.description+' · 5×</h3><p>'+p.caption+'</p><a href="glyphs.png" target="_blank" rel="noopener"><img loading="lazy" src="glyphs.png" alt="'+p.caption+'"></a></div>':'')
  $('#manual').hidden=current===3;$('#manual summary').textContent=guide

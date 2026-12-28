@@ -33,6 +33,8 @@
 - **進撃の巨人 ～人類最後の翼～ CHAIN** · `0004000000134500`
 - **進撃の巨人２～未来の座標～** · `00040000001AA200`
 
+『未来の座標』で顔の位置がずれる場合は、Azahar のゲーム別設定で Accurate Multiplication を有効にしてください。Windows のみで確認済み。 [Android の設定方法](https://yansgod.github.io/AoT-3DS-Patches/azahar.html?lang=ja)
+
 [Patcher.html](../Patcher.html) · ゲームを選び、復号済みの .3ds または .cci を開いて修正版か code.ips を保存します。
 
 ## IPS

@@ -33,6 +33,8 @@ Beide Bilder zeigen die fünffache interne Auflösung. Vergleiche die Kanten üb
 - **Attack on Titan: The Last Wings of Mankind CHAIN** · `0004000000134500`
 - **Attack on Titan 2: Future Coordinates** · `00040000001AA200`
 
+Gesicht in Future Coordinates verschoben? Aktiviere Accurate Multiplication in den Spieleinstellungen von Azahar. Nur unter Windows getestet. [Android-Anleitung](https://yansgod.github.io/AoT-3DS-Patches/azahar.html?lang=de)
+
 [Patcher.html](../Patcher.html) · Spiel wählen und entschlüsselte .3ds oder .cci öffnen. Korrigierte Kopie oder code.ips speichern.
 
 ## IPS

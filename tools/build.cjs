@@ -36,6 +36,7 @@ const copy=require('../src/aevj.json')
 const release=require('../src/release.json')
 const project=require('../src/project.json')
 const updates=require('../src/updates.json')
+const azahar=require('../src/azahar.json')
 function downloads(k){
  const [title,face,black,text,aevj,voice]=copy[k]
  const all=[...editions,{key:'aevj',tid:'00040000001AE100'}]
@@ -52,11 +53,13 @@ const nav=Object.entries(dict).map(([k,v])=>'['+v[0]+']('+k+'.md)').join(' · ')
 for(const [k,v] of Object.entries(dict)){
  const info=support(k)
  pages[k].downloads=downloads(k)
+ pages[k].azahar=azahar[k]
  const [heading,intro,graphics,limit]=project[k]
  pages[k].project=project[k]
  pages[k].choose=copy[k][0]
  pages[k].ui=require('../src/navigation.json')[k]
  const body=[nav,'# '+heading,intro,'## '+copy[k][0]+' · ['+release.version+']('+root+'/releases/tag/'+release.version+')','**'+v[3]+'**',pages[k].downloads.map(x=>'- ['+x.title+' ↓ ZIP]('+x.url+') · `'+x.tid+'` · '+x.description+(x.fps?' · 60 FPS':'')+(x.fps?'':' — '+x.update)).join('\n'),'**60 FPS · Patcher.html** · '+updates[k].fps+' '+limit,'['+copy[k][4]+' · '+pages[k].ui[2]+'](../AEVJ/README.md)','## '+graphics+' · Patcher.html',info.nav,'## 5× · Citra',help[k].sampling,'![5× · Citra](glyphs.png)',help[k].caption,editions.map(p=>'- **'+names[k][p.key]+'** · `'+p.tid+'`').join('\n'),
+ azahar[k][0]+' ['+azahar[k][1]+'](https://yansgod.github.io/AoT-3DS-Patches/azahar.html?lang='+k+')',
  require('../src/guide.json')[k][2].replace('Patcher.html','[Patcher.html](../Patcher.html)'),
  '## IPS',require('../src/guide.json')[k][3],'`load/mods/<Title ID>/code.ips`',editions.map(p=>'- '+names[k][p.key]+' · '+p.patches.map(x=>'['+(x.label?names[k][x.label]:'IPS')+'](../patches/'+x.file+')').join(' / ')).join('\n'),info.body]
  fs.writeFileSync('docs/'+k+'.md',body.join('\n\n')+'\n')

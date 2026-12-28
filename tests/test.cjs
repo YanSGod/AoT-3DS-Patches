@@ -3,6 +3,7 @@ const {test}=require('node:test')
 const {patch}=require('../src/core.cjs')
 const dict=require('../src/strings.json')
 const profiles=require('../src/manifest.json')
+require('./azahar.cjs')
 test('profiles, languages and generated page',()=>{
  assert.equal(Object.keys(dict).length,11)
  for(const v of Object.values(dict))assert(v.length===11&&v.every(Boolean))
@@ -194,6 +195,9 @@ test('guide labels and download links in every language',()=>{
   assert.equal(pages[k].ui.length,8)
   assert(pages[k].ui.every(Boolean)&&data[k].every(Boolean))
   assert.equal(pages[k].downloads.length,4)
+  assert.equal(pages[k].azahar.length,2)
+  assert(pages[k].azahar.every(s=>s && readGuide(k).includes(s)))
+  assert(readGuide(k).includes('/azahar.html?lang='+k+')'))
   assert(readGuide(k).includes('[Patcher.html](../Patcher.html)'))
  }
  function readGuide(k){return fs.readFileSync('docs/'+k+'.md','utf8')}

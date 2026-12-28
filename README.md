@@ -13,6 +13,14 @@ Fix missing character models, black screens, bright facial artifacts and missing
 | Attack on Titan 2: Future Coordinates | Missing models, black screens, text seams and 60 FPS | [Download ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Future-Coordinates-3DS.zip) |
 | Attack on Titan: Escape from Certain Death | Missing voices and startup GPU errors | [Download ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Escape-from-Certain-Death-3DS.zip) |
 
+### Future Coordinates · Misaligned faces in Azahar
+
+If a character is visible but the face and hair do not line up, enable **Accurate Multiplication** for this game and restart it. If the model is missing or the screen goes black, check the graphics patch first. Skip IPS on a copy that already includes the fix.
+
+On Windows with Azahar 2127.1.1, Vulkan and hardware shaders, the setting fixed misaligned faces in both Japanese and Chinese builds with the graphics patch. Android hardware remains untested. [Android settings and local INI editor](https://yansgod.github.io/AoT-3DS-Patches/azahar.html?lang=en)
+
+### Installation and updates
+
 **Upgrading from v1.0.0**　For 60 FPS in CHAIN or Future Coordinates, make a fresh copy from your unpatched original. The first game now checks the game ID. Existing IPS files and the Escape from Certain Death patch still work.
 
 For emulators only. Back up saves and mods first.

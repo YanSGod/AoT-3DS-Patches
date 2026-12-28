@@ -33,6 +33,8 @@
 - **진격의 거인 ~인류 최후의 날개~ CHAIN** · `0004000000134500`
 - **진격의 거인 2 ~미래의 좌표~** · `00040000001AA200`
 
+미래의 좌표에서 얼굴이 어긋나면 Azahar의 게임별 설정에서 Accurate Multiplication을 켜세요. Windows에서만 확인했습니다. [Android 설정 안내](https://yansgod.github.io/AoT-3DS-Patches/azahar.html?lang=ko)
+
 [Patcher.html](../Patcher.html) · 게임을 선택하고 복호화된 .3ds 또는 .cci를 연 뒤 수정본이나 code.ips를 저장하세요.
 
 ## IPS

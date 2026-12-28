@@ -33,6 +33,8 @@ Entrambe le immagini usano una risoluzione interna di 5×. Confronta i bordi sop
 - **Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN** · `0004000000134500`
 - **Shingeki no Kyojin 2: Future Coordinates** · `00040000001AA200`
 
+Viso disallineato in Future Coordinates? Attiva Accurate Multiplication nelle impostazioni di Azahar per questo gioco. Testato solo su Windows. [Guida per Android](https://yansgod.github.io/AoT-3DS-Patches/azahar.html?lang=it)
+
 [Patcher.html](../Patcher.html) · Scegli il gioco e apri un file .3ds o .cci decriptato. Salva la copia corretta o code.ips.
 
 ## IPS

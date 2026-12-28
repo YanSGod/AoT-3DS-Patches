@@ -33,6 +33,8 @@ At 5× internal resolution, compare the edges above the arrows. The left side sh
 - **Attack on Titan: The Last Wings of Mankind CHAIN** · `0004000000134500`
 - **Attack on Titan 2: Future Coordinates** · `00040000001AA200`
 
+Is the face out of alignment? Turn on Accurate Multiplication in Azahar’s settings for Future Coordinates. Tested on Windows only. [Android settings guide](https://yansgod.github.io/AoT-3DS-Patches/azahar.html?lang=en)
+
 [Patcher.html](../Patcher.html) · Choose a game and open a decrypted .3ds or .cci file. Save either a patched copy or code.ips.
 
 ## IPS

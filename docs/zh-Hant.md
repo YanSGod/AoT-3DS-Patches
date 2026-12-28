@@ -33,6 +33,8 @@
 - **進擊的巨人 ～人類最後之翼～ CHAIN** · `0004000000134500`
 - **進擊的巨人 2 ～未來的座標～** · `00040000001AA200`
 
+《未來的座標》臉部錯位？在 Azahar 的個別遊戲設定中開啟「精確乘法」。僅在 Windows 實測。 [查看 Android 設定方式](https://yansgod.github.io/AoT-3DS-Patches/azahar.html?lang=zh-Hant)
+
 [Patcher.html](../Patcher.html) · 選擇遊戲，開啟已解密的 .3ds 或 .cci 檔，另存修正版或匯出 code.ips。
 
 ## IPS

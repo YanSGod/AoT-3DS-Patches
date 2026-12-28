@@ -13,6 +13,14 @@
 | 未来的坐标 | 模型缺失、黑屏、字间切线、60 帧 | [下载 ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Future-Coordinates-3DS.zip) |
 | 逃出死地 | 对白缺失、启动时图形地址报错 | [下载 ZIP](https://github.com/YanSGod/AoT-3DS-Patches/releases/download/v1.1.0/Escape-from-Certain-Death-3DS.zip) |
 
+### 《未来的坐标》在 Azahar 里脸部错位怎么办？
+
+人物能完整显示，但脸和头发对不上时，在本作的图形设置里打开 **精确乘法（Accurate Multiplication）**，退出游戏后重新启动。人物缺块或黑屏时，先检查画面修复是否生效。已内置修复的版本请勿叠加 IPS。
+
+Windows 版 Azahar 2127.1.1 开启 Vulkan 硬件着色器时，已打画面补丁的日版和汉化版都能复现错位，开启精确乘法后恢复。安卓设备尚未实测。[安卓单游戏配置说明与本地编辑工具](https://yansgod.github.io/AoT-3DS-Patches/azahar.html?lang=zh-Hans)
+
+### 版本与安装
+
 **从 v1.0.0 升级**　CHAIN 和《未来的坐标》的 60 帧用户请用未打补丁的原文件重新生成副本。初代《人类最后之翼》新增游戏编号检查。已有的 IPS 和《逃出死地》补丁均可沿用。
 
 仅供模拟器使用。请先备份存档和补丁。

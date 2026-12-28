@@ -33,6 +33,8 @@ As duas imagens usam resolução interna de 5×. Compare as bordas acima das set
 - **Attack on Titan: Last Wings of Humanity CHAIN** · `0004000000134500`
 - **Attack on Titan 2: Future Coordinates** · `00040000001AA200`
 
+Rosto desalinhado em Future Coordinates? Ative Accurate Multiplication nas configurações do jogo no Azahar. Testado apenas no Windows. [Guia para Android](https://yansgod.github.io/AoT-3DS-Patches/azahar.html?lang=pt-BR)
+
 [Patcher.html](../Patcher.html) · Escolha o jogo e abra um .3ds ou .cci descriptografado. Salve a cópia corrigida ou code.ips.
 
 ## IPS

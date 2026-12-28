@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';connect-src 'none';base-uri 'none';form-action 'none'">
+<title>未来的坐标脸部错位 · Future Coordinates · Azahar Accurate Multiplication</title>
+<meta name="description" content="在 Azahar 为进击的巨人 2 未来的坐标打开精确乘法，修正脸部错位。Fix misaligned faces in Attack on Titan 2: Future Coordinates. Edit a copy of your Android game settings locally.">
+<link rel="canonical" href="https://yansgod.github.io/AoT-3DS-Patches/azahar.html">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111c1c;color:#f9f2e4;font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:680px;margin:7vh auto;padding:0 6vw 3rem}@media(min-width:740px){main{padding-inline:22px}}
+header,small{color:#b5d2c5;font-size:14px}header{letter-spacing:.09em}h1{font-size:clamp(24px,6vw,34px);margin:.15em 0}section{background:#1c302e;border:1px solid #526963;padding:19px;margin:1.5em 0;border-radius:10px}
+input{display:block;margin:12px 0;max-width:100%;font:inherit}input::file-selector-button,a{background:#efce91;color:#172622;font:inherit;font-weight:650;border:none;border-radius:6px;display:inline-block;padding:9px 15px;text-decoration:none;cursor:pointer;margin-right:8px}
+a[hidden]{display:none}code{font-size:.92em;color:#efce91;overflow-wrap:anywhere}output{display:block;margin:.9em 0;overflow-wrap:anywhere}ol{padding-left:1.35em}li{margin-bottom:.55em}
+nav{display:flex;gap:1em;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:1.5em}
+nav a{background:none;color:#efce91;padding:0;text-decoration:underline;text-underline-offset:4px}
+button{font:inherit;color:inherit;background:none;border:1px solid #526963;border-radius:6px;padding:.25em .8em;cursor:pointer}
+html[lang=en] [lang=zh-Hans],html[lang=zh-Hans] [lang=en]{display:none}
+</style>
+<main>
+<nav><a href="./?game=coordinates">← <span lang="zh-Hans">返回画面修复补丁</span><span lang="en">Graphics patch</span></a><button id="language" type="button"><span lang="zh-Hans">English</span><span lang="en">简体中文</span></button></nav>
+<div lang="zh-Hans">
+<header>AZAHAR　/　进击的巨人 2 ～未来的坐标～</header>
+<h1>角色的脸和头发对不上？</h1>
+<p>在本作的图形设置中打开「精确乘法」（Accurate Multiplication），完全退出游戏后重新启动。进入「剧情模式 → 训练 → 立体机动基础训练」，观察艾伦的脸和头发是否对齐。</p>
+<p>如果人物大块消失或画面发黑，请先查画面修复补丁是否生效。内置修复的版本请勿叠加 IPS。</p>
+<small>Windows 版 Azahar 2127.1.1 开启 Vulkan 硬件着色器时，已打画面补丁的日版和汉化版都能复现脸部错位，开启精确乘法后恢复。尚未在安卓设备上实测。</small>
+<h2>安卓已有单游戏配置</h2>
+<p>能直接在模拟器里调整就无需改文件。也可以关闭 Azahar，把用户目录 <code>config/custom/</code> 下的原件备份到其他目录，再在这里生成副本。</p>
+</div>
+<div lang="en">
+<header>AZAHAR　/　Attack on Titan 2: Future Coordinates</header>
+<h1>Face and hair out of alignment?</h1>
+<p>Turn on <strong>Accurate Multiplication</strong> in the graphics settings for this game. Close the game completely, relaunch it and check Eren’s face in the first training mission.</p>
+<p>If parts of the model disappear or the screen goes black, check the graphics patch first. Skip IPS if your copy already includes the fix.</p>
+<small>On Windows with Azahar 2127.1.1, Vulkan and hardware shaders, this resolved the misalignment in both Japanese and Chinese builds with the graphics patch. Android hardware remains untested.</small>
+<h2>Existing Android settings</h2>
+<p>Use the emulator setting if available. To edit a copy instead, close Azahar and back up the original INI from <code>config/custom/</code> outside the emulator directory.</p>
+</div>
+<section><label for="pick"><span lang="zh-Hans">选择原来的</span><span lang="en">Select the original</span> <code>00040000001AA200.ini</code></label><input type="file" id="pick" accept=".ini">
+<output id="msg" aria-live="polite"></output>
+<a hidden id="save" download="00040000001AA200.ini"><span lang="zh-Hans">保存新配置</span><span lang="en">Save a copy</span></a></section>
+<p lang="zh-Hans">将副本放回 <code>config/custom/</code>。文件名应与原件相同，请检查是否多了数字或 .txt。不要替换全局的 config.ini。需要回退时恢复备份。</p>
+<p lang="en">Place the copy in <code>config/custom/</code> under the exact original filename. Remove any extra numbers or .txt extension. Leave the global config.ini alone. Restore your backup to undo.</p>
+</main>
+<script>
+'use strict'
+const filename='00040000001AA200.ini'
+function enable(text){
+ if(text.includes('\0')||/\r(?!\n)/.test(text))throw Error('不支持该文件的编码或换行，请直接在模拟器中开启精确乘法。')
+ const sep=text.includes('\r\n')?'\r\n':'\n', rows=text.split(/(?<=\n)/)
+ let inside=false,sections=0,renderer=-1,key=-1
+ for(let i=0;i<rows.length;i++){
+  const line=rows[i].trim()
+  if(!line||/^[;#]/.test(line))continue
+  const group=line.match(/^\[([^\]]+)\]\s*(?:[;#].*)?$/)
+  if(group){
+   sections++
+   inside=group[1]==='Renderer'
+   if(!inside&&group[1].trim().toLowerCase()==='renderer')throw Error('图形分组名称异常，请在模拟器内设置。')
+   if(inside){if(renderer!==-1)throw Error('存在重复的图形分组，停止处理。');renderer=i}
+   continue
+  }
+  if(!sections||!line.includes('='))throw Error('配置格式不符，未生成文件。')
+  if(!inside)continue
+  if(/^shaders_accurate_mul\\/i.test(line))throw Error('这是桌面版设置，请用电脑端图形选项。')
+  if(!/^shaders_accurate_mul\s*=/i.test(line))continue
+  if(key!==-1)throw Error('存在重复的精确乘法选项，停止处理。')
+  if(!/^shaders_accurate_mul\s*=\s*(?:0|1|true|false)\s*(?:[;#].*)?$/i.test(line))throw Error('原设置值异常，请在模拟器中修改。')
+  key=i
+ }
+ if(!sections)throw Error('文件内容为空，请在模拟器中设置。')
+ const add='shaders_accurate_mul=true'
+ if(key!==-1)rows[key]=rows[key].replace(/^(\s*)shaders_accurate_mul(\s*=\s*)(?:0|1|true|false)/i,'$1shaders_accurate_mul$2true')
+ else if(renderer!==-1)rows[renderer]+=(rows[renderer].endsWith('\n')?'':sep)+add+sep
+ else return text+(text.endsWith('\n')?'':sep)+'[Renderer]'+sep+add+sep
+ return rows.join('')
+}
+const input=document.querySelector('#pick'),save=document.querySelector('#save'),msg=document.querySelector('#msg')
+const messages={
+ ready:['只调整当前游戏的精确乘法。文件仅在本机处理。','Only this game’s Accurate Multiplication setting changes. Your file stays on this device.'],
+ saved:['已开启精确乘法。其余配置保留，原文件未修改。','Accurate Multiplication is on in the new copy. The original file is unchanged.'],
+ active:['精确乘法已经开启，原文件无需更改。','Accurate Multiplication is already on. Keep the original file.'],
+ wrongFile:['仅接受本作的 00040000001AA200.ini，最大 1 MiB。','Select 00040000001AA200.ini for this game, up to 1 MiB.'],
+ invalid:['无法读取此安卓配置。请直接在模拟器内开启精确乘法。','Could not read this Android configuration. Enable Accurate Multiplication in the emulator instead.']
+}
+let statusKey='ready'
+function statusMessage(key){
+ statusKey=key
+ msg.textContent=messages[key][document.documentElement.lang==='en'?1:0]
+}
+function language(english){
+ document.documentElement.lang=english?'en':'zh-Hans'
+ document.querySelector('nav a').href='./?game=coordinates&lang='+document.documentElement.lang
+ statusMessage(statusKey)
+}
+language(!/^zh/i.test(new URLSearchParams(location.search).get('lang')||navigator.language))
+document.querySelector('#language').onclick=()=>language(document.documentElement.lang!=='en')
+input.onchange=async()=>{
+ save.hidden=true
+ if(save.href)URL.revokeObjectURL(save.href)
+ save.removeAttribute('href')
+ statusMessage('ready')
+ const f=input.files[0]
+ if(!f)return
+ input.disabled=true
+ try{
+  if(f.name.toUpperCase()!==filename.toUpperCase()||f.size>1024*1024)return statusMessage('wrongFile')
+  const raw=new Uint8Array(await f.arrayBuffer())
+  const bom=raw[0]===239&&raw[1]===187&&raw[2]===191?3:0
+  const text=new TextDecoder('utf-8',{fatal:true}).decode(raw.subarray(bom))
+  const updated=enable(text)
+  if(updated===text)return statusMessage('active')
+  if(enable(updated)!==updated)throw Error('自检未通过。')
+  save.href=URL.createObjectURL(new Blob([raw.subarray(0,bom),updated],{type:'application/octet-stream'}))
+  save.hidden=false;statusMessage('saved')
+ }catch{statusMessage('invalid')}finally{input.value='';input.disabled=false}
+}
+</script></html>

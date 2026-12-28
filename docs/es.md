@@ -33,6 +33,8 @@ Ambas capturas usan una resolución interna de 5×. Compara los bordes sobre las
 - **Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN** · `0004000000134500`
 - **Attack on Titan 2: Future Coordinates** · `00040000001AA200`
 
+¿Se desplaza la cara en Future Coordinates? Activa Accurate Multiplication en los ajustes del juego en Azahar. Probado solo en Windows. [Guía para Android](https://yansgod.github.io/AoT-3DS-Patches/azahar.html?lang=es)
+
 [Patcher.html](../Patcher.html) · Elige el juego y abre un .3ds o .cci descifrado. Guarda una copia corregida o code.ips.
 
 ## IPS

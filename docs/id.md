@@ -33,6 +33,8 @@ Kedua gambar memakai resolusi internal 5×. Bandingkan tepi huruf di atas panah 
 - **Shingeki no Kyojin: Jinrui Saigo no Tsubasa CHAIN** · `0004000000134500`
 - **Attack on Titan 2: Future Coordinates** · `00040000001AA200`
 
+Wajah bergeser di Future Coordinates? Aktifkan Accurate Multiplication di pengaturan khusus gim ini di Azahar. Hanya diuji di Windows. [Panduan Android](https://yansgod.github.io/AoT-3DS-Patches/azahar.html?lang=id)
+
 [Patcher.html](../Patcher.html) · Pilih gim dan buka .3ds atau .cci yang telah didekripsi. Simpan salinan hasil tambalan atau code.ips.
 
 ## IPS

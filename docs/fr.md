@@ -33,6 +33,8 @@ Les deux images utilisent une résolution interne de 5×. Comparez les bords au-
 - **Attack on Titan : The Last Wings of Mankind CHAIN** · `0004000000134500`
 - **Attack on Titan 2 : Future Coordinates** · `00040000001AA200`
 
+Visage décalé dans Future Coordinates ? Activez Accurate Multiplication dans les paramètres du jeu sous Azahar. Testé sous Windows uniquement. [Guide Android](https://yansgod.github.io/AoT-3DS-Patches/azahar.html?lang=fr)
+
 [Patcher.html](../Patcher.html) · Choisissez le jeu, ouvrez un fichier .3ds ou .cci déchiffré et enregistrez la copie corrigée ou code.ips.
 
 ## IPS
